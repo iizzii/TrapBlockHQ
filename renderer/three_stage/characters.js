@@ -162,7 +162,8 @@ function drawHostFace(ctx, face, headHex, blinkClosed, mouthOpen) {
     ctx.restore();
   }
 
-  // Mouth
+  // Mouth: alternates cleanly between closed strokes and open speech shapes so the host
+  // closes his mouth between syllables across all presenter expressions.
   const mx = 256;
   const my = 372;
   if (p.mouth === "flat") {
@@ -173,18 +174,29 @@ function drawHostFace(ctx, face, headHex, blinkClosed, mouthOpen) {
     ctx.moveTo(mx - 62, my + 4);
     ctx.lineTo(mx + 62, my - 4);
     ctx.stroke();
-  } else if (p.mouth === "smile" && open < 0.3) {
+  } else if (open < 0.28) {
     ctx.strokeStyle = "#3A1512";
-    ctx.lineWidth = 16;
+    ctx.lineWidth = 15;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(mx - 70, my - 8);
-    ctx.quadraticCurveTo(mx, my + 40, mx + 70, my - 8);
+    if (p.mouth === "smile" || p.mouth === "grin") {
+      const halfW = p.mouth === "grin" ? 74 : 66;
+      const curve = p.mouth === "grin" ? 32 : 28;
+      ctx.moveTo(mx - halfW, my - 6);
+      ctx.quadraticCurveTo(mx, my + curve, mx + halfW, my - 6);
+    } else if (p.mouth === "open") {
+      ctx.moveTo(mx - 44, my + 2);
+      ctx.lineTo(mx + 44, my + 2);
+    } else {
+      // "talk" closed mouth between syllables
+      ctx.moveTo(mx - 58, my);
+      ctx.quadraticCurveTo(mx, my + 12, mx + 58, my);
+    }
     ctx.stroke();
   } else {
-    const base = p.mouth === "open" ? 62 : p.mouth === "grin" ? 40 : 34;
-    const w = p.mouth === "grin" ? 164 : p.mouth === "open" ? 112 : 136;
-    const h = base + open * (p.mouth === "open" ? 34 : 46);
+    const base = p.mouth === "open" ? 54 : p.mouth === "grin" ? 34 : 26;
+    const w = p.mouth === "grin" ? 160 : p.mouth === "open" ? 112 : 132;
+    const h = base + open * (p.mouth === "open" ? 36 : 44);
     const top = my - h * 0.42;
     ctx.fillStyle = "#3A1512";
     drawRoundedRect(ctx, mx - w / 2, top, w, h, Math.min(22, h / 2));
@@ -1637,12 +1649,12 @@ export function updateBlockyCharacter(rig, localT, globalT, isFrozen) {
   const blinkPhase = (globalT + rig.slotIndex * 0.95) % 3.1;
   const blinkClosed = !isFrozen && blinkPhase > 2.94;
 
-  // Deterministic rhythmic speech-energy mouth bounce
+  // Deterministic rhythmic speech-energy mouth bounce (returns to 0 between syllables so mouths close)
   const mouthOpen = isFrozen
     ? 0.65
     : clamp(
-        0.5 * Math.abs(Math.sin(t * 11.5 + rig.slotIndex)) +
-          0.45 * Math.max(0, Math.sin(t * 6.3 + 0.8)),
+        0.65 * Math.sin(t * 12.0 + rig.slotIndex) +
+          0.35 * Math.sin(t * 7.5 + 0.6),
         0,
         1
       );

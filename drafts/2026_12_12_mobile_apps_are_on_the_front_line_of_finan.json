@@ -1,0 +1,560 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_12_mobile_apps_are_on_the_front_line_of_finan",
+  "source_url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-12",
+  "verified_facts": [
+    "Attackers decompiled 1.8 million Android app packages and scanned source code for hardcoded secrets.",
+    "Stolen credentials and API tokens were automatically sent to Telegram groups to sell to the highest bidder.",
+    "Digital.ai telemetry shows 91% of monitored financial apps faced attack events in 2026, with iOS hitting 86%."
+  ],
+  "title": "1.8 Million Apps Scanned by AI to Steal Bank Tokens!",
+  "description": "Hackers deployed automated AI scripts to pull 1.8 million mobile app packages, reverse engineer the code, and harvest hardcoded bank API tokens. How it worked:\n1. AI bots mass-download app packages from mobile app stores.\n2. Decompilers automatically scan code files for hardcoded secrets and API keys.\n3. Stolen access tokens post directly to Telegram market groups for instant account drains. How to stay safe: Keep your banking app updated and enable strict multi-factor authentication on every account. Sources: BleepingComputer",
+  "pinned_comment": "Should banks be held legally liable when hardcoded API keys leak from their mobile apps? Yes or No",
+  "tags": [
+    "mobile app hacking",
+    "banking app breach",
+    "reverse engineering scam",
+    "api key leak",
+    "shinyhunters cybercrime",
+    "telegram data breach",
+    "ios app security",
+    "android malware 2026",
+    "cybersecurity alert",
+    "scam alert",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "mobile_app_hacking",
+    "api_leak",
+    "reverse_engineering",
+    "telegram_scam",
+    "bank_security"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 opens in living_room_night showing a victim checking a banking app while red alert code telemetry flashes across an overlay screen.",
+  "loop_bridge_note": "Shot 16 finishes with a clean complete warning sentence from the host in host_studio, prompting the platform auto-loop back into Shot 1.",
+  "victim_persona": "young_adult",
+  "scammer_persona": "otp_interceptor",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "AI bots just scraped 1.8 million banking apps",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "SECURITY ALERT",
+        "body": "1.8M APPS DECOMPILED & SCANNED",
+        "highlight_red_text": "1.8M APPS",
+        "badge_text": "CRITICAL THREAT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "searching for hidden passcodes left inside code",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "CODE EXPOSURE",
+        "body": "Hardcoded OAuth keys revealed",
+        "highlight_red_text": "API_SECRET_KEY",
+        "badge_text": "DATA LEAK",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": "AUTH BYPASSED"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "Here's the scammer's playbook for your phone",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": "EXPOSURE REPORT"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "First, hackers pull down every app store file",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "left",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "app_store_listing",
+        "header": "STORE EXTRACT",
+        "body": "Financial Mobile App Package",
+        "highlight_red_text": "Public Store Build",
+        "badge_text": "EXTRACTED APK",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "MASS DOWNLOAD"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "using automated bots to rip apart the software",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "REVERSE ENGINEER"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "Then their AI scans lines of code",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "crypto_tunnel",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "AI SCANNING"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "hunting for hardcoded tokens and secret keys",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "SECRETS EXPOSED",
+        "body": "Bearer API Tokens Found",
+        "highlight_red_text": "STOLEN_BEARER_TOKEN",
+        "badge_text": "KEY EXPOSURE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA DRAIN"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "Once stolen, tokens auto-post into Telegram groups",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "TELEGRAM FEED",
+        "body": "Live key dump: 5,000 active tokens",
+        "highlight_red_text": "TELEGRAM DUMP",
+        "badge_text": "MARKET PLACE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "cash_stacks"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "BLACK MARKET"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "sold to hackers who log right into accounts",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "bank_vault",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "UNAUTHORIZED ACCESS",
+        "body": "Session hijacked via stolen token",
+        "highlight_red_text": "TAKEOVER COMPLETE",
+        "badge_text": "SESSION STOLEN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "ACCOUNT TAKEOVER"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "Over 91% of bank apps faced attacks",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "left",
+          "face": "suspicious",
+          "anim": "idle",
+          "accessory": "glasses",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "INDUSTRY STATS",
+        "body": "91% Financial Apps Attacked",
+        "highlight_red_text": "91% ATTACK RATE",
+        "badge_text": "TELEMETRY ALERT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "WIDESPREAD RISK"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "on both Android and iPhone devices this year",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "right",
+          "face": "panicked",
+          "anim": "idle",
+          "accessory": "glasses",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "IOS & ANDROID"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "draining real account balances without cracking passwords!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "panic_wave",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "bank_balance",
+        "header": "UNAUTHORIZED TRANSFERS",
+        "body": "Checking balance depleted",
+        "highlight_red_text": "-$4,850.00",
+        "badge_text": "STOLEN FUNDS",
+        "amount_start": 4850.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": "FUNDS STOLEN"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Never store sensitive logins inside mobile code",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "warning",
+          "anim": "pointing",
+          "accessory": "glasses",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "SECURITY FIX",
+        "body": "HARDCODED API KEYS REMOVED",
+        "highlight_red_text": "HARDCODED API KEYS",
+        "badge_text": "RED FLAG AUDIT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "SPOT THE TRAP"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Banks must secure API endpoints with dynamic keys",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "explaining",
+          "anim": "idle",
+          "accessory": "glasses",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "DYNAMIC AUTHENTICATION",
+        "body": "Runtime token encryption active",
+        "highlight_red_text": "ENCRYPTED KEY",
+        "badge_text": "PROTECTED API",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and push instant app updates when vulnerabilities leak",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "OFFICIAL STORE UPDATE",
+        "body": "Bank Security Patch Installed",
+        "highlight_red_text": "PATCH APPLIED",
+        "badge_text": "APP PROTECTED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "PATCH INSTALLED"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Keep your phone updated to block rogue app exploits!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "Security Tip",
+        "body": "Enable auto-updates for all mobile banking apps.",
+        "url": null,
+        "amount": null,
+        "stamp": "SECURE",
+        "items": [],
+        "highlight": "auto-updates",
+        "flag": null
+      },
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY SAFE"
+    }
+  ]
+}

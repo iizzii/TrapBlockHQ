@@ -143,7 +143,7 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Daily idempotency guard (max 2 Reels/day across Slot 1 & Slot 2 IST + skip-date guard)
+      - name: Daily idempotency guard (max 1 Reel/day IST + skip-date guard)
         id: guard
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -209,9 +209,9 @@ jobs:
           if is_auto_publish and today_ist in skip_dates:
               should_run = "false"
               print(f"SKIP: auto-publish paused for {today_ist} IST via config/brand.json (schedule.skip_auto_publish_dates_ist).")
-          elif is_auto_publish and (len(published_today) >= 2 or len(slot_published) >= 1):
+          elif is_auto_publish and len(published_today) >= 1:
               should_run = "false"
-              print(f"SKIP: {slot_name} already covered or 2/2 daily Reels published for {today_ist} IST (today={published_today}).")
+              print(f"SKIP: 1/1 daily Reel already published for {today_ist} IST (today={published_today}).")
           else:
               print(f"PROCEED: event={event_name}, auto_publish={is_auto_publish}, slot={slot_name}, today_ist={today_ist}, published_today={published_today}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:

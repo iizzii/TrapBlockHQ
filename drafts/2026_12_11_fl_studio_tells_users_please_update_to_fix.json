@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_11_fl_studio_tells_users_please_update_to_fix",
+  "source_url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-11",
+  "verified_facts": [
+    "Image-Line issued an urgent security warning for FL Studio versions 2.7 through 2026.1 due to a code execution flaw.",
+    "The flaw exists in a shared bitmap parser used to load images in FL Studio and plugins like BeepMap and Harmor.",
+    "Attackers can run arbitrary code on a victim's PC simply by tricking them into opening a malicious .flp project file."
+  ],
+  "title": "FL Studio Flaw Lets Hackers Hijack PC via Beat Files!",
+  "description": "FL Studio just issued an urgent security warning to millions of music producers after discovering a critical code execution bug in older versions. How it worked:\n1. Hackers craft malicious .flp beat project files with rigged image data.\n2. Producers download free project templates from Discord or forums.\n3. Opening the beat file secretly executes hidden hacker code on your PC. How to stay safe: Download update 2026.2 directly from the official Image-Line site before opening any collab files. Sources: BleepingComputer",
+  "pinned_comment": "Would you open free beat templates from random Discord servers? Yes or No",
+  "tags": [
+    "fl studio hack",
+    "fl studio security flaw",
+    "fl studio update",
+    "image line flp bug",
+    "malicious beat file",
+    "flp file exploit",
+    "fl studio malware",
+    "daw security",
+    "music producer scam",
+    "pc takeover bug",
+    "cybersecurity",
+    "scam alert",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "fl_studio",
+    "image_line",
+    "arbitrary_code_execution",
+    "project_file_exploit",
+    "bitmap_parser"
+  ],
+  "threat_level": 8,
+  "hook_visual_match_check": "Shot 1 shows the host in host_studio displaying the official FL Studio urgent update notification on a floating phone UI while warning producers that downloading free beat files can trigger a PC takeover.",
+  "loop_bridge_note": "Shot 16 finishes with a complete defense CTA that leads naturally back into Shot 1's hook about downloading free beat files.",
+  "victim_persona": "gamer",
+  "scammer_persona": "phishing_ninja",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "Opening a free beat file can hijack your PC!",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "pip",
+        "sender": "Image-Line Alert",
+        "body": "CRITICAL FIX: Update FL Studio to 2026.2 immediately.",
+        "url": "image-line.com/security",
+        "amount": null,
+        "stamp": "SECURITY ALERT",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "Producers constantly swap beat project files online",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": "FILE SHARING"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "while attackers build rigged templates in secret",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "TRAP CREATION"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "and drop them across Discord download links",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "Discord Collab Chat",
+        "body": "Download my free FLP project file right here!",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "MALICIOUS LURE"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "disguised as real FL Studio project archives!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "phone_close_up",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "app_store_listing",
+        "header": "PROJECT FILE DOWNLOAD",
+        "body": "Free_Trap_Beat_2026.flp",
+        "highlight_red_text": "Unknown Developer",
+        "badge_text": "UNTRUSTED ARCHIVE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "FILE DOWNLOAD"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "Once you load the rigged project file",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "FILE OPENED"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "a hidden bug inside the image loader triggers",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "orbit_reveal",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "BITMAP PARSER EXPLOIT",
+        "body": "Buffer overflow in image parser component",
+        "highlight_red_text": "CODE EXECUTION",
+        "badge_text": "PARSER BUG",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "EXPLOIT TRIGGERED"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "letting attackers run silent code on your computer",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "REMOTE EXECUTION"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "taking full remote control behind your back!",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "System Shell",
+        "body": "ADMIN SESSION HIJACKED: Silent access granted.",
+        "url": "hacked-access.local",
+        "amount": null,
+        "stamp": "SYSTEM EXPOSED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "SYSTEM HIJACK"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "Image-Line caught the zero-day flaw",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "FLAW DETECTED"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "and emailed users urgent warning alerts",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "explaining",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "VENDOR ALERT"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "urging everyone to patch their systems now.",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "Image-Line Security",
+        "body": "PLEASE UPDATE: Security fix released in version 2026.2",
+        "url": "image-line.com/fl-studio/download",
+        "amount": null,
+        "stamp": "PATCH REQUIRED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "escalation_drive",
+      "hud_label": "URGENT UPDATE"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Don't open beat files from random links",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "warning",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "RED FLAG ALERT",
+        "body": "Untrusted .FLP download from Discord",
+        "url": null,
+        "amount": null,
+        "stamp": "STOP",
+        "items": [],
+        "highlight": "Untrusted .FLP download",
+        "flag": null
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "RED FLAG"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "until you update FL Studio to version 2026.2",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "OFFICIAL PATCH",
+        "body": "FL Studio 2026.2 Free Security Update",
+        "highlight_red_text": "2026.2 PATCH",
+        "badge_text": "VERIFIED FIX",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "straight from Image-Line's safe official site.",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "IMAGE-LINE OFFICIAL",
+        "body": "image-line.com/fl-studio/download",
+        "highlight_red_text": "OFFICIAL SITE",
+        "badge_text": "SECURE SITE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "SAFE SOURCE"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Update your studio software now to keep making music safely.",
+      "duration_sec": 2.8,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "TrapBlock Defense",
+        "body": "Patch FL Studio to 2026.2 before opening collabs.",
+        "url": null,
+        "amount": null,
+        "stamp": "PROTECTED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY PROTECTED"
+    }
+  ]
+}

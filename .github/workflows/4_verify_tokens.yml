@@ -1,4 +1,4 @@
-name: 4 - Verify Publish Tokens (TrapBlock)
+name: Token Health
 
 on:
   workflow_dispatch:

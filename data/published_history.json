@@ -338,6 +338,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/Dg2XnhEog05/",
       "facebook_video_id": "1161471496258489",
       "facebook_permalink": "https://www.facebook.com/reel/1161471496258489/"
+    },
+    {
+      "episode_id": "2026_12_12_mobile_apps_are_on_the_front_line_of_finan",
+      "title": "1.8 Million Apps Scanned by AI to Steal Bank Tokens!",
+      "source_url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "43a35285a5360f4d",
+      "entity_tags": [
+        "mobile_app_hacking",
+        "api_leak",
+        "reverse_engineering",
+        "telegram_scam",
+        "bank_security"
+      ],
+      "published_at_utc": "2026-12-13T06:18:25.601210+00:00",
+      "published_date_ist": "2026-12-13",
+      "publish_target": "all",
+      "youtube_id": "XH2-rA6MVxo",
+      "youtube_url": "https://www.youtube.com/shorts/XH2-rA6MVxo",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18123611399095176",
+      "instagram_permalink": "https://www.instagram.com/reel/Dg4N0u8BVbT/",
+      "facebook_video_id": "2184912172228849",
+      "facebook_permalink": "https://www.facebook.com/reel/2184912172228849/"
     }
   ]
 }

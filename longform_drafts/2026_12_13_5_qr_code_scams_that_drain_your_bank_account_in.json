@@ -1,0 +1,4749 @@
+{
+  "schema_version": "2.0.0",
+  "documentary_id": "2026_12_13_5_qr_code_scams_that_drain_your_bank_account_in",
+  "published_date": "2026-12-13",
+  "title": "5 QR Code Scams That Drain Your Bank Account in Seconds",
+  "description": "QR code scams are surging as criminals weaponize quishing to bypass firewalls and drain bank accounts directly through your smartphone camera.\n\nIn this documentary, we break down five escalating real-world QR traps uncovered by federal agencies, from altered municipal street meters to reverse-proxy session hijackers that defeat two-factor authentication.\n\nYou will learn how to identify physical overlay stickers, inspect hidden destination domains, and lock down your accounts against dynamic token theft.\n\nThis video is produced strictly for educational and consumer protection purposes.\n\nSources: FBI Internet Crime Complaint Center, Federal Trade Commission, and Cybersecurity and Infrastructure Security Agency.",
+  "pinned_comment": "Would you have spotted the fake sticker on that parking meter in Trap #1? Yes or No.",
+  "tags": [
+    "qr code scams",
+    "quishing",
+    "cyber security",
+    "parking meter scam",
+    "phishing scam",
+    "fbi warning",
+    "ftc fraud alert",
+    "aitm attack",
+    "session hijacking",
+    "crypto atm scam",
+    "identity theft",
+    "two factor authentication",
+    "online safety",
+    "bank fraud"
+  ],
+  "entity_tags": [
+    "fbi_ic3",
+    "ftc",
+    "cisa",
+    "evilproxy",
+    "microsoft_365",
+    "sunpass",
+    "fastrak",
+    "yubikey"
+  ],
+  "thumbnail_path": null,
+  "thumbnail_text": "DON'T SCAN THIS",
+  "narrator": {
+    "engine": "auto",
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_voice": "Charon",
+    "style_notes": "A gripping modern true-crime YouTube narrator: energetic, confident and brisk (about 165 words per minute), punchy on short lines, urgent during attacks, a tiny beat before reveals, and quick, warm reassurance on advice. Never slow, sleepy or theatrical.",
+    "kokoro_voice": "am_michael",
+    "kokoro_speed": 1.1
+  },
+  "caption_mode": "cc_only",
+  "title_card_sec": 3.0,
+  "end_screen_sec": 10.0,
+  "sources": [
+    {
+      "name": "FBI IC3 Parking Meter PSA",
+      "url": "https://www.ic3.gov/Media/Y2022/PSA220118"
+    },
+    {
+      "name": "FBI IC3 Toll Road Quishing Alert",
+      "url": "https://www.ic3.gov/Media/Y2024/PSA240412"
+    },
+    {
+      "name": "CISA Cybersecurity Advisories",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
+    },
+    {
+      "name": "FTC Bitcoin ATM Fraud Data Spotlight",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-data-shows-massive-increase-losses-bitcoin-atm-scams-consumers-lost-more-110-million-2023"
+    },
+    {
+      "name": "CISA Phishing-Resistant MFA Fact Sheet",
+      "url": "https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa"
+    },
+    {
+      "name": "FTC Consumer Alert: Scammers Using QR Codes",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-are-using-qr-codes-steal-your-personal-information"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch00_the_invisible_redirect",
+      "kind": "intro",
+      "chapter_title": "The Invisible Redirect",
+      "card_kicker": "INTRO",
+      "card_subtitle": "How a simple camera scan turns your phone into an open backdoor",
+      "hud_chapter_label": "INTRO - THE QUISHING EPIDEMIC",
+      "show_title_card": false,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "FBI IC3 & FTC",
+      "source_url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-are-using-qr-codes-steal-your-personal-information",
+      "verified_facts": [
+        "Victims lost $12.5 billion to cybercrime in 2023 according to the FBI Internet Crime Complaint Center, with phishing remaining the number one reported crime.",
+        "The FTC issued a nationwide warning in December 2023 confirming scammers are weaponizing QR codes to harvest personal credentials.",
+        "Phishing and spoofing accounted for 298,878 formal complaints submitted to the FBI IC3 in 2023 alone."
+      ],
+      "victim_persona": "senior",
+      "scammer_persona": "syndicate_operator",
+      "authority_persona": "consumer_advocate",
+      "blocks": [
+        {
+          "mood": "cold_open",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "In Lytham St Annes, a grandmother scanned one parking code",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and lost thirteen thousand pounds in minutes.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "ACCOUNT DRAIN IN PROGRESS",
+                "title": null,
+                "body": "Alert: Unauthorized withdrawal of \u00a313,000.00 confirmed.",
+                "highlight": null,
+                "stamp": "Today 11:42 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "Lancashire Bank Fraud Desk",
+                "url": "secure-council-pay.co.uk",
+                "amount": "\u00a313,000.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Victims lost twelve point five billion dollars last year,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Lost to Cybercrime in 2023",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI Internet Crime Complaint Center (IC3)",
+                "count_to": 12.5,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "with phishing remaining the number one reported cybercrime.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Now, federal watchdogs warn malicious QR codes are everywhere.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FTC CONSUMER WARNING",
+                "title": "Scammers are using QR codes to steal your personal information",
+                "body": null,
+                "highlight": "QR codes",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "We're breaking down five traps, each worse than the last,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "climbing from sidewalk stickers to enterprise proxy attacks.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "Quishing Threat Escalation",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Parking Decoys",
+                  "Fake Citations",
+                  "Email Gateways",
+                  "Crypto Kiosks",
+                  "AiTM Proxies"
+                ],
+                "item_labels": [
+                  "Level 1",
+                  "Level 2",
+                  "Level 3",
+                  "Level 4",
+                  "Level 5"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Can multi-factor authentication protect you when proxies steal active sessions?",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Let's find out.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "First up: The Parking Meter Decoy.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "glitch_zap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch01_parking_meter_overlay",
+      "kind": "trap",
+      "chapter_title": "The Parking Meter Decoy",
+      "card_kicker": "TRAP #01",
+      "card_subtitle": "Counterfeit vinyl stickers pasted directly over municipal payment displays",
+      "hud_chapter_label": "TRAP 01 / 05 - METER STICKERS",
+      "show_title_card": true,
+      "threat_level": 4,
+      "threat_label": "ELEVATED",
+      "source_name": "FBI IC3",
+      "source_url": "https://www.ic3.gov/Media/Y2022/PSA220118",
+      "verified_facts": [
+        "In January 2022, Austin Police discovered fraudulent QR code stickers affixed to over 65 downtown parking meters.",
+        "The counterfeit stickers routed drivers to a lookalike portal mimicking legitimate municipal parking payment systems.",
+        "The scam captures credit card data directly on attacker-controlled servers while the parking meter hardware remains uncompromised.",
+        "FBI IC3 issued a nationwide PSA warning drivers that criminals tamper with physical street pay stations to divert consumer funds."
+      ],
+      "victim_persona": "commuter",
+      "scammer_persona": "cyber_gang",
+      "authority_persona": "police",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You tap pay on your phone, but parking enforcement sees zero record.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "In January 2022, Austin Police uncovered a brazen street-level scam",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "AUSTIN TEXAS",
+                "title": "Austin Police discover fraudulent QR stickers on 65 downtown meters",
+                "body": "Scammers pasted decals directly over municipal street pay stations to divert driver payments.",
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "hitting over sixty-five public parking meters across the downtown district.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Attackers targeted municipal pay stations without ever cracking open the physical machines.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "CASE FILE: AUSTIN METER STICKERS",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Austin, Texas",
+                  "65+ Downtown Meters",
+                  "passportparking[.]com clone",
+                  "Direct Card Harvesting"
+                ],
+                "item_labels": [
+                  "Location",
+                  "Target Count",
+                  "Fake Domain",
+                  "Method"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The meter hardware was clean. The trap was hiding in plain sight.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You pull up to an open curb space, running late.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "running",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You hurry out and spot a meter decal: Quick Pay.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Your phone camera scans it, launching an identical municipal payment page.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "SPOOFED PARKING GATEWAY",
+                "title": null,
+                "body": "Austin Municipal Street Parking: Pay $4.50 for 2 hours. Enter payment info below.",
+                "highlight": null,
+                "stamp": "Today 8:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "License Plate",
+                  "Card Number",
+                  "CVV"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "City Parking Authority",
+                "url": "passportparking-pay.top",
+                "amount": "$4.50",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The site asks for your license plate and credit card.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "You submit four dollars, but a cyber gang captures your card.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "Your sensitive credentials stream straight into an overseas attacker-controlled database.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Counterfeit Decal",
+                  "Spoofed Site",
+                  "Attacker Server",
+                  "Offshore Card Drain"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "qr",
+                  "globe",
+                  "server",
+                  "money"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The crooks immediately prepare unauthorized offshore subscription drains.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Meanwhile, the parking meter never receives your payment at all.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Within minutes, your bank pings: an eighty-nine dollar recurring offshore charge.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNAUTHORIZED CHARGE DETECTED",
+                "title": null,
+                "body": "Did you authorize an $89.00 payment to VIP Media Cyprus? Reply YES or NO.",
+                "highlight": null,
+                "stamp": "Today 8:19 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "Chase Fraud Alert",
+                "url": "chase.com",
+                "amount": "$89.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "You return to find a fifty-dollar parking ticket on your windshield.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "Over sixty-five downtown pay stations were compromised across Austin alone,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Austin Meters Compromised",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Austin Police Department (2022)",
+                "count_to": 65.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "prompting nationwide warnings from the FBI over street pay station tampering.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the payment domain.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: UNVERIFIED DOMAIN",
+                "title": null,
+                "body": "Pay downtown parking session: $4.50. Instant confirmation.",
+                "highlight": null,
+                "stamp": "Today 8:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "City Parking Checkout",
+                "url": "passportparking-checkout.online",
+                "amount": "$4.50",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Real cities never route street meter payments through weird generic domains.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Feel the placard. It is a raised vinyl sticker pasted over metal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "Factory municipal displays never use glued-on paper or vinyl.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Here is how you shut this street trap down.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Rule number one: never scan QR stickers on public meters.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "PARKING METER DEFENSE",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never scan physical QR stickers on meters",
+                  "Download official city apps directly",
+                  "Use physical card slot or cash"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Download verified apps like ParkMobile or PayByPhone from official app stores.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Or pay using the meter's built-in chip reader or coins.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Up next, trap 2: The Counterfeit Citation.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch02_paper_citation_fine",
+      "kind": "trap",
+      "chapter_title": "The Counterfeit Citation",
+      "card_kicker": "TRAP #02",
+      "card_subtitle": "Fake government violation notices delivered by mail to harvest full identities",
+      "hud_chapter_label": "TRAP 02 / 05 - CITATION TRAP",
+      "show_title_card": true,
+      "threat_level": 6,
+      "threat_label": "HIGH",
+      "source_name": "FBI IC3",
+      "source_url": "https://www.ic3.gov/Media/Y2024/PSA240412",
+      "verified_facts": [
+        "The FBI IC3 received over 2,000 complaints across multiple states in April 2024 concerning fraudulent highway toll collection notices.",
+        "Lookalike domains impersonated legitimate toll operators like SunPass, FasTrak, and E-ZPass using urgent 48-hour payment ultimatums.",
+        "The fraudulent portals request small charges between $5 and $15 to disarm suspicion while exfiltrating credit card numbers and Social Security numbers."
+      ],
+      "victim_persona": "homeowner",
+      "scammer_persona": "syndicate_operator",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "A crisp white envelope arrives in your mailbox,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "front_door_delivery",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "bearing official state seals and an urgent final warning.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FEDERAL ADVISORY",
+                "title": "FBI WARNS OF COUNTERFEIT TOLL CITATIONS",
+                "body": null,
+                "highlight": "COUNTERFEIT TOLL CITATIONS",
+                "stamp": null,
+                "source": "FBI IC3",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "State toll authorities didn't send it.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Over two thousand drivers reported the identical scheme in days,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "COMPLAINTS RECORDED IN APRIL 2024",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI IC3",
+                "count_to": 2000.0,
+                "prefix": "",
+                "suffix": "+",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "triggering an emergency alert from federal investigators.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You tear it open to find an unpaid highway violation,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "demanding an immediate twelve-dollar toll settlement.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "48-HOUR PAYMENT ULTIMATUM",
+                "title": null,
+                "body": "Immediate settlement required to prevent vehicle registration suspension.",
+                "highlight": null,
+                "stamp": "Urgent Notice",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Full Name",
+                  "Card Number",
+                  "CVV"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "State Toll Enforcement",
+                "url": "toll-express-service.top",
+                "amount": "$11.69",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "A bold warning threatens vehicle registration suspension within forty-eight hours.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "That printed QR code routes you past official security,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "PAPER CITATION HIJACK",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Mailed Notice",
+                  "Printed QR Code",
+                  "Cloned Gateway",
+                  "Identity Theft"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "mail",
+                  "qr",
+                  "globe",
+                  "user"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "landing on a mirror copy of SunPass and FasTrak.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Because the fine is under fifteen dollars, you don't hesitate.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "DISARMING LOW-DOLLAR TRAP",
+                "title": null,
+                "body": "Enter SSN and billing address to verify registered owner record.",
+                "highlight": null,
+                "stamp": "Secure Checkout",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Card Number",
+                  "CVV",
+                  "Social Security #"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "E-ZPass Authority",
+                "url": "ezpass-state-pay.top",
+                "amount": "$11.69",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You type your card number to make it go away.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Along with your billing address and Social Security number.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "They weren't looking for a twelve-dollar toll payment.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "ANNUAL U.S. CONSUMER FRAUD LOSSES",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FTC Consumer Sentinel",
+                "count_to": 10.0,
+                "prefix": "$",
+                "suffix": "BILLION",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "In seconds, offshore syndicate servers log every field.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "They unlocked your financial profile to sell on dark web forums.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "cash_flying",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Your credit profile is breached before you even toss the envelope.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the greeting: it addresses you as 'Vehicle Owner', omitting your car make, model, or license plate.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "THE MISSING DATA",
+                "title": null,
+                "body": "Notice issued to Vehicle Owner: Pay immediately to avoid DMV registration suspension.",
+                "highlight": "Vehicle Owner",
+                "stamp": "Immediate Action",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Card Number",
+                  "CVV"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "State Toll Services",
+                "url": "state-toll-clearance.top",
+                "amount": "$11.69",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Official citations always include your verified vehicle registration details.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Scammers spray identical generic paper letters across entire neighborhoods,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "hoping blind panic will override your common sense.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Here's how to neutralize paper citation fraud immediately.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "First, never scan a QR code printed on unexpected physical letters.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "CITATION DEFENSE PROTOCOL",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never scan QR codes on paper mail",
+                  "Type state toll URLs directly into browser",
+                  "Verify plate number matches registration",
+                  "Check citations via official DMV account"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always type your state toll agency's web address manually.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If a notice lacks your vehicle's specific license plate, tear it up.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Legitimate highway departments never settle citations through anonymous barcode redirects.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Paper mail can deceive your senses, but the stakes turn catastrophic when counterfeit codes breach your enterprise inbox in The Blind Gateway.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch03_m365_gateway_evasion",
+      "kind": "trap",
+      "chapter_title": "The Blind Gateway",
+      "card_kicker": "TRAP #03",
+      "card_subtitle": "Embedding phishing URLs into images to bypass corporate email scanners",
+      "hud_chapter_label": "TRAP 03 / 05 - GATEWAY BLINDSPOT",
+      "show_title_card": true,
+      "threat_level": 7,
+      "threat_label": "SEVERE",
+      "source_name": "CISA & Cofense",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+      "verified_facts": [
+        "In August 2023, security researchers detected over 1,000 quishing emails that bypassed secure enterprise gateways at a major US energy firm.",
+        "Standard Secure Email Gateways scan inbound text and active HTML hyperlinks, leaving image-based PNG QR codes unparsed.",
+        "Attacker campaigns lure targets to use personal smartphone cameras, moving the victim off secure corporate networks onto cloned login portals."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "phishing_ninja",
+      "authority_persona": "it_security",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "A corporate desk worker glances at an urgent morning notification",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "that slipped cleanly past multi-million-dollar corporate email firewalls.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "CYBER INCIDENT ALERT",
+                "title": "Over 1,000 Quishing Emails Hit US Energy Firm",
+                "body": "Malicious QR codes bypass corporate enterprise security gateways undetected.",
+                "highlight": "1,000 Quishing Emails",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "In August 2023, researchers at Cofense tracked a coordinated campaign",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "alert",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "targeting enterprise staff across a critical national energy company.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "INCIDENT DOSSIER: ENERGY SECTOR INTRUSION",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Major US Energy Firm",
+                  "PNG QR Code Embedding",
+                  "Cloned Microsoft 365 Portal",
+                  "1,000+ Gateway Bypasses"
+                ],
+                "item_labels": [
+                  "Target",
+                  "Bypass Method",
+                  "Payload",
+                  "Volume"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Stay tuned, because later we'll expose the ultimate threat, The Session Hijack.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The email subject line reads: Mandatory Microsoft Authenticator reset.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "suspicious",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "Secure email gateways inspect inbound plaintext and live hyperlinks,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Scanner Ignores PNG",
+                  "Victim Scans Code",
+                  "Bypasses Firewall",
+                  "Stolen Session"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "mail",
+                  "qr",
+                  "server",
+                  "key"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "but attackers hide the malicious redirect inside a static PNG image.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "evil_grin",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "The scanner sees zero suspicious links, stamping the email as verified.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Embedding phishing URLs into images allows malicious emails to bypass automated gateway analysis entirely.",
+                "highlight": null,
+                "stamp": null,
+                "source": "CISA & Cofense Security Advisory",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You pull out your personal phone and point the camera at your desktop screen.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "alert",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "That single camera scan moves your device completely off the protected corporate network.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "EXTERNAL NETWORK REDIRECT",
+                "title": null,
+                "body": "Corporate 2FA enrollment. Scan desktop barcode to re-link mobile authenticator credentials.",
+                "highlight": null,
+                "stamp": "Today 08:42 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Username",
+                  "Password",
+                  "Current Code"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Microsoft IT Verification",
+                "url": "login-microsoft-auth-sec.net",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Over cellular data, your phone opens an identical clone of Microsoft 365.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "smug",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "You type your enterprise password. Gone. Credentials harvested in real time.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "shocked",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Over one thousand employees in a single firm fell into the exact same trap.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Quishing Emails Bypassing Security Gateways",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Cofense Threat Research",
+                "count_to": 1000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Attackers leverage compromised accounts to access internal emails, customer records, and corporate clouds.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "warning",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "alarm_ping"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the setup instruction.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: SCANNING MONITOR WITH PHONE",
+                "title": null,
+                "body": "Aim your personal smartphone camera at your office monitor to configure corporate multi-factor authentication.",
+                "highlight": "Aim your personal smartphone camera at your office monitor",
+                "stamp": "Today 08:44 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Corporate ID",
+                  "Work Password"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "IT Support Desk",
+                "url": "m365-authenticator-sync.com",
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Real enterprise IT departments never ask you to aim your personal camera",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "at a computer monitor to establish multi-factor authentication.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "CISA urges workers to never scan barcodes delivered inside desktop work emails.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "CISA ENTERPRISE DEFENSE PROTOCOL",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never scan email QR codes on company screens",
+                  "Verify IT requests directly in official workplace chat",
+                  "Configure multi-factor tokens through internal settings"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Up next, trap 4: The Crypto ATM Diversion.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch04_crypto_kiosk_diversion",
+      "kind": "trap",
+      "chapter_title": "The Crypto ATM Diversion",
+      "card_kicker": "TRAP #04",
+      "card_subtitle": "Impostor federal agents weaponizing physical kiosks for irreversible cash-outs",
+      "hud_chapter_label": "TRAP 04 / 05 - CRYPTO REDIRECTION",
+      "show_title_card": true,
+      "threat_level": 9,
+      "threat_label": "CRITICAL",
+      "source_name": "Federal Trade Commission",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-data-shows-massive-increase-losses-bitcoin-atm-scams-consumers-lost-more-110-million-2023",
+      "verified_facts": [
+        "FTC data revealed consumer losses to Bitcoin ATM fraud surpassed $110 million in 2023, quadrupling across a three-year span.",
+        "Older adults were disproportionately targeted by impostors, reporting a median personal loss of $10,000 at crypto kiosks.",
+        "Scammers provide victims with a QR code claiming it represents a Federal Reserve insured locker or protective depository key.",
+        "Scanning the attacker QR code at the ATM directly routes deposited physical currency into an irreversible, non-custodial blockchain wallet."
+      ],
+      "victim_persona": "senior",
+      "scammer_persona": "fake_agent",
+      "authority_persona": "bank_fraud_team",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Ten thousand dollars in cash, vanished inside a grocery store kiosk.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "According to the Federal Trade Commission, Bitcoin ATM fraud quadrupled",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FEDERAL TRADE COMMISSION",
+                "title": "FTC Warns Bitcoin ATM Losses Surpassed $110 Million",
+                "body": null,
+                "highlight": "$110 Million",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "surpassing one hundred and ten million dollars in a single year.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Total Bitcoin ATM Losses in 2023",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Trade Commission",
+                "count_to": 110000000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "And older adults are taking the hardest hit,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "FTC Kiosk Fraud Profile",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Older Adults",
+                  "$10,000 Median",
+                  "Irreversible Blockchain"
+                ],
+                "item_labels": [
+                  "Target Demographic",
+                  "Median Loss",
+                  "Settlement Method"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "reporting a median loss of ten thousand dollars.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It starts with a high-stakes phone call.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "ai_voice_box"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "A caller claiming to be a federal agent issues a terrifying warning:",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "IMPOSTOR FEDERAL AGENT",
+                "title": null,
+                "body": "URGENT: Federal asset seizure warrant active. Liquidate account funds immediately to access protective depository key.",
+                "highlight": "protective depository key",
+                "stamp": "Today 11:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (202) 555-0198",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "your bank accounts are flagged for immediate seizure.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "To shield your life savings, you're ordered to withdraw physical cash",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "running",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and rush to a local cryptocurrency kiosk.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The agent promises a temporary, government-insured safety locker.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Impostor Alert",
+                  "Bank Cash Withdrawal",
+                  "Scan Barcode Key",
+                  "Irreversible Ledger"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "phone",
+                  "money",
+                  "qr",
+                  "server"
+                ],
+                "attacker_index": 0,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Then, they text a digital deposit barcode directly to your phone.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "DEPOSIT BARCODE",
+                "title": null,
+                "body": "Scan this digital depository key at the kiosk scanner to secure your federal insurance voucher.",
+                "highlight": "digital depository key",
+                "stamp": "Today 11:28 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (202) 555-0198",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Standing at the kiosk, you hold up your screen to the scanner.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Bill after bill feeds into the slot.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "cash_flying",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Every banknote is converted instantly into cryptocurrency",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "The Kiosk Liquidation Chain",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Cash Inserted",
+                  "Private Key Routed",
+                  "Blockchain Settled"
+                ],
+                "item_labels": [
+                  "T+00m",
+                  "T+02m",
+                  "T+05m"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "and routed straight to the attacker's anonymous non-custodial wallet.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable",
+                "data_packets"
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Gone. All of it.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Ten thousand dollars permanently etched into the blockchain",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Senior Median Kiosk Loss",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FTC Consumer Sentinel",
+                "count_to": 10000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "with zero chargeback protection and no customer support to reverse it.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the trap? Look at the claim: a Federal Reserve insured safety locker.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: FAKE FEDERAL LOCKER",
+                "title": null,
+                "body": "Scan this barcode at kiosk to deposit funds into your Federal Reserve insured safety locker.",
+                "highlight": "Federal Reserve insured safety locker",
+                "stamp": "Today 11:30 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (202) 555-0198",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "No federal agency maintains public cryptocurrency lockers.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The Federal Trade Commission warns that the moment someone demands cash at a kiosk,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Government Agency Rules",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never Demand Cash Withdrawals",
+                  "No Federal Reserve Crypto Lockers",
+                  "Zero In-Person Kiosk Barcodes"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "you are speaking directly to a criminal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Here is how to protect your savings right now.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "First, hang up immediately if any caller orders you to liquidate bank funds.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "FTC Anti-Kiosk Protocol",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Hang Up on Government Callers",
+                  "Never Scan Texted Barcodes",
+                  "Verify Accounts at Local Branch"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Second, walk into your local bank branch to verify any supposed account flags.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Remember: scanning a stranger's QR code at an ATM is identical to handing over raw cash.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "CONSUMER ALERT",
+                "title": "Cryptocurrency Kiosks Are Irreversible",
+                "body": null,
+                "highlight": "Irreversible",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Hang up the phone, protect your cash, and prepare for our final threat:",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "The Session Hijack.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch05_aitm_session_hijack",
+      "kind": "trap",
+      "chapter_title": "The Session Hijack",
+      "card_kicker": "TRAP #05",
+      "card_subtitle": "Reverse-proxy relays that intercept live session tokens and defeat standard 2FA",
+      "hud_chapter_label": "TRAP 05 / 05 - AITM INTERCEPT",
+      "show_title_card": true,
+      "threat_level": 10,
+      "threat_label": "MAXIMUM",
+      "source_name": "CISA & Proofpoint",
+      "source_url": "https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa",
+      "verified_facts": [
+        "Adversary-in-the-Middle reverse proxies like EvilProxy targeted over 120,000 Microsoft 365 accounts, bypassing standard multi-factor authentication.",
+        "The malicious proxy acts as a dynamic man-in-the-middle, relaying authentication requests between the victim and the legitimate service in real time.",
+        "When the victim completes an SMS or push 2FA prompt, the proxy intercepts the resulting HTTP bearer session cookie.",
+        "Attackers import the stolen session cookie into their own browser to achieve full account takeover without ever needing the account password."
+      ],
+      "victim_persona": "shop_owner",
+      "scammer_persona": "hoodie_hacker",
+      "authority_persona": "it_security",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You tap approve on your two-factor app,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "thinking your supplier portal is completely safe.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Seconds later, your entire commercial account is gone.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "alert",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "This is Trap Five: Adversary-in-the-Middle.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "THREAT LEVEL 10/10",
+                "title": "Adversary-in-the-Middle Session Hijacking Targets 120,000 Accounts",
+                "body": null,
+                "highlight": "Adversary-in-the-Middle",
+                "stamp": null,
+                "source": "CISA & Proofpoint",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Security researchers caught platforms like EvilProxy",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "evil_grin",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "compromising over one hundred twenty thousand executive accounts.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Microsoft 365 Accounts Targeted via AiTM Proxies",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Proofpoint Security Research",
+                "count_to": 120000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "A shop owner receives a urgent verification email,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "suspicious",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "instructing them to re-authenticate their inventory access.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "INVENTORY RELAY PORTAL",
+                "title": null,
+                "body": "Executive access re-verification required. Scan QR code to authenticate session.",
+                "highlight": null,
+                "stamp": "Today 8:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Email Address",
+                  "Password"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Supplier Portal Auth",
+                "url": "auth-gateway-verify.workers.dev",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "They scan the embedded QR code with their smartphone.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The site loads what appears to be the real Microsoft portal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "smug",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "The victim enters their password and satisfies their authenticator prompt.",
+              "hold_sec": 0.2,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "PUSH NOTIFICATION",
+                "title": null,
+                "body": "Approve sign-in request for Microsoft 365. If this was not you, deny immediately.",
+                "highlight": "Microsoft 365",
+                "stamp": "Today 8:16 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "Microsoft Auth",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "They think they've securely logged into work.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "But in the middle sits a malicious reverse-proxy server.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "evil_grin",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "It relays credentials live to the legitimate provider,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Victim Phone",
+                  "EvilProxy Relay",
+                  "Authentic M365",
+                  "Session Cookie Stolen"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "phone",
+                  "server",
+                  "lock",
+                  "cookie"
+                ],
+                "attacker_index": 1,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "then intercepts the authenticated session cookie on completion.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "smug",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "The attackers inject that cookie into their browser,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "evil_grin",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "taking full control without ever needing your password again.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "AITM SESSION INTERCEPT",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "EvilProxy Reverse Relay",
+                  "Dynamic Cookie Interception",
+                  "Bypasses Standard 2FA Prompts",
+                  "Full Commercial Account Takeover"
+                ],
+                "item_labels": [
+                  "ATTACK TYPE",
+                  "EXPLOIT",
+                  "IMPACT",
+                  "RESULT"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Not a single security alarm triggered.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "shocked",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag?",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: WORKERS.DEV RELAY DOMAIN",
+                "title": null,
+                "body": "Authenticate session via corporate relay.",
+                "highlight": null,
+                "stamp": "Today 8:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Work Email",
+                  "MFA Passcode"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Identity Gateway",
+                "url": "auth-gateway-verify.workers.dev",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Look closely at the destination URL.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "It routes through an unfamiliar Cloudflare worker domain,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "not your official company portal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Federal guidance from CISA is clear.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Standard SMS codes and push approvals",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "can no longer protect you from reverse proxies.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Organizations must transition to phishing-resistant MFA to mitigate AiTM reverse proxy attacks.",
+                "highlight": null,
+                "stamp": null,
+                "source": "CISA Technical Advisory",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You need hardware security keys or FIDO standards.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "AITM DEFENSE PROTOCOL",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Enforce FIDO2 Phishing-Resistant MFA",
+                  "Inspect Redirect Domains Before Scanning",
+                  "Bind Tokens with Device Conditional Access"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Never approve a login without verifying the exact URL bar.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "alert",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Next up: we reveal the complete system in The Quishing Defense Playbook.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch06_defense_playbook",
+      "kind": "defense",
+      "chapter_title": "The Quishing Defense Playbook",
+      "card_kicker": "THE PLAYBOOK",
+      "card_subtitle": "Federal verification standards and cryptographic safeguards to neutralize quishing",
+      "hud_chapter_label": "THE DEFENSE PLAYBOOK",
+      "show_title_card": true,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "FTC & CISA",
+      "source_url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-are-using-qr-codes-steal-your-personal-information",
+      "verified_facts": [
+        "The FTC mandates checking the smartphone camera URL preview before opening any destination link to catch shortened or misspelled domains.",
+        "CISA establishes FIDO2 and WebAuthn hardware security keys as the gold standard defense against Adversary-in-the-Middle proxy attacks.",
+        "Cryptographic public-key authentication binds security handshakes to the verified address bar domain, neutralizing reverse-proxy token theft."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "syndicate_boss",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Here is your sixty-second defense playbook to shut down quishing permanently.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The FTC warns that scammers rely on you tapping without reading.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Scammers are using QR codes to steal your personal information.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Trade Commission",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Rule one: never scan payment codes on outdoor parking meters or random mail.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "warning",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always inspect your phone camera's link preview before you tap it.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "CHECK PREVIEW DOMAIN",
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": "Today 9:41 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Card Number",
+                  "Expiration",
+                  "CVV"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Municipal Parking",
+                "url": "passportparking-pay.top",
+                "amount": "$15.00",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "If that preview shows a misspelled domain or URL shortener, stop immediately.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "suspicious",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Type the official municipal or banking address into your browser by hand.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "STREETWISE VERIFICATION",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Inspect camera URL preview",
+                  "Never scan mailed citations",
+                  "Type agency URLs manually"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "For enterprise log-ins, standard push alerts and SMS codes aren't enough anymore.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "explaining",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "CISA designates FIDO2 and WebAuthn hardware keys as the gold standard.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "FIDO2 and WebAuthn hardware security keys remain the gold standard defense against AitM proxy attacks.",
+                "highlight": null,
+                "stamp": null,
+                "source": "CISA",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Hardware passkeys bind your cryptographic handshake directly to the verified browser domain,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "panicked",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "completely blinding reverse proxies and stopping session token theft in its tracks.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "confident",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "When suspicious QR codes arrive by text message, forward them to 7726.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "FORWARD TO 7726",
+                "title": null,
+                "body": "URGENT: Toll balance due. Scan QR to avoid DMV suspension.",
+                "highlight": "Toll balance due",
+                "stamp": "Today 10:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "report_spam",
+                "sender": "+1 (202) 555-0147",
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "That single tap flags malicious infrastructure directly across national carrier networks.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "resolve",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Quishing only works when panic blinds you to the physical destination.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Inspect the preview, lock down accounts with passkeys, and type official domains.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "THE ZERO-TRUST CHECKLIST",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Read URL before tapping",
+                  "Use hardware passkeys",
+                  "Type official web domains",
+                  "Forward junk texts to 7726"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Once you slow down, their slick stickers and fake portals fall apart.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "parking_lot_qr",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The syndicates lose their leverage the exact second you verify the domain.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "confident",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "shocked",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Which of these five quishing traps came closest to catching you off-guard?",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Drop your story in the comments, hit subscribe, and stay safe out there.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

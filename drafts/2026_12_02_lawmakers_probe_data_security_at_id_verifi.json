@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_02_lawmakers_probe_data_security_at_id_verifi",
+  "source_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+  "source_name": "Krebs on Security",
+  "published_date": "2026-12-02",
+  "verified_facts": [
+    "A data breach at IDScan.net exposed digital scans of more than 153 million driver's licenses from people in the US and Canada.",
+    "Stolen scans included infrared and ultraviolet image layers, allowing attackers to construct license forgeries capable of passing automated security checks.",
+    "Lawmakers sent letters to IDScan.net, Clear, Intellicheck, ID.me, and Persona probing why basic product tiers default to retaining customer ID images indefinitely."
+  ],
+  "title": "153M Driver Licenses Leaked from ID Verification Firm!",
+  "description": "IDScan.net leaked digital scans of over 153 million driver's licenses to darknet sellers. How it worked: 1. Customer IDs are scanned at checkouts and verification apps. 2. Default settings stored full infrared and UV scans in cloud servers indefinitely. 3. Hackers breached the cloud and listed millions of identities for sale. How to stay safe: Refuse unnecessary physical ID scans and demand services delete stored identity scans immediately. Sources: Krebs on Security",
+  "pinned_comment": "Should verification companies be banned from saving scanned driver's licenses forever? Yes or No",
+  "tags": [
+    "idscan breach",
+    "driver license leak",
+    "nexus darknet",
+    "identity theft",
+    "data breach 2026",
+    "id verification leak",
+    "krebs on security",
+    "cybersecurity news",
+    "data privacy",
+    "scam alert",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "idscan_net",
+    "nexus_darknet",
+    "driver_license_breach",
+    "id_verification_privacy",
+    "zero_trust_security"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 opens in host_studio with host presenting floating phone UI displaying 153M driver license leak alert, directly matching the spoken hook line.",
+  "loop_bridge_note": "Shot 16 delivers a complete closing thought in host_studio, resolving cleanly before auto-loop seamlessly restarts Shot 1.",
+  "victim_persona": "commuter",
+  "scammer_persona": "syndicate_boss",
+  "authority_persona": "federal_agent",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "One tiny detail exposed 153 million driver's licenses",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "pip",
+        "sender": "DATA ALERT",
+        "body": "153M Driver Licenses Leaked Online",
+        "url": "nexus-market.onion/idscan",
+        "amount": null,
+        "stamp": "BREACHED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL DATA LEAK"
+    },
+    {
+      "shot_id": 2,
+      "beat": "hook",
+      "narration_text": "and put full identity scans up for sale",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "NEXUS DARKNET MARKET",
+        "body": "170 Million North American ID Records",
+        "highlight_red_text": "153M Licenses Exposed",
+        "badge_text": "IDENTITY FOR SALE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "tense_pulse",
+      "hud_label": "DATA DRAIN"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "Every time you scan your ID at a store",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "checkout_counter",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "tense_pulse",
+      "hud_label": "ID SCAN VERIFY"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "that image gets uploaded directly to cloud servers",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "whip_pan",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "CLOUD STORAGE"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "where dark web markets scraped them all",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "EXFILTRATION"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "including full infrared and ultraviolet scans of official IDs",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "SECURITY SCAN DATA",
+        "body": "Infrared & UV Security Layer Scans",
+        "highlight_red_text": "UV Security Scans Stolen",
+        "badge_text": "FORGERY TEMPLATES",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "SECURITY EXPOSED"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "allowing hackers to clone licenses that pass security checks",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "IDENTITY CLONED"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "without anyone knowing their data was stolen!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "SILENT BREACH"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "Congress is now probing how these firms store data",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "courtroom_jail",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "CONGRESS PROBE"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "because default settings saved scanned IDs forever",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "CLOUD RETENTION POLICY",
+        "body": "Default Setting: Retain All Records Indefinitely",
+        "highlight_red_text": "Retain All Records",
+        "badge_text": "NO AUTO-DELETE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "INFINITE STORAGE"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "unless companies paid extra for auto-deletion!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "app_store_listing",
+        "header": "IDSCAN.NET TIERS",
+        "body": "Auto-Delete & Tokenization",
+        "highlight_red_text": "Premium Tier Only",
+        "badge_text": "PAY FOR PRIVACY",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "PAYWALL PRIVACY"
+    },
+    {
+      "shot_id": 12,
+      "beat": "twist_defense",
+      "narration_text": "Spot the red flag!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "bank_vault",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        },
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "RED FLAG WARNING"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Basic verification tiers never wipe your scanned identity data",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "BASIC TIER POLICY",
+        "body": "Default setting cannot be changed in Basic Tier",
+        "highlight_red_text": "Cannot Be Changed in Basic",
+        "badge_text": "PERMANENT RISKS",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "EXPOSED BY DEFAULT"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Demand zero-trust data minimization from services holding your info",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "ZERO-TRUST FIX"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and refuse unnecessary physical ID scans whenever possible!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "parking_lot_qr",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "DATA SAFEGUARD",
+        "body": "Request Immediate ID Data Deletion",
+        "url": "idscan.net/privacy-request",
+        "amount": null,
+        "stamp": "PROTECTED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "REFUSE ID SCANS"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Protect your personal details before another database leaks.",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "TRAPBLOCK DEFENSE"
+    }
+  ]
+}

@@ -362,6 +362,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/Dg4N0u8BVbT/",
       "facebook_video_id": "2184912172228849",
       "facebook_permalink": "https://www.facebook.com/reel/2184912172228849/"
+    },
+    {
+      "episode_id": "2026_12_02_lawmakers_probe_data_security_at_id_verifi",
+      "title": "153M Driver Licenses Leaked from ID Verification Firm!",
+      "source_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+      "source_name": "Krebs on Security",
+      "topic_fingerprint": "faf1fddf3e20309a",
+      "entity_tags": [
+        "idscan_net",
+        "nexus_darknet",
+        "driver_license_breach",
+        "id_verification_privacy",
+        "zero_trust_security"
+      ],
+      "published_at_utc": "2026-12-14T07:43:23.958779+00:00",
+      "published_date_ist": "2026-12-14",
+      "publish_target": "all",
+      "youtube_id": "RyLnvFI8PxU",
+      "youtube_url": "https://www.youtube.com/shorts/RyLnvFI8PxU",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18361100221170555",
+      "instagram_permalink": "https://www.instagram.com/reel/Dg68XDnBEio/",
+      "facebook_video_id": "1708780814367394",
+      "facebook_permalink": "https://www.facebook.com/reel/1708780814367394/"
     }
   ]
 }

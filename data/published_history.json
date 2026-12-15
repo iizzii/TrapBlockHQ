@@ -386,6 +386,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/Dg68XDnBEio/",
       "facebook_video_id": "1708780814367394",
       "facebook_permalink": "https://www.facebook.com/reel/1708780814367394/"
+    },
+    {
+      "episode_id": "2026_12_11_fl_studio_tells_users_please_update_to_fix",
+      "title": "FL Studio Flaw Lets Hackers Hijack PC via Beat Files!",
+      "source_url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "e6305b73a143920c",
+      "entity_tags": [
+        "fl_studio",
+        "image_line",
+        "arbitrary_code_execution",
+        "project_file_exploit",
+        "bitmap_parser"
+      ],
+      "published_at_utc": "2026-12-15T12:24:58.985203+00:00",
+      "published_date_ist": "2026-12-15",
+      "publish_target": "all",
+      "youtube_id": "wTWnyqRikqU",
+      "youtube_url": "https://www.youtube.com/shorts/wTWnyqRikqU",
+      "youtube_privacy": "public",
+      "instagram_media_id": "17890257819511683",
+      "instagram_permalink": "https://www.instagram.com/reel/Dg-BWTLzyej/",
+      "facebook_video_id": "2134247973963262",
+      "facebook_permalink": "https://www.facebook.com/reel/2134247973963262/"
     }
   ]
 }

@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_14_microsoft_365_flaw_let_hackers_spoof_100_b",
+  "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-14",
+  "verified_facts": [
+    "Hackers exploited a Microsoft 365 flaw called SoftSeal to spoof over 100 brands in phishing emails that passed SPF and DMARC authentication checks.",
+    "Guardio security researchers estimated over 10 million phishing emails targeted victims using forged headers routed through Microsoft infrastructure.",
+    "Microsoft issued an out-of-band fix on December 6, 2026, deploying containment rules in Defender while urging domain owners to enforce strict DMARC policies."
+  ],
+  "title": "10 Million Fake Emails Bypassed Microsoft 365 Auth!",
+  "description": "Hackers exploited a Microsoft 365 flaw to bypass security checks and spoof over 100 major brands. How it worked: 1. Attackers set up malicious Microsoft tenants. 2. Forged headers trick Exchange into marking phishing emails authentic. 3. Millions of fake messages landed directly in primary inboxes. How to stay safe: Enable strict DMARC policies and never trust email headers blindly. Sources: BleepingComputer",
+  "pinned_comment": "Should email providers refund losses if phishing emails pass verified checks? Yes or No",
+  "tags": [
+    "microsoft 365 flaw",
+    "softseal vulnerability",
+    "email spoofing scam",
+    "dmarc bypass",
+    "spf authentication hack",
+    "microsoft defender",
+    "phishing email warning",
+    "github spoofing",
+    "email security flaw",
+    "cybersecurity news",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "microsoft_365",
+    "email_spoofing",
+    "softseal_flaw",
+    "dmarc_bypass",
+    "phishing_campaign"
+  ],
+  "threat_level": 8,
+  "hook_visual_match_check": "Shot 1 shows rogue server racks pulsing red as malicious emails bypass authentication nodes.",
+  "loop_bridge_note": "Host delivers final warning on DMARC policy which seamlessly connects to Shot 1's hook about hacker email spoofing.",
+  "victim_persona": "office_worker",
+  "scammer_persona": "otp_interceptor",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "Hackers faked emails from over one hundred major brands",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "completely bypassing Microsoft 365 email security checks",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "warning",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "pip",
+        "sender": "Microsoft Security",
+        "body": "Authentication Passed: Genuine Sender",
+        "url": null,
+        "amount": null,
+        "stamp": "VERIFIED",
+        "items": [],
+        "highlight": "Authentication Passed",
+        "flag": "body"
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "phone_buzz",
+      "music_mood": "tense_pulse",
+      "hud_label": "AUTH BYPASSED"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "making malicious messages look totally real!",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "phone_close_up",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "Inbox Notification",
+        "body": "Security Alert: Verify your account now",
+        "highlight_red_text": "Verify your account",
+        "badge_text": "INBOX MATCH",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "PHISHING ATTACK"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "Attackers controlled a fake Microsoft tenant",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "left",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "Tenant Control Panel",
+        "body": "Relaying outbound custom envelopes",
+        "highlight_red_text": "Relaying custom envelopes",
+        "badge_text": "ROGER TENANT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "MALICIOUS TENANT"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "and injected forged headers into outgoing mail",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "Accenture Support",
+        "body": "Header injection spoofing IP address",
+        "url": "accenture.com/login",
+        "amount": null,
+        "stamp": "SPOOFED",
+        "items": [],
+        "highlight": "accenture.com/login",
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "FORGED HEADER"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "tricking system filters into marking them safe!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "right",
+          "face": "shocked",
+          "anim": "pointing",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "Filter Audit Log",
+        "body": "SPF & DMARC Check Status: PASSED",
+        "highlight_red_text": "Status: PASSED",
+        "badge_text": "FILTER BYPASS",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "CHECKS PASSED"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "Over ten million spoofed emails flooded inboxes",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "idle",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA DRAIN"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "impersonating big names like GitHub and Hilton",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "phone_close_up",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "app_store_listing",
+        "header": "GitHub Security Notice",
+        "body": "Password reset required immediately",
+        "highlight_red_text": "Password reset required",
+        "badge_text": "BRAND SPOOF",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "BRAND CLONE"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "without triggering a single warning banner",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "NO WARNINGS"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "Microsoft servers signed the fake headers cryptographically",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "ARC Cryptographic Signature",
+        "body": "arc.chain=pass dkim=pass arc.seal=valid",
+        "highlight_red_text": "arc.seal=valid",
+        "badge_text": "ARC SIGNED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "ARC SIGNED"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "so even Gmail trusted the scam completely!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "Gmail Inbound Verification",
+        "body": "SPF: PASS | DMARC: PASS | Status: Verified",
+        "highlight_red_text": "Status: Verified",
+        "badge_text": "GMAIL VERIFIED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "TRUSTED SCAM"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "Users clicked phishing links inside legitimate threads!",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "shake_impact",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "Corporate SSO",
+        "body": "Sign in to complete credential check",
+        "url": "login-microsoft-auth.com",
+        "amount": null,
+        "stamp": "PHISHING",
+        "items": [],
+        "highlight": "login-microsoft-auth.com",
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": "CREDENTIAL TRAP"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Never rely on trusted headers alone",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "Red Flag Audit",
+        "body": "Mismatched Envelope Sender Address",
+        "highlight_red_text": "Mismatched Envelope Sender",
+        "badge_text": "RED FLAG",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "SPOT THE TRAP"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Microsoft issued a global fix for this flaw",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "Security Advisory MSRC",
+        "body": "Containment deployed worldwide",
+        "highlight_red_text": "Containment deployed",
+        "badge_text": "PATCH ISSUED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "GLOBAL PATCH"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and blocked the sneaky spoofing trick worldwide",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "right",
+          "face": "confident",
+          "anim": "typing",
+          "accessory": "none",
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "takeover",
+        "sender": "Defender Rules",
+        "body": "Block invalid connector IP headers",
+        "url": null,
+        "amount": null,
+        "stamp": "BLOCKED",
+        "items": [],
+        "highlight": "Block invalid connector",
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "RULE ENFORCED"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Enforce strict DMARC settings to secure your domains!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "explaining",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "DMARC Policy",
+        "body": "v=DMARC1; p=reject; rua=mailto:dmarc@org.com",
+        "url": null,
+        "amount": null,
+        "stamp": "PROTECTED",
+        "items": [],
+        "highlight": "p=reject",
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    }
+  ]
+}

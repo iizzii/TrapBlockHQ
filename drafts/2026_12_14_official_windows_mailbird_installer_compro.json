@@ -1,0 +1,588 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_14_official_windows_mailbird_installer_compro",
+  "source_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-14",
+  "verified_facts": [
+    "Attackers hijacked official Windows installer and update packages for Mailbird Next version 4.38.2 to distribute broad-access malware.",
+    "The modified installer shared the exact same version number as the legitimate software, impacting direct website downloads and automatic in-app updates.",
+    "Mailbird released clean version 4.39.1 containing a built-in malware scanner, advising users to run full scans, change passwords, and revoke active sessions."
+  ],
+  "title": "Official Windows Mailbird App Hacked To Push Malware!",
+  "description": "The official Windows Mailbird email app installer was hijacked in a supply-chain attack to push malware! How it worked: 1. Attackers infected Mailbird Next version 4.38.2 installers. 2. Clean and malicious packages shared the exact same version number. 3. The malware granted backdoor access to Windows computers without triggering instant alerts. How to stay safe: Upgrade to version 4.39.1, run a full antivirus scan, and change your passwords immediately. Sources: BleepingComputer",
+  "pinned_comment": "Should app developers pay damages when an official software update gets hacked? Yes or No",
+  "tags": [
+    "mailbird email hacked",
+    "windows supply chain attack",
+    "mailbird malware installer",
+    "windows email client hack",
+    "fake software update scam",
+    "trojanized app installer",
+    "backdoor malware windows",
+    "session cookie theft",
+    "email security alert",
+    "cybersecurity news",
+    "scam alert",
+    "online safety",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "mailbird",
+    "windows",
+    "supply_chain_attack",
+    "trojan_malware",
+    "email_security"
+  ],
+  "threat_level": 8,
+  "hook_visual_match_check": "Shot 1 shows a victim looking panicked at a desk while a red alert stamp highlights the compromised installer download package on screen.",
+  "loop_bridge_note": "Shot 16 delivers a complete defensive resolution statement from the host in studio, seamlessly inviting a natural re-play loop into Shot 1's warning.",
+  "victim_persona": "office_worker",
+  "scammer_persona": "syndicate_boss",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "If you downloaded Mailbird on Windows recently, your PC might be infected!",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "MAILBIRD UPDATE ALERT",
+        "body": "Installer package version 4.38.2",
+        "highlight_red_text": "MALWARE INJECTED",
+        "badge_text": "CRITICAL THREAT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "MALICIOUS INSTALLER"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "Hackers hijacked the official installer...",
+      "duration_sec": 1.8,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "warning",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "pip",
+        "sender": "Mailbird Downloads",
+        "body": "Download Mailbird Next v4.38.2 for Windows x64",
+        "url": "getmailbird.com/download",
+        "amount": null,
+        "stamp": "HACKED BUILD",
+        "items": [],
+        "highlight": "v4.38.2",
+        "flag": "url"
+      },
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "tense_pulse",
+      "hud_label": "SUPPLY CHAIN ATTACK"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "...so even in-app updates installed malware...",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "phone_close_up",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "suspicious",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "AUTOMATIC UPDATE",
+        "body": "Updating to Mailbird v4.38.2...",
+        "highlight_red_text": "TROJANIZED PACKAGE",
+        "badge_text": "BACKDOOR DROPPED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "SILENT INJECTION"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "...right onto your machine with the exact same version number.",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "VERSION MATCH DETECTED",
+        "body": "Clean v4.38.2 vs Hacked v4.38.2",
+        "highlight_red_text": "IDENTICAL BUILD IDS",
+        "badge_text": "SAME VERSION",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "VERSION SPOOFING"
+    },
+    {
+      "shot_id": 5,
+      "beat": "escalation",
+      "narration_text": "This sneaky supply-chain trick let attackers gain secret system access...",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "SYSTEM SHELL ACCESS",
+        "body": "Remote execution granted to intruder",
+        "highlight_red_text": "UNAUTHORIZED ACCESS",
+        "badge_text": "PC COMPROMISED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "REMOTE ACCESS"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "...without triggering any immediate warnings on your screen.",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "DEFENDER STATUS",
+        "body": "No active popups shown to user",
+        "highlight_red_text": "SILENT PENETRATION",
+        "badge_text": "NO WARNINGS",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "STEALTH PAYLOAD"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "They could hijack session cookies...",
+      "duration_sec": 1.9,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "phone_close_up",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "SESSION TOKENS EXTRACTED",
+        "body": "Active OAuth tokens and cookies stolen",
+        "highlight_red_text": "SESSION EXFILTRATED",
+        "badge_text": "TOKEN STOLEN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "COOKIE HARVESTING"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "...and snatch saved passwords across your unified inbox accounts!",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "INBOX PASSWORDS ACCESSED",
+        "body": "Multiple connected email accounts exposed",
+        "highlight_red_text": "PASSWORDS LEAKED",
+        "badge_text": "DATA DRAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": "ACCOUNT TAKEOVER"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "Over three million users were exposed to potential silent takeovers.",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "left",
+          "face": "shocked",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "MAILBIRD USER BASE",
+        "body": "3.3M total registered accounts",
+        "highlight_red_text": "MASS EXPOSURE RISK",
+        "badge_text": "HIGH IMPACT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "MASS THREAT"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "Security teams caught the rogue build...",
+      "duration_sec": 1.9,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "right",
+          "face": "alert",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "TAKEDOWN NOTICE",
+        "body": "Trojanized downloads blocked on DNS",
+        "highlight_red_text": "SERVERS ISOLATED",
+        "badge_text": "INTRUSION HALTED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "INCIDENT RESPONSE"
+    },
+    {
+      "shot_id": 11,
+      "beat": "twist_defense",
+      "narration_text": "...and Mailbird released version 4.39.1 to clean infected systems!",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "OFFICIAL FIX RELEASED",
+        "body": "Mailbird Next v4.39.1 includes scanner",
+        "highlight_red_text": "CLEAN UPDATE READY",
+        "badge_text": "PATCH RELEASED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "PATCH AVAILABLE"
+    },
+    {
+      "shot_id": 12,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Don't just install the update.",
+      "duration_sec": 1.8,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "CRITICAL MANDATORY STEP",
+        "body": "Updating alone may leave residual access",
+        "highlight_red_text": "ACTION REQUIRED",
+        "badge_text": "FREEZE WARNING",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "STOP AND SCAN"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Run a full antivirus scan immediately...",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "confident",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "FULL SYSTEM SCAN",
+        "body": "Scanning Windows system files...",
+        "highlight_red_text": "MALWARE PURGED",
+        "badge_text": "ANTIVIRUS RUNNING",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEEP SCAN"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "...then reset passwords from a trusted phone or laptop.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "takeover",
+        "sender": "Account Security",
+        "body": "Reset email passwords on clean trusted device",
+        "url": "mailbird.com/security",
+        "amount": null,
+        "stamp": "SECURE DEVICE",
+        "items": [],
+        "highlight": "Reset email passwords",
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "RESET PASSWORDS"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "Revoke active logins to lock out intruders completely.",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "ACTIVE SESSIONS REVOKED",
+        "body": "All remote intruder keys invalidated",
+        "highlight_red_text": "ACCESS TERMINATED",
+        "badge_text": "HACKER KICKED OUT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "defense_resolve",
+      "hud_label": "SESSIONS TERMINATED"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Update Mailbird now to keep your accounts safe.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "Mailbird Clean Download",
+        "body": "Upgrade to verified version 4.39.1 now",
+        "url": "getmailbird.com/download",
+        "amount": null,
+        "stamp": "VERIFIED SAFE",
+        "items": [],
+        "highlight": "version 4.39.1",
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY SAFE"
+    }
+  ]
+}

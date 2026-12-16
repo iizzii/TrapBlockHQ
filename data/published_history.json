@@ -410,6 +410,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/Dg-BWTLzyej/",
       "facebook_video_id": "2134247973963262",
       "facebook_permalink": "https://www.facebook.com/reel/2134247973963262/"
+    },
+    {
+      "episode_id": "2026_12_14_microsoft_365_flaw_let_hackers_spoof_100_b",
+      "title": "10 Million Fake Emails Bypassed Microsoft 365 Auth!",
+      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "f053c3fe0254c6f0",
+      "entity_tags": [
+        "microsoft_365",
+        "email_spoofing",
+        "softseal_flaw",
+        "dmarc_bypass",
+        "phishing_campaign"
+      ],
+      "published_at_utc": "2026-12-16T12:16:20.369129+00:00",
+      "published_date_ist": "2026-12-16",
+      "publish_target": "all",
+      "youtube_id": "x68PlCRJeWI",
+      "youtube_url": "https://www.youtube.com/shorts/x68PlCRJeWI",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18136290583704810",
+      "instagram_permalink": "https://www.instagram.com/reel/DhAlKJ5IbWi/",
+      "facebook_video_id": "1185966007278678",
+      "facebook_permalink": "https://www.facebook.com/reel/1185966007278678/"
     }
   ]
 }

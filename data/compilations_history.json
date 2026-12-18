@@ -56,6 +56,20 @@
       "privacy_status": "public",
       "thumbnail_uploaded": true,
       "caption_uploaded": true
+    },
+    {
+      "documentary_id": "2026_12_18_fake_job_scams_5_whatsapp_traps_draining_bank_ac",
+      "title": "Fake Job Scams: 5 WhatsApp Traps Draining Bank Accounts",
+      "published_at_utc": "2026-12-18T18:17:54.301858+00:00",
+      "chapter_count": 7,
+      "total_duration_sec": 725.54,
+      "measured_lufs": -14.16,
+      "narration_engine": "kokoro",
+      "youtube_id": "yPV9_aX6rIk",
+      "youtube_url": "https://www.youtube.com/watch?v=yPV9_aX6rIk",
+      "privacy_status": "public",
+      "thumbnail_uploaded": true,
+      "caption_uploaded": true
     }
   ]
 }

@@ -1,0 +1,4942 @@
+{
+  "schema_version": "2.0.0",
+  "documentary_id": "2026_12_18_fake_job_scams_5_whatsapp_traps_draining_bank_ac",
+  "published_date": "2026-12-18",
+  "title": "Fake Job Scams: 5 WhatsApp Traps Draining Bank Accounts",
+  "description": "Fake job scams on WhatsApp and Telegram are draining life savings through fake checks, micro-task deposits, and malicious coding tests.\n\nLearn how syndicates use small bait payouts before triggering negative account balances.\nDiscover the banking loopholes behind counterfeit equipment checks and remote malware tests.\nMaster the critical 72-hour reporting rule to freeze fraudulent wire transfers before funds vanish.\n\nThis documentary is created strictly for educational and fraud prevention purposes.\n\nSources: FBI IC3, Federal Trade Commission, Singapore Police Force, CISA, and the US Department of Justice.",
+  "pinned_comment": "Would you have deposited your own money to unlock a negative task balance? Yes or No.",
+  "tags": [
+    "fake job scams",
+    "whatsapp task scam",
+    "job scams 2026",
+    "task scam",
+    "work from home scam",
+    "fake check scam",
+    "crypto job scam",
+    "employment fraud",
+    "telegram job scam",
+    "contagious interview",
+    "pig butchering job",
+    "fbi ic3 job scam",
+    "ftc job scams",
+    "cyber security documentary"
+  ],
+  "entity_tags": [
+    "fbi_ic3",
+    "ftc",
+    "singapore_police_force",
+    "cisa",
+    "doj",
+    "unit_42"
+  ],
+  "thumbnail_path": null,
+  "thumbnail_text": "DON'T PAY TO WORK",
+  "narrator": {
+    "engine": "auto",
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_voice": "Charon",
+    "style_notes": "A gripping modern true-crime YouTube narrator: energetic, confident and brisk (about 165 words per minute), punchy on short lines, urgent during attacks, a tiny beat before reveals, and quick, warm reassurance on advice. Never slow, sleepy or theatrical.",
+    "kokoro_voice": "am_michael",
+    "kokoro_speed": 1.1
+  },
+  "caption_mode": "cc_only",
+  "title_card_sec": 3.0,
+  "end_screen_sec": 10.0,
+  "sources": [
+    {
+      "name": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/Media/Y2024/PSA240320"
+    },
+    {
+      "name": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/job-scams"
+    },
+    {
+      "name": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/media-room/news"
+    },
+    {
+      "name": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/two-campaigns-by-north-korea-badcall-contagious-interview/"
+    },
+    {
+      "name": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/two-foreign-nationals-arrested-laundering-least-73-million-through-cryptocurrency-investment"
+    },
+    {
+      "name": "FBI IC3 Annual Report",
+      "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2023_IC3Report.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch00_intro_the_hook",
+      "kind": "intro",
+      "chapter_title": "The $168,000 WhatsApp Task Trap",
+      "card_kicker": "INTRO",
+      "card_subtitle": "How legitimate job boards became the gateway to industrialized financial ruin",
+      "hud_chapter_label": "INTRO - THE NEW EMPLOYMENT FRAUD",
+      "show_title_card": false,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "FBI Internet Crime Complaint Center (IC3)",
+      "source_url": "https://www.ic3.gov/Media/Y2024/PSA240320",
+      "verified_facts": [
+        "A California professional lost $168,000 across 96 hours after receiving an unsolicited WhatsApp job offer.",
+        "The victim successfully withdrew an initial $80 hook payment before combo tasks forced negative balances.",
+        "The FBI IC3 recorded 15,443 employment scam complaints in 2023 totaling $156,066,903 in direct losses.",
+        "The FTC reported $491 million in job scam losses in 2023 with a median loss of $2,160 per person."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "fake_recruiter",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "cold_open",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "In California, one WhatsApp message drained $168,000 in four days",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "panicked",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "It started with eighty dollars of real cash",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "THE INITIAL HOOK",
+                "title": null,
+                "body": "Earn $200-$500 daily rating travel listings. Complete 3 trial tasks to receive your first $80 welcome bonus now!",
+                "highlight": null,
+                "stamp": "Today 10:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (415) 890-2411",
+                "url": null,
+                "amount": "$80.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "sent straight to her bank for rating travel listings",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Then combo tasks locked her account,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "evil_grin",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "demanding thousands more just to break even.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "shocked",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "The FTC logged $491 million in job scams last year alone.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "2023 Consumer Losses in Job & Business Fraud",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Trade Commission (FTC) Sentinel Network",
+                "count_to": 491000000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "We're exposing five traps, each worse than the last",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Up next, trap 1: The Counterfeit Equipment Check.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch01_counterfeit_equipment_check",
+      "kind": "trap",
+      "chapter_title": "The Counterfeit Equipment Check",
+      "card_kicker": "TRAP #01",
+      "card_subtitle": "Exploiting federal banking clearance rules to turn victims into accidental money mules",
+      "hud_chapter_label": "TRAP 01 / 05 - EQUIPMENT CHECK",
+      "show_title_card": true,
+      "threat_level": 4,
+      "threat_label": "ELEVATED",
+      "source_name": "Federal Trade Commission",
+      "source_url": "https://consumer.ftc.gov/articles/job-scams",
+      "verified_facts": [
+        "Victims receive electronic checks between $2,000 and $4,500 to purchase home-office gear from a private vendor.",
+        "Under the U.S. Expedited Funds Availability Act, banks must display funds as available within 1 to 2 business days.",
+        "The check bounces days later, leaving the victim responsible for the entire wire amount and facing account closure.",
+        "FTC enforcement actions show victims routinely lose $1,200 to $3,800 out of pocket per incident."
+      ],
+      "victim_persona": "homeowner",
+      "scammer_persona": "fake_recruiter",
+      "authority_persona": "bank_fraud_team",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Your banking app shows thirty-five hundred dollars ready to spend.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Except that balance is completely hollow.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": null,
+                "title": null,
+                "body": "Mobile check deposit processed: $3,500.00. Funds available immediately in your primary checking account.",
+                "highlight": null,
+                "stamp": "Today 8:02 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "First National Bank",
+                "url": null,
+                "amount": "$3,500.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Federal investigators track this as one of the fastest growing remote work traps.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "The FTC shut down nationwide networks running counterfeit hiring operations,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "FTC Enforcement Action",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "FTC v. Modern Tech Solutions",
+                  "Counterfeit Check Scam",
+                  "$1,200 to $3,800 Lost",
+                  "Accounts Frozen"
+                ],
+                "item_labels": [
+                  "Target Action",
+                  "Core Vector",
+                  "Loss Range",
+                  "Bank Impact"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "where victims routinely lose up to thirty-eight hundred dollars out of pocket.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Max Direct Victim Loss ($)",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Trade Commission",
+                "count_to": 3800.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Leaving innocent applicants saddled with massive debt.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It starts with an official job offer landing in your inbox.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Your recruiter texts onboarding forms and a digital equipment check.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": null,
+                "title": null,
+                "body": "Welcome aboard! We are attaching your electronic onboarding check to purchase home-office equipment.",
+                "highlight": null,
+                "stamp": "Yesterday 9:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "imessage",
+                "sender": "recruiter@moderntech-careers.com",
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "They tell you to deposit the thirty-five hundred dollars immediately.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Within twenty-four hours, your banking app flashes available funds.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": null,
+                "title": null,
+                "body": "Checking balance updated: $3,542.18 available now.",
+                "highlight": null,
+                "stamp": "Today 10:00 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "First National Bank",
+                "url": null,
+                "amount": "$3,542.18",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Federal rules force banks to display that credit before it clears.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "The Clearance Illusion",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Check Deposited",
+                  "Provisional Credit",
+                  "Wire Sent to Mule",
+                  "Check Reverses"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "mail",
+                  "bank",
+                  "money",
+                  "hacker"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Then HR insists you wire thirty-two hundred dollars to their approved equipment supplier.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": null,
+                "title": null,
+                "body": "Please wire $3,200 to our vetted workstation vendor to dispatch your laptop and encryption drive today.",
+                "highlight": null,
+                "stamp": "Today 10:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (415) 555-0192",
+                "url": null,
+                "amount": "$3,200.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "They claim it covers a secure corporate laptop.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Trusting your verified balance, you send the wire.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Here is the trap built into federal banking regulations.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "The Expedited Funds Availability Act mandates fast provisional credit, not cleared cash.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Days To Mandatory Credit Display",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Expedited Funds Availability Act",
+                "count_to": 2.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Four days later, the counterfeit check bounces.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "Your bank claws back every single penny instantly.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Your balance plunges thousands into the red.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": null,
+                "title": null,
+                "body": "Notice: Check returned unpaid. Deposit reversed. Your balance is -$3,157.82. Immediate payment required.",
+                "highlight": null,
+                "stamp": "Today 4:45 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "First National Bank",
+                "url": null,
+                "amount": "-$3,157.82",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Worse, the fraud department flags your profile for passing bad checks.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the instruction to wire vendor funds.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "EMPLOYMENT TRAP DETECTED",
+                "title": null,
+                "body": "Deposit the $3,500 check today and wire $3,200 to our approved IT vendor.",
+                "highlight": "wire $3,200 to our approved IT vendor",
+                "stamp": "Today 10:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "imessage",
+                "sender": "onboarding@moderntech-careers.com",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Real employers never make you forward money to third parties.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If an onboarding flow requires routing cash, walk away.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The FTC warns that genuine companies always ship equipment directly to you.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Legitimate employers will send equipment directly to you; they will never send you a check to buy supplies from their private vendor.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Trade Commission",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Never wire money based on uncollected check deposits.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always verify recruiters through official corporate channels.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Equipment Check Defense",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Demand company-shipped hardware",
+                  "Wait for verified check settlement",
+                  "Refuse third-party vendor wires"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Next, attackers flip the script with real upfront cash in The Micro-Task Payout Hook.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch02_micro_task_payout_hook",
+      "kind": "trap",
+      "chapter_title": "The Micro-Task Payout Hook",
+      "card_kicker": "TRAP #02",
+      "card_subtitle": "Why scammers send you real money first to systematically dismantle your skepticism",
+      "hud_chapter_label": "TRAP 02 / 05 - LIKE & SUBSCRIBE",
+      "show_title_card": true,
+      "threat_level": 6,
+      "threat_label": "HIGH",
+      "source_name": "Singapore Police Force",
+      "source_url": "https://www.police.gov.sg/media-room/news",
+      "verified_facts": [
+        "Unsolicited messages offer $50 a day for frictionless tasks like liking YouTube videos or rating Spotify tracks.",
+        "Syndicates pay real $10 to $50 loss-leader cash transfers to the victim's PayPal or Venmo account to build trust.",
+        "Over 6,600 victims lost more than $96.8 million SGD to task scams in Singapore during 2023.",
+        "Telegram VIP groups use dozens of syndicate-controlled sock-puppet accounts to manufacture fake social proof."
+      ],
+      "victim_persona": "commuter",
+      "scammer_persona": "sim_box_operator",
+      "authority_persona": "police",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You just made thirty dollars for five minutes of liking videos on your commute.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "It feels like easy money, but Singapore police warn it's a lethal funnel.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "Singapore Task Scam Advisory",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "6,600+ reported",
+                  "$96.8M SGD lost",
+                  "SIM box arrays"
+                ],
+                "item_labels": [
+                  "Victims",
+                  "Direct Losses",
+                  "Syndicate Tool"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "In 2023, over sixty-six hundred victims fell for micro-task operations,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "bleeding more than ninety-six million dollars.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Direct Losses to Task Scams in 2023",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Singapore Police Force",
+                "count_to": 96.8,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "And every victim started out thinking they were playing the system.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It begins while you're commuting home.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "A WhatsApp ping promises fifty dollars a day for liking YouTube clips.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNSOLICITED TASK SMS",
+                "title": null,
+                "body": "Earn $50 daily rating videos! Complete 3 test tasks and receive instant cash.",
+                "highlight": null,
+                "stamp": "Today 5:42 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+65 9123 4567",
+                "url": null,
+                "amount": "$50.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "You're skeptical, but you click three links and send screenshots.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cafe_wifi",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Minutes later, thirty real dollars land directly in your account.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "LOSS-LEADER BAIT",
+                "title": null,
+                "body": "You received $30.00 from Media Trend Hub. Instant transfer complete.",
+                "highlight": null,
+                "stamp": "Today 5:48 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "PayPal Alert",
+                "url": null,
+                "amount": "$30.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "That cash is real. Scammers budget thirty dollars per victim as bait.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Now that you trust them, they move you into a private Telegram group.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "THE VIP FUNNEL",
+                "title": null,
+                "body": "You passed trial phase! Join Telegram VIP room to unlock $500 prepaid tasks.",
+                "highlight": null,
+                "stamp": "Today 5:55 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "imessage",
+                "sender": "vip-desk@syndicate-tasks.top",
+                "url": null,
+                "amount": "$500.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Suddenly you're surrounded by peers posting screenshots of massive payouts.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Except every single colleague is a bot operated by the same syndicate.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "Micro-Task Manipulation Pipeline",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Trial Tasks",
+                  "Real $30 Payout",
+                  "Telegram VIP Group",
+                  "Prepaid Liquidity"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "phone",
+                  "money",
+                  "chat",
+                  "server"
+                ],
+                "attacker_index": 3,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "They manufacture fake celebrations to trigger your fear of missing out.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The handler explains that bigger daily tiers require pre-paid liquidity boosts.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You transfer three hundred dollars to unlock the VIP commission.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "OUTGOING TRANSFER",
+                "title": null,
+                "body": "Wire $300.00 to Liquidity Escrow Pool sent successfully.",
+                "highlight": null,
+                "stamp": "Today 6:15 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "Online Banking",
+                "url": null,
+                "amount": "$300.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Instantly, your portal freezes, demanding thousands more to release funds.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "The syndicate suddenly cuts contact, wiping the entire chat.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "CROSS-BORDER CRACKDOWN",
+                "title": "Joint Operations Seize Automated SIM Boxes Fueling Task Scams",
+                "body": null,
+                "highlight": "SIM Boxes",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Gone. All of it.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "atm_street",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the amount: they're asking you to pay your own money to unlock wages.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RECOGNIZE THE TASK EXTORTION",
+                "title": null,
+                "body": "Task locked! Deposit $300 to activate VIP liquidity and withdraw your $500 profit.",
+                "highlight": null,
+                "stamp": "Today 6:10 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+65 8492 1104",
+                "url": null,
+                "amount": "$300.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "No legitimate employer ever forces you to pay upfront liquidity to get paid.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Police warn that initial cash payouts are purely loss-leader bait.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Cyber agencies warn scammers gladly sacrifice thirty dollars if it buys your trust.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Criminals will pay small amounts of genuine cash early on to gain trust. No legitimate employer pays you to deposit your own money.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Action Fraud & UK NCSC",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "So the moment a task channel demands a deposit, stop cold.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cafe_wifi",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Take their thirty dollars, block the recruiter, and never wire back a dime.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Micro-Task Defense Protocol",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Block unsolicited task recruiters",
+                  "Never pay to unlock job tiers",
+                  "Keep the bait money and disconnect"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Because if you stay, you'll walk straight into our next trap,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The Optimization Negative Balance.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch03_app_optimization_algorithm",
+      "kind": "trap",
+      "chapter_title": "The Optimization Negative Balance",
+      "card_kicker": "TRAP #03",
+      "card_subtitle": "Proprietary browser dashboards designed to trap personal savings inside simulated debt",
+      "hud_chapter_label": "TRAP 03 / 05 - NEGATIVE BALANCE",
+      "show_title_card": true,
+      "threat_level": 7,
+      "threat_label": "SEVERE",
+      "source_name": "FBI Internet Crime Complaint Center (IC3)",
+      "source_url": "https://www.ic3.gov/Media/Y2024/PSA240320",
+      "verified_facts": [
+        "Fraudsters clone app stores and travel portals on disposable domains like .xyz and .top.",
+        "Victims complete simulated 38/40 daily reviews until hitting a programmed Lucky or Combo Task.",
+        "Combo tasks freeze the dashboard into an artificial negative balance ranging from -$450 to over -$18,000.",
+        "FBI IC3 reports individual victims losing $100,000 to $400,000 attempting to reset manipulated account values."
+      ],
+      "victim_persona": "student",
+      "scammer_persona": "syndicate_operator",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You are staring at a job dashboard",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "that just plunged your personal balance into the red.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FBI IC3 ALERT I-032024-PSA",
+                "title": "Victims Poured Life Savings Into Fake App Tasks",
+                "body": "California professional drained 168000 dollars in 96 hours to unlock simulated earnings",
+                "highlight": "168000 dollars",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "The syndicate calls it an App Optimization system.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Federal investigators warn it is completely synthetic.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "ALGORITHMIC TRAP DOSSIER",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "App Optimization Scam",
+                  "Disposable dot-xyz and dot-top",
+                  "100K to 400K dollars per victim",
+                  "Remote job seekers"
+                ],
+                "item_labels": [
+                  "SCHEME",
+                  "DOMAINS",
+                  "LOSSES",
+                  "TARGET"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Stay until our finale to expose the Industrial Pig-Butchering Funnel,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "because this mid-tier trap destroys students first.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It starts as simple flexible work.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You are invited to click simulated product reviews.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "TASK WORK INVITE",
+                "title": null,
+                "body": "Earn $200 daily boosting app marketplace ratings. Complete 40 quick review taps to withdraw.",
+                "highlight": null,
+                "stamp": "Today 10:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (415) 555-0182",
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "Every tap increments your screen earnings by small percentages.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "You breeze through review twenty-four with forty dollars earned.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "THE OPTIMIZATION SQUEEZE",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Review 1 to 24",
+                  "Task 25 Combo Lock",
+                  "Crypto Top-Up Demand",
+                  "Escalating Debt Spikes"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "laptop",
+                  "lock",
+                  "money",
+                  "hacker"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Then tap twenty-five strikes.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "red_arrow"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "A golden pop-up proclaims a rare Lucky Combo.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "SIMULATED COMBO ORDER",
+                "title": null,
+                "body": "COMBO ORDER TRIGGERED! Account balance: -$450.00. Deposit 450 USDT to unlock 20% commission tier.",
+                "highlight": null,
+                "stamp": "Live Workbench",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Deposit USDT",
+                  "Confirm Hash"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "AppStore-Algorithm.top",
+                "url": "appstore-boost-portal.xyz",
+                "amount": "-$450.00",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "The site freezes your balance at negative four-hundred-fifty dollars.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Your online customer care agent insists it is your lucky day.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "You just have to deposit crypto to clear the negative spread.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "cash_flying",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "You deposit four-hundred-fifty dollars to save your locked work.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "ESCALATING RESET CORRIDOR",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Negative $450 reset with crypto",
+                  "Negative $1,200 combo hits",
+                  "Negative $5,400 debt spike",
+                  "Negative $18,000 final lock"
+                ],
+                "item_labels": [
+                  "TASK 25",
+                  "TASK 32",
+                  "TASK 38",
+                  "TASK 39"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "The script instantly unblocks you,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "only to hit another combo at task thirty-eight.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Now the simulated deficit demands eighteen thousand dollars.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "MAXIMUM INDIVIDUAL LOSS REPORTED TO IC3",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI Internet Crime Complaint Center",
+                "count_to": 400000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Gone. All of it.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cafe_wifi",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the instruction: recharging a negative balance with your own crypto.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: PAYING TO CLEAR TASK DEBT",
+                "title": null,
+                "body": "Account frozen at negative $450. You must recharge balance via external crypto wallet.",
+                "highlight": "recharge balance via external crypto wallet",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Optimizer Portal",
+                "url": "appstore-boost-portal.xyz",
+                "amount": "-$450.00",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "No legitimate employer charges employees to clear negative task debt.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "That negative balance is just an editable database row.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Follow three direct rules from federal cyber investigators.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "FBI IC3 RECOVERY RULES",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never send crypto to unlock pending wages",
+                  "Cut contact immediately when tasks go negative",
+                  "File fraud reports at ic3.gov with wallet hashes"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "First, never send cryptocurrency to unlock your earned commissions.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Second, shut down the tab the moment debt appears.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": "ACTION FRAUD DIRECTIVE",
+                "body": "No legitimate employer pays you to deposit your own money to complete simple tasks.",
+                "highlight": null,
+                "stamp": null,
+                "source": "UK National Cyber Security Centre",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Third, document every deposit address and report the ring.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Next, high-tech recruiters weaponize fake code challenges in The Contagious Interview.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch04_contagious_developer_interview",
+      "kind": "trap",
+      "chapter_title": "The Contagious Interview",
+      "card_kicker": "TRAP #04",
+      "card_subtitle": "State-sponsored cyber units weaponizing coding challenges to bypass desktop defenses",
+      "hud_chapter_label": "TRAP 04 / 05 - MALICIOUS INTERVIEW",
+      "show_title_card": true,
+      "threat_level": 9,
+      "threat_label": "CRITICAL",
+      "source_name": "Palo Alto Networks Unit 42",
+      "source_url": "https://unit42.paloaltonetworks.com/two-campaigns-by-north-korea-badcall-contagious-interview/",
+      "verified_facts": [
+        "State-sponsored actors target tech professionals on LinkedIn and Upwork with lucrative remote developer roles.",
+        "Applicants are directed to clone GitHub repositories containing malicious packages like BeaverTail and InvisibleFerret.",
+        "Running local build scripts executes cross-platform stealers targeting browser passwords, SSH keys, and crypto wallets.",
+        "Individual engineers have lost their entire cryptocurrency holdings and compromised enterprise environments."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "hoodie_hacker",
+      "authority_persona": "it_security",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You just aced the initial interview for a six-figure remote developer role.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Cybersecurity researchers at Unit 42 uncovered state-sponsored attackers weaponizing coding challenges",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "UNIT 42 RESEARCH ALERT",
+                "title": "Contagious Interview: Attackers Weaponize Coding Challenges",
+                "body": null,
+                "highlight": "Weaponize Coding Challenges",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "to quietly turn your private laptop into an insider weapon.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Palo Alto Networks traced this exact campaign across global tech hubs.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "Operation Contagious Interview",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Target: Remote Tech Engineers",
+                  "Delivery: Malicious Git Repositories",
+                  "Payload: BeaverTail and InvisibleFerret",
+                  "Loss: Drained Crypto Wallets and Tokens"
+                ],
+                "item_labels": [
+                  "TARGET",
+                  "VECTOR",
+                  "MALWARE",
+                  "IMPACT"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Elite software engineers are walking straight into a high-stakes digital ambush.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The setup looks flawless: a professional recruiter contacts you on LinkedIn.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "They praise your background and offer an immediate six-figure contract.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "REMOTE JOB OFFER",
+                "title": null,
+                "body": "You qualified for our senior developer role. Click here to view your take-home project instructions.",
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "talent@dev-vetted-hire.com",
+                "url": "dev-vetted-hire.com/portal",
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "After a quick screening call, round two lands in your inbox:",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "clone a private GitHub repository to debug a simple frontend feature.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "You open up your terminal, pull the branch,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Clone Private Repo",
+                  "Run Local Install",
+                  "Execute BeaverTail",
+                  "Exfiltrate Keys"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "laptop",
+                  "server",
+                  "hacker",
+                  "key"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "and run the standard install script to launch the app.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "But buried inside the project dependencies lurks BeaverTail malware.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "It immediately drops InvisibleFerret, a covert cross-platform info stealer",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "that harvests browser passwords, active session tokens, and SSH keys.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Targeted Developer Hot Wallets Drained",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Palo Alto Networks Unit 42",
+                "count_to": 100.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Seconds later, your browser hot wallets are silently unlocked.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Attackers sweep every single crypto token into an untraceable pool.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Gone. In under two minutes.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Corporate VPN credentials stored on your drive are compromised too.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Attackers target individual engineers with malware disguised as coding assessments to access high-value assets.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Palo Alto Networks Unit 42",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "When you try messaging the recruiter, their profile vanishes instantly.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the prompt: running local build scripts.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: LOCAL BUILD SCRIPTS",
+                "title": null,
+                "body": "Clone our private repository and run local build scripts to start your test.",
+                "highlight": "run local build scripts",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "recruiting@tech-talent-flow.com",
+                "url": "tech-talent-flow.com/test-repo",
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Legitimate tech companies never require unverified code execution on bare metal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Real hiring managers provide isolated cloud environments like CodeSandbox.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Unit 42 recommends enforcing zero-trust habits during every developer interview.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If an interviewer sends a repository, run it strictly inside a disposable virtual machine.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Never allow untrusted dependencies access to drives holding browser cookies or crypto keys.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always insist on verified web-based coding platforms before testing any code.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Coding Interview Defense",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Require cloud IDE sandboxes",
+                  "Quarantine raw git repositories",
+                  "Isolate crypto keys and sessions"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "But technical developer traps are only one wing of modern recruitment crime.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Next up: the compound slave labor behind The Industrial Pig-Butchering Funnel.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch05_transnational_syndicate_funnel",
+      "kind": "trap",
+      "chapter_title": "The Industrial Pig-Butchering Funnel",
+      "card_kicker": "TRAP #05",
+      "card_subtitle": "Inside the forced-labor scam compounds running $73M multi-jurisdiction laundering funnels",
+      "hud_chapter_label": "TRAP 05 / 05 - SYNDICATE COMPOUND",
+      "show_title_card": true,
+      "threat_level": 10,
+      "threat_label": "MAXIMUM",
+      "source_name": "US Department of Justice",
+      "source_url": "https://www.justice.gov/opa/pr/two-foreign-nationals-arrested-laundering-least-73-million-through-cryptocurrency-investment",
+      "verified_facts": [
+        "Recruiters cultivate high-income professionals for weeks before pivoting into DeFi liquidity pools and trading bots.",
+        "Defendants Daren Li and Yicheng Zhang laundered at least $73.6 million tied directly to investment and task fraud.",
+        "Syndicates operate out of compound facilities in Southeast Asia where frontline chatters are trafficked workers.",
+        "Laundering networks utilize layered shell company accounts and OTC crypto brokers facing 20-year federal prison terms."
+      ],
+      "victim_persona": "senior",
+      "scammer_persona": "syndicate_boss",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "A seasoned corporate director signs on for a lucrative advisory role,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "walking straight into a seventy-three-million-dollar transnational syndicate trap.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FEDERAL INDICTMENT",
+                "title": "DOJ Charges Ring in $73M Laundering Syndicate",
+                "body": null,
+                "highlight": "$73M",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Federal prosecutors exposed the terrifying reality behind the scheme:",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "forced-labor compound workers running high-touch executive funnels.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "US v. DAREN LI & YICHENG ZHANG",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Cryptocurrency Laundering Funnel",
+                  "At Least $73.6 Million",
+                  "Trafficked Chat Workers",
+                  "20 Years Federal Prison"
+                ],
+                "item_labels": [
+                  "PRIMARY CHARGE",
+                  "TOTAL LAUNDERED",
+                  "COMPOUND OPERATORS",
+                  "MAX PENALTY"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "The blueprint targets senior professionals across weeks of careful cultivation.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "ANATOMY OF THE SYNDICATE FUNNEL",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "LinkedIn Executive Outreach",
+                  "Strategic Compensation Vetting",
+                  "DeFi Liquidity Pool Pitch",
+                  "Unhosted Wallet Portfolio Drain"
+                ],
+                "item_labels": [
+                  "WEEK 1",
+                  "WEEK 3",
+                  "WEEK 4",
+                  "WEEK 5"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It begins on LinkedIn with a polished corporate headhunter.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "You spend three weeks vetting roadmaps and quarterly compensation tiers.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "EXECUTIVE RECRUITER INVITATION",
+                "title": null,
+                "body": "Hi David, your enterprise background is ideal for our board advisory seat. Let us schedule a compensation review.",
+                "highlight": null,
+                "stamp": "OCT 14 10:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "imessage",
+                "sender": "elena.vance@apex-globaladvisory.com",
+                "url": "apex-globaladvisory.com",
+                "amount": "$14,000/mo",
+                "flag": "sender"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "The recruiter builds authentic rapport, sharing industry war stories.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Then, she mentions an exclusive corporate treasury incentive:",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "LinkedIn Outreach",
+                  "Executive Advisory",
+                  "DeFi Liquidity Pool",
+                  "Syndicate Launderer"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "user",
+                  "laptop",
+                  "key",
+                  "hacker"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "high-yield returns through a proprietary decentralized finance liquidity pool.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "She walks you through connecting your retirement portfolio to an unhosted Web3 wallet.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "You authorize what appears to be a routine contract signature.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "SMART CONTRACT SIGNATURE",
+                "title": null,
+                "body": "Grant unlimited token allowance to smart contract liquidity pool to verify corporate treasury allocation.",
+                "highlight": null,
+                "stamp": "NOV 02 4:18 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Contract: 0x7a25...48b",
+                  "Gas Limit: Standard",
+                  "Access: Direct Wallet"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Web3 Contract Interface",
+                "url": "defi-liquidity-pool-portal.xyz",
+                "amount": "Unlimited Allowance",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Gone. Your balance drops to zero within seconds.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "shake_impact",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "cash_flying",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Behind that profile sits an industrial human-trafficking compound in Southeast Asia,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "COMPOUND REALITY",
+                "title": "Industrial Scam Compounds Powered by Human Trafficking",
+                "body": null,
+                "highlight": "Scam Compounds",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "where frontline chatters are held hostage to run investment traps.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "The Department of Justice arrested Daren Li and Yicheng Zhang,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "courtroom_jail",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "uncovering seventy-three million dollars laundered through layered shell companies.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Illicit Funds Laundered via Shell Accounts",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "US Department of Justice",
+                "count_to": 73600000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag?",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: DEFI RECRUITER PIVOT",
+                "title": null,
+                "body": "Please link your decentralized wallet into our liquidity pool contract so the payroll treasury can stake your quarterly advisory shares.",
+                "highlight": "liquidity pool contract",
+                "stamp": "NOV 02 4:10 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "imessage",
+                "sender": "elena.vance@apex-globaladvisory.com",
+                "url": "apex-globaladvisory.com",
+                "amount": "$450,000.00",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Look at the text: she's routing corporate bonuses into an unhosted liquidity pool.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "No legitimate corporate recruiter ever directs compensation into private decentralized contracts.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "RECRUITER DEFI RED FLAGS",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Executive Search Consultant",
+                  "Corporate Staking Incentive",
+                  "Unhosted Wallet Approval",
+                  "Syndicate Smart Drain Contract"
+                ],
+                "item_labels": [
+                  "THE PERSONA",
+                  "THE TRAP",
+                  "THE MECHANIC",
+                  "THE REALITY"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "That pivot reveals an industrial pig-butchering funnel in motion.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Federal authorities urge two strict defensive safeguards.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "EXECUTIVE RECRUITMENT VERIFICATION",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Verify recruiter via corporate switchboard",
+                  "Refuse unhosted wallet smart approvals",
+                  "Cross-check license with state registries",
+                  "Audit treasury perks via verified legal counsel"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "First, independently verify any executive headhunter through verified company phone switches.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Second, blacklist any contact who pivots professional discussions into crypto contracts or liquidity pools.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Syndicates cultivate victims across professional networks for weeks before pivoting to fraudulent decentralized platforms.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Federal Law Enforcement Advisory",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "When a syndicate drains your wallet, the forensic clock starts ticking.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Here's the emergency protocol revealed in The 72-Hour Recovery Playbook.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch06_defense_playbook",
+      "kind": "defense",
+      "chapter_title": "The 72-Hour Recovery Playbook",
+      "card_kicker": "THE PLAYBOOK",
+      "card_subtitle": "Zero-trust verification protocols and rapid federal recovery asset escalation",
+      "hud_chapter_label": "PLAYBOOK - COUNTERMEASURES",
+      "show_title_card": true,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "FBI IC3 Annual Report",
+      "source_url": "https://www.ic3.gov/Media/PDF/AnnualReport/2023_IC3Report.pdf",
+      "verified_facts": [
+        "The FTC warns that any job requiring you to deposit money, send crypto, or buy cards is a scam 100% of the time.",
+        "The FBI IC3 Recovery Asset Team achieves an average freeze and recovery rate over 71% when notified within 72 hours.",
+        "Federal regulations require available bank balances to update before checks clear, making balance screens unreliable.",
+        "Developers must strictly isolate interview coding challenges inside cloud-hosted sandboxes or virtual machines."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "fake_recruiter",
+      "authority_persona": "consumer_advocate",
+      "blocks": [
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "When an unsolicited job offer lands in your inbox, zero-trust is your only survival rule.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "The FTC warns that real employers never demand upfront cash, crypto, or gift cards",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Real employers will never send you a check to buy supplies from their private vendor.",
+                "highlight": null,
+                "stamp": null,
+                "source": "FTC Consumer Advice",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "to clear task queues or unlock your earnings.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Remember, your bank's available balance updates long before checks actually clear,",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Zero-Trust Defense Playbook",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Never deposit checks to wire vendor funds",
+                  "Ignore unverified available bank balances",
+                  "Isolate technical interviews in cloud sandboxes"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "making balance screens completely unreliable.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "If you've already sent money to a fake vendor,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "the clock is ticking faster than you think.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.3,
+          "shots": [
+            {
+              "narration_text": "If you act within seventy-two hours,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "FBI IC3 Recovery Asset Freeze Success Rate",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI IC3 Annual Report",
+                "count_to": 71.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "the FBI IC3 Recovery Asset Team achieves an average freeze and recovery rate",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "over seventy-one percent.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Immediately call your bank's fraud division and request an emergency recall,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "authority",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "then file an urgent report at IC3.gov.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "THE PLAYBOOK",
+                "title": "Rapid Recovery Protocol",
+                "body": null,
+                "highlight": "Rapid Recovery Protocol",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If you receive a suspicious job text, forward the message directly to 7726 to alert carriers.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "REPORT SPAM VIA 7726",
+                "title": null,
+                "body": "SPAM: Earn $500/day rating videos. Tap job-task-pay.top",
+                "highlight": "Earn $500/day rating videos",
+                "stamp": "Today 9:41 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "report_spam",
+                "sender": "7726",
+                "url": "job-task-pay.top",
+                "amount": "$500",
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "And if you're a developer taking coding tests,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "always isolate interview projects inside cloud sandboxes or virtual machines.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "resolve",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Job scammers stole nearly five hundred million dollars last year by weaponizing your desperation.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Which of these five employment traps almost fooled you?",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Drop your story in the comments below,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "stay vigilant,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and keep your perimeter locked.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -246,6 +246,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY1: ${{ secrets.GEMINI_API_KEY1 }}
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          IZAZ246_GEM_API_KEY: ${{ secrets.IZAZ246_GEM_API_KEY }}
+          DEVIZZIE_GEM_API_KEY: ${{ secrets.DEVIZZIE_GEM_API_KEY }}
         run: |
           set -euo pipefail
           if [ "$IS_ARTIFACT_PUBLISH" = "true" ]; then

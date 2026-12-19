@@ -1,4 +1,4 @@
-"""Shared Gemini API key rotation helper (supports GEMINI_API_KEY, GEMINI_API_KEY1, GEMINI_API_KEY2)."""
+"""Shared Gemini API key rotation helper (supports GEMINI_API_KEY, GEMINI_API_KEY1, GEMINI_API_KEY2, IZAZ246_GEM_API_KEY, DEVIZZIE_GEM_API_KEY)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ def get_gemini_api_keys(explicit_key: str | None = None) -> list[str]:
         os.environ.get("GEMINI_API_KEY"),
         os.environ.get("GEMINI_API_KEY1"),
         os.environ.get("GEMINI_API_KEY2"),
+        os.environ.get("IZAZ246_GEM_API_KEY"),
+        os.environ.get("DEVIZZIE_GEM_API_KEY"),
     )
     keys: list[str] = []
     for raw in candidates:

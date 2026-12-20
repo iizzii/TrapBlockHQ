@@ -70,6 +70,20 @@
       "privacy_status": "public",
       "thumbnail_uploaded": true,
       "caption_uploaded": true
+    },
+    {
+      "documentary_id": "2026_12_20_sim_swapping_5_traps_that_steal_your_phone_numbe",
+      "title": "SIM Swapping: 5 Traps That Steal Your Phone Number & Life Savings",
+      "published_at_utc": "2026-12-20T17:56:36.411064+00:00",
+      "chapter_count": 7,
+      "total_duration_sec": 838.17,
+      "measured_lufs": -14.13,
+      "narration_engine": "kokoro",
+      "youtube_id": "zHVcwsH36pw",
+      "youtube_url": "https://www.youtube.com/watch?v=zHVcwsH36pw",
+      "privacy_status": "public",
+      "thumbnail_uploaded": true,
+      "caption_uploaded": true
     }
   ]
 }

@@ -458,6 +458,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/DhDJshxMIia/",
       "facebook_video_id": "1891179585663778",
       "facebook_permalink": "https://www.facebook.com/reel/1891179585663778/"
+    },
+    {
+      "episode_id": "2026_12_22_insurance_giant_sompo_warns_of_breach_expo",
+      "title": "27.6M Insurance Records Leaked in Massive Vendor Breach!",
+      "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "98549b8eaa7c7bf9",
+      "entity_tags": [
+        "sompo_japan",
+        "scala_communications",
+        "data_breach",
+        "phishing_scam",
+        "third_party_risk"
+      ],
+      "published_at_utc": "2026-12-24T12:13:36.724025+00:00",
+      "published_date_ist": "2026-12-24",
+      "publish_target": "all",
+      "youtube_id": "cjIHS_UlApg",
+      "youtube_url": "https://www.youtube.com/shorts/cjIHS_UlApg",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18238367632326202",
+      "instagram_permalink": "https://www.instagram.com/reel/DhVLOqiwMIC/",
+      "facebook_video_id": "1645872363473984",
+      "facebook_permalink": "https://www.facebook.com/reel/1645872363473984/"
     }
   ]
 }

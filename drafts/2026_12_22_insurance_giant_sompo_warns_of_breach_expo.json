@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_22_insurance_giant_sompo_warns_of_breach_expo",
+  "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-22",
+  "verified_facts": [
+    "Sompo Japan Insurance reported a breach exposing up to 27.57 million customer records via third-party vendor Scala Communications.",
+    "Exposed data includes 11.62 million records containing policyholder names, birth dates, contact info, and insurance policy numbers.",
+    "Sompo confirmed that no bank account details, credit cards, or national ID numbers were exposed in the third-party survey server breach."
+  ],
+  "title": "27.6M Insurance Records Leaked in Massive Vendor Breach!",
+  "description": "Insurance giant Sompo warns that 27.6 million customer records were exposed in a third-party vendor data breach. How it worked:\n1. Hackers breached a third-party survey system server.\n2. Over 27 million records containing names, dates of birth, and policy numbers were exposed.\n3. Scammers use real policy details to send targeted phishing texts. How to stay safe: Never tap claim verification links in unsolicited SMS messages and check updates directly on official insurance portals. Sources: BleepingComputer",
+  "pinned_comment": "Should third-party vendors face mandatory fines when customer data leaks? Yes or No",
+  "tags": [
+    "sompo insurance breach",
+    "data breach alert",
+    "insurance scam text",
+    "scala communications leak",
+    "phishing scam 2026",
+    "policy number leak",
+    "cybersecurity warning",
+    "identity theft protection",
+    "sms phishing scam",
+    "data breach news",
+    "online privacy safety",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "sompo_japan",
+    "scala_communications",
+    "data_breach",
+    "phishing_scam",
+    "third_party_risk"
+  ],
+  "threat_level": 8,
+  "hook_visual_match_check": "Shot 1 visual opens in a dark server rack room with flashing red critical breach alerts as authority analyst views 27.6 million leaked record count on high-stakes monitor.",
+  "loop_bridge_note": "Final shot finishes host's complete advice sentence, setting up natural replay context for Shot 1's dramatic breach announcement.",
+  "victim_persona": "homeowner",
+  "scammer_persona": "phishing_ninja",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "Twenty-seven million insurance records were just exposed",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "DATA BREACH ALERT",
+        "body": "27.6 Million Customer Records Leaked",
+        "highlight_red_text": "27.6M EXPOSED",
+        "badge_text": "CRITICAL BREACH",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "and one hidden flaw triggered this massive leak",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "SURVEY SYSTEM ACCESS",
+        "body": "Scala Communications Server Breached",
+        "highlight_red_text": "UNAUTHORIZED ACCESS",
+        "badge_text": "VENDOR SYSTEM",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": "VENDOR BREACH"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "Hackers bypassed an external survey provider server",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "whip_pan",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "i-entry Survey System",
+        "body": "Sompo Customer Survey Database Online",
+        "url": "scala-survey-entry.net",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "EXPOSED SERVER"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "stealing names dates of birth and policy details.",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "shocked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "POLICY DATA EXPOSED",
+        "body": "11.6M Policyholder Records Compromised",
+        "highlight_red_text": "POLICY NUMBERS STOLEN",
+        "badge_text": "PERSONAL DATA",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA DRAIN"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "Even medical survey responses were left exposed",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "front_door_delivery",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "suspicious",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "HEALTH DATA INCIDENT",
+        "body": "960k Health Survey Responses Stolen",
+        "highlight_red_text": "HEALTH RESPONSES",
+        "badge_text": "SENSITIVE DATA",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "HEALTH RECORDS"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "Scammers use real policy numbers in targeted texts",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cafe_wifi",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "+1 (800) 555-0199",
+        "body": "Sompo Alert: Policy #884920 requires urgent update.",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "Policy #884920",
+        "flag": "body"
+      },
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "escalation_drive",
+      "hud_label": "TARGETED PHISHING"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "making fake claim updates look completely real.",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "shake_impact",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "Sompo-Notice",
+        "body": "Tap to confirm your claim refund of $1,400 now.",
+        "url": null,
+        "amount": "$1,400",
+        "stamp": null,
+        "items": [],
+        "highlight": "claim refund",
+        "flag": "amount"
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "FAKE REFUND LURE"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "They'll call claiming your insurance payout's pending",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "bank_vault",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "left",
+          "face": "smug",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        },
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "caller_id",
+        "header": "INCOMING CALL",
+        "body": "Sompo Claims Support",
+        "highlight_red_text": "SPOOFED CALLER ID",
+        "badge_text": "IMPOSTOR CALL",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "escalation_drive",
+      "hud_label": "PHONE TRAP"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "and demand your bank credentials to deposit it.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "atm_street",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "bank_balance",
+        "header": "BANK LOGIN REQUIRED",
+        "body": "Enter Online Banking Passcode",
+        "highlight_red_text": "CREDENTIAL HARVEST",
+        "badge_text": "ACCOUNT RISK",
+        "amount_start": 2500.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "cash_stacks"
+      ],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": "BANK DRAIN TRAP"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "One detail gives this scam away - find it",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "orbit_reveal",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "Claim Verification Portal",
+        "body": "Verify account details to receive settlement money",
+        "url": "sompo-claim-verify-login.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "sompo-claim-verify-login.com",
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "SPOT THE RED FLAG"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "You look closely at the text link provided",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "+1 (833) 492-0120",
+        "body": "Tap sompo-claim-verify-login.com to confirm payout.",
+        "url": "sompo-claim-verify-login.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "sompo-claim-verify-login.com",
+        "flag": "url"
+      },
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "CHECK DOMAIN"
+    },
+    {
+      "shot_id": 12,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! The message came from a random number",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "freeze_frame",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "+1 (833) 492-0120",
+        "body": "Urgent claim update required immediately.",
+        "url": null,
+        "amount": null,
+        "stamp": "FAKE SENDER",
+        "items": [],
+        "highlight": "+1 (833) 492-0120",
+        "flag": "sender"
+      },
+      "props": [
+        "red_arrow",
+        "warning_stamp"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "RED FLAG REVEALED"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Real insurance companies won't request logins via text",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "SECURITY ADVISORY",
+        "body": "Insurance Portals Never Send SMS Login Links",
+        "highlight_red_text": null,
+        "badge_text": "VERIFIED SAFETY",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE RULE"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Always log in directly through official apps",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "checkout_counter",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "takeover",
+        "sender": "Official Portal",
+        "body": "Open official insurance app directly",
+        "url": "sompo-japan.co.jp",
+        "amount": null,
+        "stamp": "SAFE APP",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "OFFICIAL APP ONLY"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and verify claim updates on official domains",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "parking_lot_qr",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "OFFICIAL WEBSITE",
+        "body": "sompo-japan.co.jp",
+        "highlight_red_text": null,
+        "badge_text": "VERIFIED DOMAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "VERIFIED PORTAL"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Never tap urgent insurance links in unverified texts.",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "7726",
+        "body": "Forward suspicious SMS to SPAM center",
+        "url": "sompo-japan.co.jp",
+        "amount": null,
+        "stamp": "BLOCK & REPORT",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    }
+  ]
+}

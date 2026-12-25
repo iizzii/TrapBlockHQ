@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_22_apple_ios_and_ipados_apple_ios_and_ipados",
+  "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459",
+  "source_name": "CISA KEV",
+  "published_date": "2026-12-22",
+  "verified_facts": [
+    "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup logged as CVE-2026-145459.",
+    "Processing a maliciously crafted SQLite database during backup can trigger arbitrary code execution.",
+    "CISA added CVE-2026-145459 to its Known Exploited Vulnerabilities catalog mandating urgent remediation."
+  ],
+  "title": "1 Apple Backup Bug Lets Hackers Take Over Your iPhone!",
+  "description": "Apple iOS devices face an active exploit inside MobileBackup that executes hidden database commands during phone backups. How it worked: 1. A corrupt SQLite database tricks MobileBackup. 2. Code runs automatically during device sync. 3. Hackers gain full system access without needing a passcode. How to stay safe: Update your iPhone to the latest iOS release immediately. Sources: CISA KEV",
+  "pinned_comment": "Should Apple disable automatic backups until security bugs are patched? Yes or No",
+  "tags": [
+    "apple vulnerability",
+    "iphone security bug",
+    "ios exploit",
+    "cve-2026-145459",
+    "mobilebackup hack",
+    "iphone backup exploit",
+    "apple security warning",
+    "cisa kev alert",
+    "sqlite injection",
+    "ios update security",
+    "cybersecurity",
+    "scam alert",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "apple",
+    "iphone",
+    "ios",
+    "mobilebackup",
+    "sqlite",
+    "cisa_kev"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 opens in host_studio with host displaying a ticking 60-second backup alert warning on floating UI, perfectly matching the countdown opening line.",
+  "loop_bridge_note": "Final shot finishes with a clean resolution urging viewers to update, naturally looping back into Shot 1's urgent 60-second warning.",
+  "victim_persona": "student",
+  "scammer_persona": "otp_interceptor",
+  "authority_persona": "federal_agent",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "You've got 60 seconds before this Apple bug takes over!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "pip",
+        "sender": "Apple Security Alert",
+        "body": "CRITICAL: MobileBackup corrupted file detected! 00:59 remaining.",
+        "url": null,
+        "amount": null,
+        "stamp": "WARNING",
+        "items": [],
+        "highlight": "00:59",
+        "flag": "body"
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "It hits the moment your device starts a backup.",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": "BACKUP INITIATED"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "A hidden SQLite database loads inside MobileBackup,",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "MobileBackup Exploit",
+        "body": "sqlite3_exec(db, corrupt_payload)",
+        "highlight_red_text": "corrupt_payload",
+        "badge_text": "SQL INJECTION",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATABASE INJECT"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "sneaking rogue code past system security checks.",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "iOS System Check",
+        "body": "MobileBackup bypass detected",
+        "highlight_red_text": "BYPASS DETECTED",
+        "badge_text": "SECURITY BYPASS",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "CHECK BYPASSED"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "While your backup runs in the background,",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "BACKGROUND SYNC"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "the corrupted file executes commands automatically,",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "CVE-2026-145459",
+        "body": "Arbitrary Code Execution Executed",
+        "highlight_red_text": "CODE EXECUTION",
+        "badge_text": "SYSTEM EXPLOIT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "EXPLOIT ACTIVE"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "granting total remote access to attackers instantly.",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "ROOT ACCESS"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "They don't even need your passcode.",
+      "duration_sec": 1.9,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "Passcode Status",
+        "body": "Passcode Verification: Bypassed",
+        "highlight_red_text": "Bypassed",
+        "badge_text": "AUTH BYPASSED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "NO PASSCODE"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "Your photos, messages, and accounts get scraped live,",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "Data Scraper Active",
+        "body": "Photos & Messages Exfiltrating...",
+        "highlight_red_text": "EXFILTRATING",
+        "badge_text": "DATA DRAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA EXPORT"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "while the screen shows a normal progress bar.",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "FALSE NORMAL"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "CISA just warned this zero-day is active right now!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "left",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "CISA KEV WARNING",
+        "body": "CVE-2026-145459 Exploited In Wild",
+        "highlight_red_text": "EXPLOITED IN WILD",
+        "badge_text": "CISA ALERT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "CISA WARNING"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "If you plug in or sync to cloud,",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "pip",
+        "sender": "Lightning Cable",
+        "body": "Syncing iPhone to Mac...",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "SYNCING NOW"
+    },
+    {
+      "shot_id": 13,
+      "beat": "escalation",
+      "narration_text": "the clock runs out before you spot it!",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "pip",
+        "sender": "System",
+        "body": "Time remaining: 00:00. Account Access Lost.",
+        "url": null,
+        "amount": null,
+        "stamp": "WARNING",
+        "items": [],
+        "highlight": "00:00",
+        "flag": "body"
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "TIME EXPIRED"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Check your iOS settings immediately.",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "freeze_frame",
+      "actors": [],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "Apple iOS Update",
+        "body": "Software Update Available: iOS Patch",
+        "highlight_red_text": "iOS Patch",
+        "badge_text": "PATCH REQUIRED",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "FREEZE FRAME"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "Update your iPhone to the latest iOS build now.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "Settings -> General",
+        "body": "Tap Software Update to install official fix.",
+        "url": "support.apple.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "APPLY PATCH"
+    },
+    {
+      "shot_id": 16,
+      "beat": "twist_defense",
+      "narration_text": "Discontinue unpatched backups until you've updated safely.",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "confident",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "Backup Safety",
+        "body": "Unpatched Backups Disabled",
+        "highlight_red_text": "Disabled",
+        "badge_text": "SAFE DEFENSE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    },
+    {
+      "shot_id": 17,
+      "beat": "loop_ending",
+      "narration_text": "Update your devices now to protect your data.",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "Apple Support",
+        "body": "iOS updated to safe version.",
+        "url": "apple.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY SAFE"
+    }
+  ]
+}

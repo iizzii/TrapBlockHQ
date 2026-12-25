@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_23_digicert_barnes_noble_sites_compromised_to",
+  "source_url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-23",
+  "verified_facts": [
+    "Hackers compromised third-party cloud scripts from Clarip and TransPerfect OneLink to inject payment card skimmers into DigiCert and Barnes & Noble checkouts.",
+    "The malicious script recorded sensitive customer checkout data including credit card numbers, CVVs, names, and addresses before encrypting it via RSA keys.",
+    "Security researchers at Sansec linked the campaign to threat actor QuickFetch, which targeted major retail and telecom brands including Gap, Lowe's, and Spectrum."
+  ],
+  "title": "DigiCert & Barnes & Noble Hacked To Steal Card CVVs!",
+  "description": "DigiCert and Barnes & Noble checkouts were compromised by malicious third-party script injections! How it worked:\n1. Hackers compromised third-party cloud scripts used by major checkout pages.\n2. Hidden skimmer code recorded typed credit card numbers and CVVs instantly.\n3. Stolen data was encrypted and sent quietly to hacker servers. How to stay safe: Always use virtual single-use cards or set strict card spending limits when paying online. Sources: BleepingComputer",
+  "pinned_comment": "Would you notice if a trusted website's checkout was secretly reading your credit card? Yes or No",
+  "tags": [
+    "digicert checkout hack",
+    "barnes noble credit card skimmer",
+    "quickfetch attack",
+    "digital credit card skimmer",
+    "supply chain attack explained",
+    "online shopping safety",
+    "virtual card protection",
+    "e-commerce fraud",
+    "credit card theft",
+    "cybersecurity alert",
+    "scam alert",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "digicert",
+    "barnes_and_noble",
+    "quickfetch",
+    "card_skimmer",
+    "supply_chain_attack",
+    "sansec"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 features the channel host displaying an urgent alert regarding credit card skimmers hidden inside legitimate e-commerce checkout pages.",
+  "loop_bridge_note": "Shot 16 finishes with a complete actionable safety tip that seamlessly transitions into Shot 1's hook when auto-played on YouTube Shorts.",
+  "victim_persona": "commuter",
+  "scammer_persona": "syndicate_boss",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "One hidden script stole credit cards from major checkout pages!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "pip",
+        "sender": "SECURITY ALERT",
+        "body": "Card Skimmer Injected Into Checkout Page",
+        "url": "digicert.com/cart",
+        "amount": "$0.00",
+        "stamp": "WARNING",
+        "items": [],
+        "highlight": null,
+        "flag": "sender"
+      },
+      "props": [],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "You're buying books or SSL certs on real websites",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "checkout_counter",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": "CHECKOUT PAGE"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "and the checkout page looks completely official",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "living_room_night",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": null
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "One detail gives this checkout trap away - find it",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "DigiCert Checkout",
+        "body": "Enter Payment Card Number and CVV",
+        "highlight_red_text": "Poisoned Script",
+        "badge_text": "CHECKOUT TRAP",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "tense_pulse",
+      "hud_label": "RED FLAG SPOT"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "while you type your card number and CVV",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cafe_wifi",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "calm",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": null
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "hackers quietly poisoned cloud-hosted JavaScript files",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "POISONED CODE"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "third-party scripts loaded directly inside your browser",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "orbit_reveal",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": null
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "reading every digit as you type them",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "Active Card Skimmer",
+        "body": "Capturing typed credit card & CVV",
+        "highlight_red_text": "Digital Skimmer",
+        "badge_text": "DATA DRAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA STEALTH"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "encrypting your stolen data with secret keys",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "crypto_tunnel",
+      "camera_move": "shake_impact",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": null
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "and sending it out over background web connections!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA EXFILTRATION"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "They hit major brands like DigiCert and Barnes Noble",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "atm_street",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": null
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "stealing names, addresses, and full card details!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "bank_vault",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "cash_stacks",
+        "warning_stamp"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": null
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Check how you pay on retail checkouts!",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "FREEZE FRAME"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Third-party scripts can be hijacked on real sites",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "Sansec Defense Report",
+        "body": "Clarip and OneLink scripts compromised",
+        "highlight_red_text": "Poisoned Script",
+        "badge_text": "ATTACK VECTOR",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "RED FLAG REVEAL"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "Use single-use virtual cards with spending limits!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": null,
+        "body": "Use Single-Use Virtual Cards",
+        "url": "bank.com/virtual-card",
+        "amount": null,
+        "stamp": "PROTECTED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Lock your card controls before shopping online every single time.",
+      "duration_sec": 2.8,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "warning",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY PROTECTED"
+    }
+  ]
+}

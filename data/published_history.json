@@ -482,6 +482,31 @@
       "instagram_permalink": "https://www.instagram.com/reel/DhVLOqiwMIC/",
       "facebook_video_id": "1645872363473984",
       "facebook_permalink": "https://www.facebook.com/reel/1645872363473984/"
+    },
+    {
+      "episode_id": "2026_12_22_apple_ios_and_ipados_apple_ios_and_ipados",
+      "title": "1 Apple Backup Bug Lets Hackers Take Over Your iPhone!",
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459",
+      "source_name": "CISA KEV",
+      "topic_fingerprint": "ee195e8c7f9d06a2",
+      "entity_tags": [
+        "apple",
+        "iphone",
+        "ios",
+        "mobilebackup",
+        "sqlite",
+        "cisa_kev"
+      ],
+      "published_at_utc": "2026-12-25T12:14:36.150036+00:00",
+      "published_date_ist": "2026-12-25",
+      "publish_target": "all",
+      "youtube_id": "hcpaM6WaD1Q",
+      "youtube_url": "https://www.youtube.com/shorts/hcpaM6WaD1Q",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18365625877168385",
+      "instagram_permalink": "https://www.instagram.com/reel/DhXwHBLsytU/",
+      "facebook_video_id": "2661307597651983",
+      "facebook_permalink": "https://www.facebook.com/reel/2661307597651983/"
     }
   ]
 }

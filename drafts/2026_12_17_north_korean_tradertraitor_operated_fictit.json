@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_17_north_korean_tradertraitor_operated_fictit",
+  "source_url": "https://www.ic3.gov/PSA/2026/PSA261217",
+  "source_name": "FBI IC3",
+  "published_date": "2026-12-17",
+  "verified_facts": [
+    "North Korean TraderTraitor actors operated fictitious company CITA Lab to lure DevOps workers into fraudulent employment interviews.",
+    "Recruiters tasked targets with cloning malware-laced Git repositories hosted on git.citalab.com and git.citalab.net.",
+    "Executing the malicious code enabled attackers to steal credentials, escalate privileges, and exfiltrate cryptocurrency holdings."
+  ],
+  "title": "1 North Korean Scam Fake Job Ad Stole Millions in Crypto!",
+  "description": "North Korean hackers at TraderTraitor created a fake blockchain company called CITA Lab to target remote crypto developers and steal company funds. How it worked: 1. Fake recruiters sent job offers on networking platforms. 2. Applicants were asked to clone a custom coding assessment repository. 3. Running the test installed malware that stole login tokens and emptied crypto wallets. How to stay safe: Never run untrusted code on primary devices without sandbox isolation. Sources: FBI IC3",
+  "pinned_comment": "Would you run a coding test for a remote job paying double your salary? Yes or No",
+  "tags": [
+    "north korean hack",
+    "cita lab scam",
+    "tradertraitor",
+    "fake job offer scam",
+    "devops malware",
+    "crypto thief",
+    "git clone malware",
+    "linkedin recruiter scam",
+    "fake coding test",
+    "crypto security",
+    "cybersecurity",
+    "online safety",
+    "hacking explained",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "north_korea",
+    "tradertraitor",
+    "cita_lab",
+    "devops",
+    "crypto_theft",
+    "fbi_ic3"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 shows a gamer/dev at their workstation receiving a fake high-paying job offer, instantly establishing the high-stakes remote job scam.",
+  "loop_bridge_note": "Shot 16 finishes cleanly with a warning to check every recruiter link, perfectly looping back to Shot 1's hook about the trap.",
+  "victim_persona": "gamer",
+  "scammer_persona": "otp_interceptor",
+  "authority_persona": "federal_agent",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "That high paying tech job is a North Korean trap!",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "phone_buzz",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "A recruiter messages you about a remote DevOps job",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "typing_fast",
+      "music_mood": "tense_pulse",
+      "hud_label": "RECRUITMENT LURE"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "where fake firm CITA Lab promises massive crypto pay",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "phone_close_up",
+      "actors": [],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "CITA LAB CAREERS",
+        "body": "CITA Lab Senior DevOps Engineer",
+        "highlight_red_text": "citalab.com",
+        "badge_text": "FAKE JOB OFFER",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "CITA LAB CAREERS",
+        "body": "CITA Lab Senior DevOps Engineer",
+        "url": "citalab.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": "SPOOFED DOMAIN"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "and asks you to complete a quick coding test",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "office_hr_desk",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "tense_pulse",
+      "hud_label": "CODE ASSESSMENT"
+    },
+    {
+      "shot_id": 5,
+      "beat": "escalation",
+      "narration_text": "so you clone their custom code repository to start",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "GIT CLONE TRAP"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "and run the test locally on your computer",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "LOCAL EXECUTION"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "until hidden malware instantly executes inside the repository",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "MALWARE DETECTED",
+        "body": "Git repository payload executed",
+        "highlight_red_text": "git.citalab.com",
+        "badge_text": "TOKEN HARVEST",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "PAYLOAD TRIGGERED"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "allowing North Korean hackers to bypass your security",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "AUTH BYPASSED"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "while they grab your private login keys and passwords",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "static",
+      "actors": [],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "CREDENTIAL EXFILTRATION",
+        "body": "SSH keys & wallet tokens stolen",
+        "highlight_red_text": "c_user, xs, oauth_token",
+        "badge_text": "DATA DRAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "KEYS STOLEN"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "and drain millions from company crypto wallets!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "crypto_tunnel",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": {
+        "type": "crypto_drain",
+        "header": "WALLET DRAINED",
+        "body": "Unauthorized transfer confirmed",
+        "highlight_red_text": "-$4,250,000 ETH",
+        "badge_text": "CRITICAL DRAIN",
+        "amount_start": 4250000.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "cash_stacks"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "FUNDS STOLEN"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "The FBI exposed fake recruiter sites like CITA Lab",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "left",
+          "face": "warning",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "FBI IC3 ALERT",
+        "body": "TraderTraitor front CITA Lab seized",
+        "highlight_red_text": "git.citalab.net",
+        "badge_text": "GOVT NOTICE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "FBI WARNING"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "that targeted developers across major job boards",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "SPOOFED REPO"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Never run unknown code on your main workstation!",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "alert",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "STOP WORKSTATION"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Always test applicant code inside isolated sandbox containers",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "right",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "DEFENSE ACTION",
+        "body": "Isolated Sandbox Execution",
+        "highlight_red_text": "CONTAINER SECURE",
+        "badge_text": "VERIFIED DEFENSE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "defense_resolve",
+      "hud_label": "USE SANDBOX"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and verify recruiting domains through independent channels!",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "warning",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "SECURITY CHECK",
+        "body": "Verify recruiting company domain via official registry.",
+        "url": "ic3.gov",
+        "amount": null,
+        "stamp": "VERIFIED SAFE",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "VERIFY DOMAIN"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Check every recruiter before you code, every single time.",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    }
+  ]
+}

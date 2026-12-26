@@ -507,6 +507,31 @@
       "instagram_permalink": "https://www.instagram.com/reel/DhXwHBLsytU/",
       "facebook_video_id": "2661307597651983",
       "facebook_permalink": "https://www.facebook.com/reel/2661307597651983/"
+    },
+    {
+      "episode_id": "2026_12_11_sanctioned_exchange_cryptomus_rebrands_emb",
+      "title": "Busted $7B Crypto Exchange Rebrands to Dodge Sanctions!",
+      "source_url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model",
+      "source_name": "Krebs on Security",
+      "topic_fingerprint": "97f60fb0cb249843",
+      "entity_tags": [
+        "cryptomus",
+        "enigmoss",
+        "heleket",
+        "crypto_exchange",
+        "sanctions_evasion",
+        "botnet"
+      ],
+      "published_at_utc": "2026-12-26T12:14:06.004899+00:00",
+      "published_date_ist": "2026-12-26",
+      "publish_target": "all",
+      "youtube_id": "T6VfYVTa7IM",
+      "youtube_url": "https://www.youtube.com/shorts/T6VfYVTa7IM",
+      "youtube_privacy": "public",
+      "instagram_media_id": "18117803630087725",
+      "instagram_permalink": "https://www.instagram.com/reel/DhaU3jHN7zw/",
+      "facebook_video_id": "2269463416986026",
+      "facebook_permalink": "https://www.facebook.com/reel/2269463416986026/"
     }
   ]
 }

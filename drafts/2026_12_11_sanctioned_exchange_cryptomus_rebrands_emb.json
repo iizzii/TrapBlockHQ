@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_11_sanctioned_exchange_cryptomus_rebrands_emb",
+  "source_url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model",
+  "source_name": "Krebs on Security",
+  "published_date": "2026-12-11",
+  "verified_facts": [
+    "Blockchain analysis by TRM Labs revealed Cryptomus processed over $7 billion in transactions since 2022 before activity dropped following sanctions.",
+    "Canada imposed a record CAD $176 million fine against Cryptomus/Xeltox for anti-money laundering violations and failing to report illicit transactions.",
+    "Following UK sanctions, the exchange registered dozens of backup payment domains like enigmoss.com to operate a botnet-like resilient infrastructure."
+  ],
+  "title": "Busted $7B Crypto Exchange Rebrands to Dodge Sanctions!",
+  "description": "Cryptomus just rebranded into Enigmoss after getting hit with massive international sanctions. How it worked: 1. A crypto exchange processed over 7 billion dollars in sketchy funds. 2. Regulators slapped record fines and froze their assets across multiple countries. 3. The company rapidly registered dozens of fresh backup domains to build a botnet style network. How to stay safe: Always research crypto payment gateways before connecting your wallet. Sources: Krebs on Security",
+  "pinned_comment": "Should crypto exchanges be shut down instantly if they change names to dodge sanctions? Yes or No",
+  "tags": [
+    "cryptomus scam",
+    "enigmoss crypto",
+    "crypto exchange scam",
+    "money laundering crypto",
+    "crypto sanctions",
+    "heleket exchange",
+    "crypto security",
+    "fake crypto app",
+    "web3 scam",
+    "crypto botnet",
+    "fraud alert",
+    "scam alert",
+    "online safety",
+    "cybersecurity",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "cryptomus",
+    "enigmoss",
+    "heleket",
+    "crypto_exchange",
+    "sanctions_evasion",
+    "botnet"
+  ],
+  "threat_level": 9,
+  "hook_visual_match_check": "Shot 1 opens in a dark hacker den with dramatic zoom showing a scammer operating illicit servers while critical threat alerts flash, matching the hook narration about a busted crypto exchange.",
+  "loop_bridge_note": "The final shot ends on a host advice statement, seamlessly inviting the automated replay to restart with the high-stakes hook in shot 1.",
+  "victim_persona": "gamer",
+  "scammer_persona": "syndicate_boss",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "A massive crypto exchange got caught dodging sanctions!",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "GLOBAL SANCTIONS HIT",
+        "body": "Exchange Flagged for Illicit Funds",
+        "highlight_red_text": "SANCTIONS APPLIED",
+        "badge_text": "CRITICAL ALERT",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "Cryptomus moved seven billion dollars in criminal funds",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "explaining",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "pip",
+        "sender": "Cryptomus",
+        "body": "Sanctions Alert: Over $7,000,000,000 processed.",
+        "url": "cryptomus.com",
+        "amount": "$7,000,000,000",
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": "amount"
+      },
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": "ILLECIT VOLUME"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "until global regulators froze all their bank accounts.",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "crypto_tunnel",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "left",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "crypto_drain",
+        "header": "ASSETS FROZEN",
+        "body": "UK Sanctions Applied Instantly",
+        "highlight_red_text": "$7,000,000,000 FROZEN",
+        "badge_text": "ASSET SEIZURE",
+        "amount_start": 7000000000.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "cash_drain",
+      "music_mood": "escalation_drive",
+      "hud_label": "ASSETS SEIZED"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "Canada slapped them with a record fine",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "REGULATORY PENALTY",
+        "body": "Anti-Money Laundering Failure",
+        "highlight_red_text": "CAD $176,000,000 FINE",
+        "badge_text": "FINANCIAL FINE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "RECORD PENALTY"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "while the U.K. blocked their entire platform.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "escalation_drive",
+      "hud_label": "ACCESS BLOCKED"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "So they simply changed their name again!",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "REBRANDING TRAP"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "Swapping from Cryptomus to Heleket, and now Enigmoss",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "orbit_reveal",
+      "actors": [],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "REBRANDED DOMAINS",
+        "body": "enigmoss.com / rootpeek.com",
+        "highlight_red_text": "enigmoss.com",
+        "badge_text": "DOMAIN ROTATION",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "pip",
+        "sender": "REBRANDED DOMAINS",
+        "body": "enigmoss.com / rootpeek.com",
+        "url": "enigmoss.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": "url"
+      },
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "DOMAIN SWAP"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "while secretly launching dozens of backup domains.",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "takeover",
+        "sender": "Enigmoss SDK",
+        "body": "Connect crypto wallet to new gateway",
+        "url": "noctapay.com/api",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "noctapay.com/api",
+        "flag": "url"
+      },
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "BACKUP CLONES"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "They built a botnet style system,",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "crypto_tunnel",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "right",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [
+        "glowing_cable",
+        "data_packets"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "BOTNET SYSTEM"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "so if police seize one site, others stay online!",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "shake_impact",
+      "actors": [],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "MULTIPLE GATEWAYS",
+        "body": "zlatopay.com / amlkey.com",
+        "highlight_red_text": "PARALLEL NODES ACTIVE",
+        "badge_text": "ACTIVE CLUSTERS",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": {
+        "template": "phishing_webpage",
+        "mode": "pip",
+        "sender": "MULTIPLE GATEWAYS",
+        "body": "zlatopay.com / amlkey.com",
+        "url": "zlatopay.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": "url"
+      },
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "none",
+      "music_mood": "escalation_drive",
+      "hud_label": "BYPASS NET"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "Then they suddenly froze all customer cash",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "escalation_drive",
+      "hud_label": "FUNDS LOCKED"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "trapping millions inside illegal web servers!",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "panicked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "USER FUNDS TRAPPED",
+        "body": "Telegram Support Halts Withdrawals",
+        "highlight_red_text": "WITHDRAWALS HALTED",
+        "badge_text": "DATA DRAIN",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "MILLIONS DRAINED"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! Check every crypto payment link.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "UNVERIFIED API",
+        "body": "Check publisher licensing & SSL history",
+        "highlight_red_text": "UNVERIFIED GATEWAY",
+        "badge_text": "RED FLAG",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "SECURITY CHECK"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "Scammers use fast rebrands to hide tracks.",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "calm",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "SPOT THE REBRAND"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "Never deposit on platforms accused of sanctions fraud",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "courtroom_jail",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "shocked",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "OFFICIAL SANCTIONS LIST",
+        "body": "Check Treasury & FINTRAC registries",
+        "highlight_red_text": "VERIFY REGULATION",
+        "badge_text": "OFFICIAL ADVICE",
+        "amount_start": null,
+        "amount_end": null
+      },
+      "phone_ui": null,
+      "props": [],
+      "sfx": "none",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "and check every gateway before you connect, every single time.",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "presenting",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "pip",
+        "sender": "Security Tip",
+        "body": "Verify Exchange Regulations Before Connecting Wallet.",
+        "url": "fintrac-canfe.gc.ca",
+        "amount": null,
+        "stamp": "VERIFIED",
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "STAY SAFE"
+    }
+  ]
+}

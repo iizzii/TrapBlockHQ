@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from src.director.schema import MusicMood, SfxId
+from src.director.themes import MUSIC_POOL_IDS, SFX_PACK_IDS
 
 SAMPLE_RATE = 48_000
 CHANNELS = 2
@@ -384,6 +385,63 @@ def synth_bgm_defense_resolve() -> np.ndarray:
     return _normalize_peak(_loop_fade(np.column_stack((left, right))), -4.0)
 
 
+def synth_bgm_pool_track(music_id: str) -> np.ndarray:
+    """Synthesize one of 6 distinct CC0 loopable BGM tracks (8.0s @ 48 kHz stereo)."""
+    configs: dict[str, tuple[int, list[float], float, float, str]] = {
+        "pulse_minimal": (20260301, [110.0, 110.0, 130.81, 98.0], 0.25, 680.0, "sine"),
+        "forensic_synth": (20260302, [146.83, 174.61, 220.0, 130.81], 0.125, 1650.0, "glass"),
+        "cyber_tension": (20260303, [87.31, 103.83, 130.81, 116.54], 0.1667, 1350.0, "saw"),
+        "clockwork_probe": (20260304, [164.81, 196.0, 246.94, 146.83], 0.125, 2200.0, "pluck"),
+        "deep_sub_thriller": (20260305, [65.41, 77.78, 98.0, 73.42], 0.5, 520.0, "sub"),
+        "clean_tech_drive": (20260306, [196.0, 233.08, 293.66, 261.63], 0.25, 2400.0, "marimba"),
+    }
+    seed, notes, step_sec, lp_hz, style = configs.get(music_id, configs["pulse_minimal"])
+    rng = np.random.default_rng(seed)
+    t = _time_axis(BGM_LOOP_SECONDS)
+    step_idx = np.floor(t / step_sec).astype(int)
+    local = t - step_idx * step_sec
+    hz = np.array(notes, dtype=np.float64)[step_idx % len(notes)]
+    phase = 2.0 * math.pi * np.cumsum(hz) / SAMPLE_RATE
+
+    if style == "glass":
+        voice = (0.6 * np.sin(phase) + 0.3 * np.sin(2.0 * phase) + 0.15 * np.sin(3.0 * phase)) * np.exp(-local * 14.0)
+    elif style == "saw":
+        voice = np.tanh(2.4 * np.sin(phase) + 0.9 * np.sin(2.0 * phase)) * np.exp(-local * 12.0)
+    elif style == "pluck":
+        voice = (0.7 * np.sin(phase) + 0.3 * np.sin(4.0 * phase)) * np.exp(-local * 22.0)
+    elif style == "sub":
+        voice = (0.85 * np.sin(phase) + 0.2 * np.sin(1.5 * phase)) * (0.7 + 0.3 * np.exp(-local * 4.0))
+    elif style == "marimba":
+        voice = (0.72 * np.sin(phase) + 0.28 * np.sin(3.98 * phase) * np.exp(-local * 30.0)) * np.exp(-local * 10.0)
+    else:
+        voice = (0.75 * np.sin(phase) + 0.25 * np.sin(2.0 * phase)) * np.exp(-local * 11.0)
+
+    voice = _fft_filter(voice, low_hz=45.0, high_hz=lp_hz, slope_hz=80.0)
+    tick_noise = _fft_filter(rng.standard_normal(t.shape[0]), low_hz=4800.0, high_hz=10500.0, slope_hz=400.0)
+    tick = tick_noise * np.exp(-local * 58.0) * (0.14 if style in ("clockwork_probe", "cyber_tension") else 0.08)
+    pad = 0.15 * np.sin(2.0 * math.pi * notes[0] * 2.0 * t) * (0.8 + 0.2 * np.sin(2.0 * math.pi * 0.25 * t))
+    stereo = _pan_stereo(voice + pad, 0.18 * np.sin(2.0 * math.pi * 0.25 * t)) + _pan_stereo(tick, -0.25)
+    return _normalize_peak(_loop_fade(stereo), -4.0)
+
+
+def apply_sfx_pack_color(stereo: np.ndarray, pack_id: str) -> np.ndarray:
+    """Apply deterministic timbre coloration for an SFX pack variant."""
+    if pack_id == "forensic_digital":
+        left = _fft_filter(stereo[:, 0], low_hz=260.0, high_hz=9600.0, slope_hz=90.0)
+        right = _fft_filter(stereo[:, 1], low_hz=260.0, high_hz=9600.0, slope_hz=90.0)
+        return _normalize_peak(np.column_stack((left, right)), -1.8)
+    if pack_id == "cinematic_punch":
+        boosted = _soft_clip(stereo * 1.25, drive=1.6)
+        return _normalize_peak(boosted, -1.5)
+    return stereo
+
+
+BGM_POOL_GENERATORS: dict[str, Callable[[], np.ndarray]] = {
+    f"bgm_track_{track_id}": (lambda tid=track_id: synth_bgm_pool_track(tid))
+    for track_id in MUSIC_POOL_IDS
+}
+
+
 SFX_GENERATORS: dict[str, Callable[[], np.ndarray]] = {
     SfxId.PHONE_BUZZ.value: synth_phone_buzz,
     SfxId.POP_MSG.value: synth_pop_msg,
@@ -401,6 +459,7 @@ BGM_GENERATORS: dict[str, Callable[[], np.ndarray]] = {
     f"bgm_{MusicMood.ESCALATION_DRIVE.value}": synth_bgm_escalation_drive,
     f"bgm_{MusicMood.FREEZE_CUT.value}": synth_bgm_freeze_cut,
     f"bgm_{MusicMood.DEFENSE_RESOLVE.value}": synth_bgm_defense_resolve,
+    **BGM_POOL_GENERATORS,
 }
 
 
@@ -451,10 +510,10 @@ def generate_bank(output_dir: Path) -> dict[str, object]:
         raise RuntimeError(
             f"SFX_GENERATORS keys {sorted(SFX_GENERATORS)} do not match SfxId enum {sorted(expected_sfx)}."
         )
-    expected_bgm = {f"bgm_{item.value}" for item in MusicMood}
+    expected_bgm = {f"bgm_{item.value}" for item in MusicMood} | {f"bgm_track_{tid}" for tid in MUSIC_POOL_IDS}
     if set(BGM_GENERATORS) != expected_bgm:
         raise RuntimeError(
-            f"BGM_GENERATORS keys {sorted(BGM_GENERATORS)} do not match MusicMood enum {sorted(expected_bgm)}."
+            f"BGM_GENERATORS keys {sorted(BGM_GENERATORS)} do not match expected BGM pool {sorted(expected_bgm)}."
         )
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -469,11 +528,13 @@ def generate_bank(output_dir: Path) -> dict[str, object]:
         bgm_entries[key] = _write_wav(dest, fn())
 
     manifest: dict[str, object] = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "license": LICENSE_ID,
         "generator": "src/audio/generate_sfx_bank.py",
         "sample_rate": SAMPLE_RATE,
         "channels": CHANNELS,
+        "music_pool": list(MUSIC_POOL_IDS),
+        "sfx_packs": list(SFX_PACK_IDS),
         "sfx": sfx_entries,
         "bgm": bgm_entries,
     }

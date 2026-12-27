@@ -27,6 +27,7 @@ import {
   drawPhoneOverlay,
   getOverflowReport,
   layoutStoryboardGraphics,
+  phoneOverlayBounds,
   prepassPhoneOverlays,
   registerOverflow,
   renderGraphic,
@@ -152,6 +153,79 @@ function clearActiveShot() {
   }
 }
 
+function projectObjectBoxToNormalized(obj, camera) {
+  if (!obj || !camera) return null;
+  const box = new THREE.Box3().setFromObject(obj);
+  if (box.isEmpty()) return null;
+  const corners = [
+    new THREE.Vector3(box.min.x, box.min.y, box.min.z),
+    new THREE.Vector3(box.min.x, box.min.y, box.max.z),
+    new THREE.Vector3(box.min.x, box.max.y, box.min.z),
+    new THREE.Vector3(box.min.x, box.max.y, box.max.z),
+    new THREE.Vector3(box.max.x, box.min.y, box.min.z),
+    new THREE.Vector3(box.max.x, box.min.y, box.max.z),
+    new THREE.Vector3(box.max.x, box.max.y, box.min.z),
+    new THREE.Vector3(box.max.x, box.max.y, box.max.z),
+  ];
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const c of corners) {
+    c.project(camera);
+    const nx = (c.x + 1) * 0.5;
+    const ny = (1 - c.y) * 0.5;
+    x0 = Math.min(x0, nx);
+    y0 = Math.min(y0, ny);
+    x1 = Math.max(x1, nx);
+    y1 = Math.max(y1, ny);
+  }
+  return { x0: Math.max(0, x0), y0: Math.max(0, y0), x1: Math.min(1, x1), y1: Math.min(1, y1) };
+}
+
+function rectsOverlapRatio(a, b) {
+  if (!a || !b) return 0;
+  const ix0 = Math.max(a.x0, b.x0);
+  const iy0 = Math.max(a.y0, b.y0);
+  const ix1 = Math.min(a.x1, b.x1);
+  const iy1 = Math.min(a.y1, b.y1);
+  if (ix1 <= ix0 || iy1 <= iy0) return 0;
+  const inter = (ix1 - ix0) * (iy1 - iy0);
+  const areaA = Math.max(0, a.x1 - a.x0) * Math.max(0, a.y1 - a.y0);
+  const areaB = Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
+  const denom = Math.min(areaA, areaB);
+  return denom <= 1e-9 ? 0 : inter / denom;
+}
+
+function checkRuntimeScreenOcclusion(shot, phoneMode) {
+  if (!shot || state.activeActors.length === 0) return;
+  const screenRects = [];
+  if (shot.phone_ui && typeof shot.phone_ui === "object") {
+    const b = phoneOverlayBounds(state.width, state.height, phoneMode);
+    screenRects.push({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, label: "UIOverlay" });
+  } else if (state.floatingPhone) {
+    const b = projectObjectBoxToNormalized(state.floatingPhone, state.camera);
+    if (b) screenRects.push({ ...b, label: "DeviceScreen" });
+  }
+  if (screenRects.length === 0) return;
+
+  for (const actor of state.activeActors) {
+    const ab = projectObjectBoxToNormalized(actor.root, state.camera);
+    if (!ab) continue;
+    for (const sb of screenRects) {
+      const ratio = rectsOverlapRatio(ab, sb);
+      if (ratio > 0.0) {
+        registerOverflow(
+          shot.shot_id,
+          "screen_occlusion",
+          `${actor.spec.role || "actor"}:${sb.label}`,
+          `Zero-occlusion violation: actor overlaps ${sb.label} by ${(ratio * 100).toFixed(1)}%`
+        );
+      }
+    }
+  }
+}
+
 function mountShot(shotIdx) {
   clearActiveShot();
   const entry = state.timeline[shotIdx];
@@ -165,8 +239,16 @@ function mountShot(shotIdx) {
   }
   state.activeGraphic = null;
 
+  // Pillar 1 CompositionMode enforcement:
+  //   SCREEN_FULL_HERO -> zero actors on screen
+  //   CHARACTER_CUTAWAY -> hide embedded/floating screens behind characters
+  const compMode = String(shot.composition_mode || "").toUpperCase();
+  const isFullHero = compMode === "SCREEN_FULL_HERO";
+  const isSplitStack = compMode === "SPLIT_STACK_VERTICAL";
+  const isCutaway = compMode === "CHARACTER_CUTAWAY";
+
   // Determine if split_screen_call represents an actual phone call so audio wave bars don't appear on non-call stories
-  const rawActors = Array.isArray(shot.actors) ? shot.actors : [];
+  const rawActors = isFullHero ? [] : Array.isArray(shot.actors) ? shot.actors : [];
   // Never render an empty half: split screens always bind a victim (left) AND an attacker (right).
   const actors = shot.set_id === "split_screen_call" ? ensureSplitScreenCast(rawActors) : rawActors;
   const isCallShot =
@@ -174,12 +256,22 @@ function mountShot(shotIdx) {
     actors.some((a) => a.anim === "answering_call");
 
   // Brand 2D phone UI (HUD layer): replaces every in-world / floating 3D phone screen for this shot.
-  const hasPhoneUi = Boolean(shot.phone_ui && typeof shot.phone_ui === "object");
-  const phonePip = hasPhoneUi && shot.phone_ui.mode !== "takeover";
+  const hasPhoneUi = !isCutaway && Boolean(shot.phone_ui && typeof shot.phone_ui === "object");
+  const phonePip = hasPhoneUi && !isFullHero && !isSplitStack && shot.phone_ui.mode !== "takeover";
 
   // Build mini-set & lights
-  const miniSet = createMiniSet(shot.set_id, state.screenSurface.texture, { isCallShot, hidePhone: hasPhoneUi });
+  const miniSet = createMiniSet(shot.set_id, state.screenSurface.texture, {
+    isCallShot,
+    hidePhone: hasPhoneUi || isCutaway,
+  });
   applyGradeToSet(miniSet, state.grade, shot.set_id);
+  const themeObj = state.storyboard && typeof state.storyboard.theme === "object" ? state.storyboard.theme : null;
+  if (themeObj && themeObj.bg_hex) {
+    miniSet.background = new THREE.Color(themeObj.bg_hex);
+    if (miniSet.fog && themeObj.env_fog_hex) {
+      miniSet.fog.color = new THREE.Color(themeObj.env_fog_hex);
+    }
+  }
   state.activeSet = miniSet;
   state.scene.background = new THREE.Color(miniSet.background);
   state.scene.fog = miniSet.fog;
@@ -281,8 +373,8 @@ function mountShot(shotIdx) {
   }
 
   // If shot includes a screen_ui on a set WITHOUT an embedded screen, place a compact floating phone
-  // (never when the brand 2D phone_ui is present: that one is drawn on the HUD layer instead).
-  if (shot.screen_ui && !miniSet.hasEmbeddedScreen && !hasPhoneUi) {
+  // (never when the brand 2D phone_ui is present OR during CHARACTER_CUTAWAY).
+  if (shot.screen_ui && !miniSet.hasEmbeddedScreen && !hasPhoneUi && !isCutaway) {
     const phone = createHeroPhoneMesh(state.screenSurface.texture, 0.56);
     const hasCenterActor = actors.some((a) => a.slot === "center");
     phone.position.set(hasCenterActor ? 1.15 : 0.0, 2.38, -0.78);
@@ -608,7 +700,22 @@ function renderFrame(timeSeconds) {
   }
 
   const isPhoneHero = shot.set_id === "giant_phone_ui";
-  const phoneUi = shot.phone_ui && typeof shot.phone_ui === "object" ? shot.phone_ui : null;
+  const compMode = String(shot.composition_mode || "").toUpperCase();
+  const effectivePhoneUi =
+    compMode === "CHARACTER_CUTAWAY"
+      ? null
+      : shot.phone_ui && typeof shot.phone_ui === "object"
+        ? {
+            ...shot.phone_ui,
+            mode:
+              compMode === "SPLIT_STACK_VERTICAL"
+                ? "split_stack"
+                : compMode === "SCREEN_FULL_HERO"
+                  ? "takeover"
+                  : shot.phone_ui.mode || "pip",
+          }
+        : null;
+  const phoneUi = effectivePhoneUi;
   const isPortraitFrame = state.height >= state.width;
   // ONLY aim phone_close_up directly at a screenAnchor when a real screen_ui is present!
   let screenAnchor = null;
@@ -654,6 +761,9 @@ function renderFrame(timeSeconds) {
   });
 
   state.renderer.render(state.scene, state.camera);
+  if (localT < 0.05 && compMode && compMode !== "SPLIT_STACK_VERTICAL") {
+    checkRuntimeScreenOcclusion(shot, phoneUi ? phoneUi.mode : "pip");
+  }
 
   renderHud(state.hudCtx, state.width, state.height, {
     brand: state.brand,

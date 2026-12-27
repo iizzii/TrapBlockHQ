@@ -34,6 +34,7 @@ import numpy as np
 import requests
 
 from src.audio.pronunciation import _CURRENCY_RE, PronunciationSanitizer, _expand_currency
+from src.audio.tts_guard import assert_tts_clean
 from src.director.longform_schema import LongformChapter, LongformDocumentary, NarratorConfig
 from src.gemini_keys import get_gemini_api_keys, redact_secrets
 
@@ -112,11 +113,14 @@ _GEMINI_CURRENCY_SYMBOLS: dict[str, dict[str, str]] = {
 
 
 def gemini_spoken(text: str) -> str:
+    assert_tts_clean(text, context="longform.pre_gemini_spoken")
     out = text.replace("’", "'").replace("“", '"').replace("”", '"')
     out = _CURRENCY_RE.sub(lambda m: _expand_currency(m, _GEMINI_CURRENCY_SYMBOLS), out)
     for src, dst in GEMINI_TEXT_FIXES.items():
         out = re.sub(rf"(?<![A-Za-z0-9]){re.escape(src)}(?![A-Za-z0-9])", dst, out)
-    return re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"\s+", " ", out).strip()
+    assert_tts_clean(out, context="longform.post_gemini_spoken")
+    return out
 
 
 def chapter_spoken_shots(
@@ -130,10 +134,13 @@ def chapter_spoken_shots(
             display = shot.narration_text.strip()
             if not display:
                 spoken = ""
-            elif engine == "gemini":
-                spoken = gemini_spoken(display)
             else:
-                spoken = sanitizer.sanitize(display) if sanitizer else display
+                assert_tts_clean(display, context=f"longform.{chapter.chapter_id}.shot_{idx}")
+                if engine == "gemini":
+                    spoken = gemini_spoken(display)
+                else:
+                    spoken = sanitizer.sanitize(display) if sanitizer else display
+                assert_tts_clean(spoken, context=f"longform.{chapter.chapter_id}.shot_{idx}.spoken")
             rows.append((idx, b_idx, display, spoken))
             idx += 1
     return rows
@@ -506,8 +513,9 @@ class KokoroVoice:
         self.speed = speed
 
     def synthesize(self, text: str) -> np.ndarray:
+        assert_tts_clean(text, context="longform.kokoro_synthesize")
         samples, sr = self._kokoro.create(text, voice=self.voice, speed=self.speed, lang="en-us")
-        return trim_silence(upsample_to_48k(np.asarray(samples, dtype=np.float32), int(sr)), pad_sec=0.09)
+        return trim_silence(upsample_to_48k(np.asarray(samples, dtype=np.float32), int(sr)), pad_sec=0.07)
 
 
 # ---------------------------------------------------------------------------

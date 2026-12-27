@@ -67,6 +67,33 @@ _TAG_STRIP_RE = re.compile(r"<[^>]+>")
 _TOKEN_RE = re.compile(r"[a-z0-9]{3,}")
 _MULTI_WS_RE = re.compile(r"\s+")
 
+# Pillar 3.1 Consumer-First Topic Scoring weights
+CONSUMER_EVERYDAY_RE = re.compile(
+    r"\b(iphone|ios|android|whatsapp|gmail|google|apple|app store|play store|bank|banking|"
+    r"credit card|debit card|qr code|wi-?fi|sms|text message|phone call|robocall|sim swap|"
+    r"paypal|venmo|zelle|cash app|crypto|wallet|amazon|usps|ups|fedex|toll|e-?zpass|"
+    r"facebook|instagram|tiktok|netflix|icloud|passkey|2fa|otp|phish\w*|scam\w*)\b",
+    re.IGNORECASE,
+)
+ENTERPRISE_B2B_RE = re.compile(
+    r"\b(fortinet|citrix|ivanti|palo alto|cisco asa|vmware esxi|sap netweaver|"
+    r"kubernetes|active directory|confluence|sharepoint server|juniper|solarwinds|"
+    r"enterprise firewall|bgp|scada|plc|industrial control|ssl vpn appliance)\b",
+    re.IGNORECASE,
+)
+
+
+def compute_consumer_priority_score(title: str, summary: str = "") -> tuple[int, bool]:
+    """Deterministically score everyday consumer relevance (0-100) and enterprise-only flag."""
+    blob = f"{title} {summary}"
+    consumer_hits = len(set(m.group(0).lower() for m in CONSUMER_EVERYDAY_RE.finditer(blob)))
+    enterprise_hits = len(set(m.group(0).lower() for m in ENTERPRISE_B2B_RE.finditer(blob)))
+    is_enterprise_only = enterprise_hits > 0 and consumer_hits == 0
+    if is_enterprise_only:
+        return max(5, 22 - enterprise_hits * 4), True
+    base = 45 + min(50, consumer_hits * 12) - min(20, enterprise_hits * 8)
+    return max(10, min(100, base)), False
+
 
 @dataclass(frozen=True)
 class VerifiedFeed:
@@ -157,6 +184,7 @@ class FeedCandidate:
     concrete_stakes: int = 0
     visual_drama: int = 0
     is_enterprise_only_cve: bool = False
+    consumer_impact_reframe: str = ""
     reason: str = ""
     suggested_hook_angle: str = ""
     entity_tags: list[str] = field(default_factory=list)
@@ -507,21 +535,25 @@ def score_candidates_with_gemini(
         else ""
     )
     prompt = (
-        "You are the lead story producer for TrapBlock, a viral 45-second blocky 3D YouTube Shorts "
-        "channel exposing real-world consumer scams, phishing traps, AI voice-cloning cons, fake job "
-        "texts, delivery/toll scams, QR/Wi-Fi traps, ATM skimmers, crypto drainers, and consumer hacks.\n"
+        "You are the lead story producer for TrapBlock, a screen-first cybersecurity Shorts & Reels "
+        "channel warning everyday phone, bank, shopping, and social-media users.\n"
         "Score EVERY candidate below on a 1–100 scale:\n"
-        "1. consumer_relatability (everyday people: phones, banks, WhatsApp, Amazon/delivery, AI voice, Wi-Fi, crypto/jobs, Apple/Google/Microsoft accounts).\n"
-        "2. concrete_stakes (dollar amounts, drained accounts, stolen identity, active victims).\n"
-        "3. visual_drama (strong 3D visual storytelling potential with phones, bank vaults, spoofed calls, cables, hackers).\n"
-        "4. is_enterprise_only_cve: set TRUE for dry enterprise/server/firewall/router/Linux-kernel CVE patches that do NOT directly affect everyday consumers.\n"
-        "5. virality_score (1–100 overall; cap enterprise-only CVEs <= 25).\n"
-        "6. reason (<= 140 chars), suggested_hook_angle (<= 110 chars, curiosity hook starting mid-action), entity_tags (3–6 lowercase snake_case tags).\n"
+        "1. consumer_relatability (HIGHEST priority: iPhone, Android, WhatsApp, Gmail, banking apps, "
+        "QR codes, App Store/Play Store, public Wi-Fi, SMS/calls, crypto wallets, Amazon/delivery).\n"
+        "2. concrete_stakes (real money lost, hijacked accounts, active scams hitting normal people).\n"
+        "3. visual_drama (recognizable real-world phone/browser/settings/terminal UI red flag on Frame 1).\n"
+        "4. is_enterprise_only_cve: set TRUE for B2B/enterprise/server/firewall/CVE advisories UNLESS "
+        "you can write a clear 1-sentence plain-English consumer_impact_reframe showing immediate impact on everyday users; "
+        "if no direct consumer angle exists, set is_enterprise_only_cve=true and virality_score <= 20.\n"
+        "5. virality_score (1–100 overall).\n"
+        "6. reason (<= 140 chars), consumer_impact_reframe (<= 140 chars plain English), "
+        "suggested_hook_angle (<10 words curiosity gap — NEVER news-anchor intros like 'Hackers deployed...' or 'A new report reveals...'), "
+        "entity_tags (3–6 lowercase snake_case tags).\n"
         f"{hint_line}\n"
         "Return STRICT JSON ONLY matching:\n"
         '{"scores":[{"idx":0,"virality_score":85,"consumer_relatability":90,"concrete_stakes":80,'
-        '"visual_drama":85,"is_enterprise_only_cve":false,"reason":"...","suggested_hook_angle":"...",'
-        '"entity_tags":["tag_one","tag_two","tag_three"]}]}\n\n'
+        '"visual_drama":85,"is_enterprise_only_cve":false,"consumer_impact_reframe":"...",'
+        '"reason":"...","suggested_hook_angle":"...","entity_tags":["tag_one","tag_two","tag_three"]}]}\n\n'
         f"Candidates:\n{json.dumps(compact_items, ensure_ascii=True)}"
     )
 
@@ -591,6 +623,12 @@ def score_candidates_with_gemini(
         item.concrete_stakes = max(0, min(100, int(sc.get("concrete_stakes", 0))))
         item.visual_drama = max(0, min(100, int(sc.get("visual_drama", 0))))
         item.is_enterprise_only_cve = bool(sc.get("is_enterprise_only_cve", False))
+        item.consumer_impact_reframe = str(sc.get("consumer_impact_reframe", ""))[:200]
+        # Deterministic guard: enterprise/B2B CVE without plain-English consumer reframe gets filtered out.
+        _, heuristic_enterprise = compute_consumer_priority_score(item.title, item.summary)
+        if heuristic_enterprise and not item.consumer_impact_reframe.strip():
+            item.is_enterprise_only_cve = True
+            item.virality_score = min(item.virality_score, 20)
         item.reason = str(sc.get("reason", ""))[:200]
         item.suggested_hook_angle = str(sc.get("suggested_hook_angle", ""))[:180]
         raw_tags = sc.get("entity_tags") or []

@@ -1,21 +1,10 @@
 /**
- * Crisp 2D HUD overlay renderer (brand style guide, reference A) for 9:16 Shorts:
- *   - Top-left brand badge:   `● TRAPBLOCK | SHORT` dark translucent pill with a glowing red dot (y ~ 3.3%)
- *   - Top-center status pill: crimson-bordered dark pill (CRITICAL THREAT, PHISHING ATTACK, SIM BROADCAST,
- *                             AUTH BYPASSED, DATA DRAIN) or cyan-bordered DEFENSE ACTION, y = 10.4%..13.3%
- *                             (always below the top 10% margin, above the floating phone at >= 16%)
- *   - 2D phone UI band:       PIP y = 16%..51% / takeover y = 16.5%..72% (drawn by graphics.js)
- *   - Karaoke captions:       y = 74%..80% (burned by FFmpeg/ASS; never under the Shorts / Reels buttons)
- * No green is ever used on threat HUD elements (crimson = threat, cyan = defense / neutral).
- *
- * v2 LONG-FORM layer (only when storyboard.longform === true on a 16:9 canvas; the Shorts and
- * v1 paths below are unchanged):
- *   - Top-left brand pill + measured, auto-fit chapter breadcrumb (never squashed or cut).
- *   - Top hairline shows GLOBAL documentary progress with tick marks at chapter_marks.
- *   - Top-right compact animated THREAT meter (trap) or DEFENSE MODE pill (defense); hidden on
- *     title cards and the end screen, slides in once after the title card.
- *   - No top-center label pill; 3D shots get a subtle auto-hiding beat_label lower-third.
- *   - freeze_frame shots keep the red vignette + white flash plus a short FREEZE stamp.
+ * Crisp 2D HUD overlay renderer (screen-first mobile safe zones + rotating Theme Registry):
+ *   - 9:16 mobile safe zones: top >= 12% (232px), bottom >= 22% (424px), right >= 16% (174px)
+ *   - Static portrait brand watermark removed by default (controlled by theme.show_top_badge)
+ *   - Supports DUAL_VIEW_ANATOMY headers ('WHAT YOU SEE' / 'WHAT THE HACKER SEES')
+ *   - 16:9 long-form layer: top-left brand pill + chapter breadcrumb, global progress hairline,
+ *     top-right threat meter / defense badge, lower-third beat label.
  */
 
 import {
@@ -30,10 +19,10 @@ import {
 import { drawIcon, fitText, normalizeText, resolvePalette, rgba, threatSegmentColor } from "./graphics.js";
 
 const DEFAULT_SAFE_9X16 = {
-  top: 220,
-  bottom: 384,
+  top: 232,
+  bottom: 424,
   left: 60,
-  right: 160,
+  right: 174,
 };
 
 // Brand HUD geometry (fractions of the 9:16 frame; mirrors config/style_guide.json -> hud)
@@ -627,21 +616,26 @@ export function renderHud(ctx, width, height, state) {
     }
   }
 
-  // Top-left brand badge: subtle dark translucent rounded pill with a glowing red recording dot.
-  //   9:16 -> `● TRAPBLOCK | SHORT`   16:9 -> `● TRAPBLOCK`
-  const hideTopLeft = isLongform && isEndScreenShot(shot);
+  // Pillar 2.4: Remove permanent static portrait top-left badge on Shorts.
+  // Only show brand pill on 16:9 long-form or when a theme explicitly opts in (`show_top_badge: true`).
+  const themeObj = storyboard && typeof storyboard.theme === "object" ? storyboard.theme : null;
+  const themeAccent = themeObj && themeObj.primary_accent ? themeObj.primary_accent : secondaryAccent;
+  const themeDanger = themeObj && themeObj.danger_hex ? themeObj.danger_hex : CRIMSON;
+  const themeSafe = themeObj && themeObj.safe_hex ? themeObj.safe_hex : CYAN;
+  const allowPortraitBadge = Boolean(themeObj && themeObj.show_top_badge === true);
+  const hideTopLeft = (isLongform && isEndScreenShot(shot)) || (isPortrait && !allowPortraitBadge);
   if (showWatermark && !hideTopLeft) {
-    const badgeText = isPortrait ? `${channelName} | SHORT` : channelName;
-    const badgeFont = `800 ${Math.round((isPortrait ? 21 : 17) * scale)}px ${FONT_STACK}`;
+    const badgeText = channelName;
+    const badgeFont = `800 ${Math.round((isPortrait ? 20 : 17) * scale)}px ${FONT_STACK}`;
     ctx.save();
     ctx.font = badgeFont;
     const badgeTextW = ctx.measureText(badgeText).width;
     ctx.restore();
-    const pillH = (isPortrait ? 44 : 34) * scale;
-    const pillW = isPortrait ? badgeTextW + 58 * scale : 186 * scale;
+    const pillH = (isPortrait ? 40 : 34) * scale;
+    const pillW = isPortrait ? badgeTextW + 52 * scale : 186 * scale;
     const px = isPortrait ? BRAND_BADGE_X_9X16 * width : safeLeft;
     const py = isPortrait ? BRAND_BADGE_Y_9X16 * height : safeTop + 2 * scale;
-    const dotX = px + (isPortrait ? 22 : 18) * scale;
+    const dotX = px + (isPortrait ? 20 : 18) * scale;
     ctx.save();
     ctx.fillStyle = "rgba(8, 10, 16, 0.62)";
     drawRoundedRect(ctx, px, py, pillW, pillH, isPortrait ? 11 * scale : 10 * scale);
@@ -651,11 +645,11 @@ export function renderHud(ctx, width, height, state) {
     ctx.stroke();
 
     ctx.save();
-    ctx.shadowColor = CRIMSON;
+    ctx.shadowColor = themeDanger;
     ctx.shadowBlur = (8 + 5 * pulse) * scale;
-    ctx.fillStyle = CRIMSON;
+    ctx.fillStyle = themeDanger;
     ctx.beginPath();
-    ctx.arc(dotX, py + pillH / 2, (isPortrait ? 6.5 : 5.5) * scale, 0, Math.PI * 2);
+    ctx.arc(dotX, py + pillH / 2, (isPortrait ? 6.0 : 5.5) * scale, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -663,7 +657,7 @@ export function renderHud(ctx, width, height, state) {
     ctx.font = badgeFont;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(badgeText, px + (isPortrait ? 40 : 32) * scale, py + pillH / 2 + 0.5 * scale);
+    ctx.fillText(badgeText, px + (isPortrait ? 36 : 32) * scale, py + pillH / 2 + 0.5 * scale);
     ctx.restore();
 
     // Optional 16:9 chapter badge right beside the brand pill
@@ -681,7 +675,7 @@ export function renderHud(ctx, width, height, state) {
         ctx.fillStyle = "rgba(11, 15, 26, 0.78)";
         drawRoundedRect(ctx, chX, py, chW, pillH, 10 * scale);
         ctx.fill();
-        ctx.strokeStyle = "rgba(0, 229, 255, 0.52)";
+        ctx.strokeStyle = themeAccent;
         ctx.lineWidth = Math.max(1.2, 1.8 * scale);
         ctx.stroke();
 
@@ -737,23 +731,29 @@ export function renderHud(ctx, width, height, state) {
     ctx.restore();
   }
 
-  // Top-center status pill (brand style): glowing crimson-bordered dark pill for threats,
-  // cyan-bordered for defense / verified states. Never green, never a solid red block.
-  // Long-form never draws this top-center pill (nor the automatic "HOLD UP!" label).
-  const labelText = isLongform
-    ? null
-    : shot.hud_label || (shot.camera_move === "freeze_frame" ? "HOLD UP!" : null);
+  // Top-center contextual status pill: styled per rotating Theme Registry & DUAL_VIEW_ANATOMY role.
+  // Removes the static identical "CRITICAL THREAT" pill across every video.
+  const dualViewLabel =
+    shot.dual_view_role === "victim"
+      ? "WHAT YOU SEE"
+      : shot.dual_view_role === "hacker"
+        ? "WHAT THE HACKER SEES"
+        : null;
+  const labelText = isLongform ? null : dualViewLabel || shot.hud_label || null;
   if (labelText && !hasRealDrain) {
     const pop = easeOutBack(clamp(localT / 0.2, 0, 1));
     const upper = String(labelText).toUpperCase().slice(0, 32);
     const isSafe =
+      shot.dual_view_role === "victim" ||
       ui?.type === "safe_verified_site" ||
+      ui?.type === "os_settings" ||
       upper.includes("OFFICIAL") ||
       upper.includes("VERIFIED") ||
       upper.includes("SAFE") ||
       upper.includes("DEFENSE") ||
-      upper.includes("PROTECT");
-    const border = isSafe ? CYAN : CRIMSON;
+      upper.includes("PROTECT") ||
+      upper.includes("WHAT YOU SEE");
+    const border = isSafe ? themeSafe : themeDanger;
 
     ctx.save();
     const fontPx = Math.round(27 * scale);

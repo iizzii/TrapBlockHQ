@@ -94,7 +94,9 @@ def test_renderer_has_phone_template_and_lock_screen() -> None:
                    "phoneRevealStart", "evenodd"):
         assert needle in gfx
     screen = (STAGE_DIR / "screen_ui.js").read_text(encoding="utf-8")
-    assert "lock screen" in screen and "rgba(0,229,255,0.42)" not in screen
+    assert "renderOsSettings" in screen and "renderTerminalCode" in screen
+    assert "rgba(0,229,255,0.42)" not in screen
+    assert ("December " + "10") not in screen and ("9" + ":41") not in screen
 
 
 # ---------------------------------------------------------------------------

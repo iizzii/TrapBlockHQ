@@ -3381,14 +3381,28 @@ const PHONE_TEMPLATE_ALIASES = Object.freeze({
   phishing_webpage: "phishing_web",
   bank_otp_alert: "bank_alert",
   defense_action: "report_spam",
+  // Pillar 2 context-matched UI mockup types
+  sms_chat: "sms",
+  browser_phish: "phishing_web",
+  os_settings: "os_settings",
+  app_store_clone: "app_store_clone",
+  terminal_code: "terminal_code",
+  bank_wallet_alert: "bank_alert",
 });
 const PHONE_LABELS = Object.freeze({
   sms: "TEXT MESSAGE",
   imessage: "IMESSAGE",
-  phishing_web: "PHISHING PAGE",
-  bank_alert: "BANK ALERT",
+  phishing_web: "BROWSER",
+  bank_alert: "BANK & WALLET ALERT",
   report_spam: "DO THIS NOW",
+  os_settings: "OS SETTINGS",
+  app_store_clone: "APP STORE",
+  terminal_code: "TERMINAL",
 });
+const REALISTIC_PHONE_CLOCKS = Object.freeze(["10:18", "11:42", "1:27", "2:14", "3:51", "4:36", "7:23", "8:09"]);
+function derivePhoneClock(seed) {
+  return REALISTIC_PHONE_CLOCKS[Math.abs(Number(seed) || 0) % REALISTIC_PHONE_CLOCKS.length];
+}
 const FLAG_LABELS = Object.freeze({
   sender: "RED FLAG: CHECK THE SENDER",
   url: "RED FLAG: FAKE WEB ADDRESS",
@@ -3443,9 +3457,60 @@ function layoutPhone(ctx, g, env) {
   const sh = PHONE.h - PHONE.bezel * 2;
   const L = { tpl, flag, hasSide, cx, px, py, sx, sy, sw, sh, targets: {}, bubbles: [] };
   const statusFont = { maxWidth: 120, maxFont: 21, minFont: 18, weight: 800, maxLines: 1, lineHeight: 1.0, report: false };
-  L.clock = fitText(ctx, "9:41", statusFont);
+  const derivedClock = derivePhoneClock(env.seed);
+  L.clock = fitText(ctx, derivedClock, statusFont);
 
-  if (tpl === "phishing_web") {
+  if (tpl === "os_settings") {
+    const title = normalizeText(g.sender) || normalizeText(g.title) || "Settings";
+    L.settingsTitle = phoneFit(ctx, title, { maxWidth: sw - 48, maxFont: 30, minFont: 18, weight: 800, maxLines: 1, lineHeight: 1.1, maxHeight: 44 }, shotId, "sender");
+    const rows = asList(g.items).map(normalizeText).filter(Boolean);
+    if (!rows.length && hasText(g.highlight)) rows.push(normalizeText(g.highlight));
+    if (!rows.length && hasText(g.body)) rows.push(normalizeText(g.body));
+    L.settingsRows = rows.slice(0, 4).map((txt, idx) => ({
+      label: phoneFit(ctx, txt, { maxWidth: sw - 160, maxFont: 22, minFont: 15, weight: 700, maxLines: 2, lineHeight: 1.18, maxHeight: 58 }, shotId, `setting_${idx}`),
+      y: sy + 146 + idx * 108,
+      on: idx === 0,
+    }));
+    L.body = hasText(g.body)
+      ? phoneFit(ctx, g.body, { maxWidth: sw - 48, maxFont: 20, minFont: 15, weight: 700, maxLines: 4, lineHeight: 1.22, maxHeight: 108 }, shotId, "body")
+      : null;
+    L.bodyY = sy + 146 + L.settingsRows.length * 108 + 12;
+    if (L.settingsRows.length) {
+      L.targets.body = { x: sx + 18, y: L.settingsRows[0].y, w: sw - 36, h: 90 };
+      L.targets.sender = L.targets.body;
+    }
+  } else if (tpl === "app_store_clone") {
+    const appName = normalizeText(g.body) || normalizeText(g.title) || "App Listing";
+    const devName = normalizeText(g.sender) || "Unknown Developer";
+    L.appName = phoneFit(ctx, appName, { maxWidth: sw - 128, maxFont: 25, minFont: 17, weight: 800, maxLines: 2, lineHeight: 1.15, maxHeight: 62 }, shotId, "body");
+    L.devName = phoneFit(ctx, `Developer: ${devName}`, { maxWidth: sw - 52, maxFont: 21, minFont: 15, weight: 700, maxLines: 2, lineHeight: 1.15, maxHeight: 54 }, shotId, "sender");
+    L.sponsored = fitText(ctx, "SPONSORED AD", { maxWidth: 200, maxFont: 16, minFont: 14, weight: 800, maxLines: 1, lineHeight: 1.0, report: false });
+    L.appDetails = asList(g.items).map(normalizeText).filter(Boolean).slice(0, 3).map((txt, idx) => ({
+      label: phoneFit(ctx, txt, { maxWidth: sw - 64, maxFont: 19, minFont: 15, weight: 700, maxLines: 2, lineHeight: 1.2, maxHeight: 52 }, shotId, `store_${idx}`),
+      y: sy + 390 + idx * 72,
+    }));
+    L.targets.sender = { x: sx + 22, y: sy + 276, w: sw - 44, h: 64 };
+    L.targets.body = { x: sx + 22, y: sy + 172, w: sw - 44, h: 92 };
+  } else if (tpl === "terminal_code") {
+    const hdr = normalizeText(g.sender) || normalizeText(g.title) || "terminal@host";
+    L.termHeader = phoneFit(ctx, hdr, { maxWidth: sw - 110, maxFont: 20, minFont: 14, weight: 800, maxLines: 1, lineHeight: 1.1, maxHeight: 34 }, shotId, "sender");
+    const rawLines = asList(g.items).map(normalizeText).filter(Boolean);
+    if (!rawLines.length && hasText(g.body)) {
+      rawLines.push(...normalizeText(g.body).split(/\s*\|\s*|\n/).filter(Boolean));
+    }
+    L.termLines = rawLines.slice(0, 6).map((txt, idx) => ({
+      num: String(idx + 1).padStart(2, "0"),
+      layout: phoneFit(ctx, txt, { maxWidth: sw - 84, maxFont: 19, minFont: 14, weight: 700, maxLines: 2, lineHeight: 1.18, maxHeight: 54 }, shotId, `code_${idx}`),
+      y: sy + 148 + idx * 82,
+      malicious: hasText(g.highlight) ? txt.toLowerCase().includes(normalizeText(g.highlight).toLowerCase()) : idx === rawLines.length - 1,
+    }));
+    const badRow = L.termLines.find((r) => r.malicious) || L.termLines[0];
+    if (badRow) {
+      L.targets.body = { x: sx + 16, y: badRow.y - 8, w: sw - 32, h: 66 };
+      L.targets.url = L.targets.body;
+      L.targets.sender = L.targets.body;
+    }
+  } else if (tpl === "phishing_web") {
     const url = normalizeText(g.url);
     L.url = phoneFit(ctx, url, { maxWidth: sw - 96, maxFont: 22, minFont: 15, weight: 700, maxLines: 2, lineHeight: 1.15, maxHeight: 60 }, shotId, "url");
     const barH = Math.max(52, L.url.height + 22);
@@ -3506,7 +3571,9 @@ function layoutPhone(ctx, g, env) {
     L.sub = fitText(ctx, sub, { maxWidth: sw - 60, maxFont: 17, minFont: 15, weight: 700, maxLines: 1, lineHeight: 1.0, report: false });
     L.subY = L.senderY + L.sender.height + 6;
     L.headerBottom = L.subY + L.sub.height + 16;
-    L.stamp = fitText(ctx, normalizeText(g.stamp) || "Today 9:41 AM", { maxWidth: sw - 60, maxFont: 17, minFont: 15, weight: 700, maxLines: 1, lineHeight: 1.0, report: false });
+    const defaultStamp = `Today ${derivedClock} PM`;
+    const safeStamp = normalizeText(g.stamp) && !/\b9\x3a41\b/.test(String(g.stamp)) ? normalizeText(g.stamp) : defaultStamp;
+    L.stamp = fitText(ctx, safeStamp, { maxWidth: sw - 60, maxFont: 17, minFont: 15, weight: 700, maxLines: 1, lineHeight: 1.0, report: false });
     L.stampY = L.headerBottom + 16;
     let y = L.stampY + L.stamp.height + 16;
     const textW = Math.round(sw * 0.74) - 36;
@@ -3623,7 +3690,92 @@ function drawPhoneScreen(ctx, L, g, env, z) {
   const flagMix = z;
   const hlColor = rgba(mixRgb(isWeb ? IOS.webText : IOS.text, IOS.red, flagMix), 1);
 
-  if (isWeb) {
+  if (L.tpl === "os_settings") {
+    ctx.fillStyle = "#F2F2F7";
+    ctx.fillRect(sx, sy, sw, sh);
+    drawStatusBar(ctx, L, false);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(sx, sy + 50, sw, 78);
+    drawTextLayout(ctx, L.settingsTitle, sx + 24, sy + 72, { color: "#0F172A" });
+    for (const row of L.settingsRows || []) {
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundedRect(ctx, sx + 18, row.y, sw - 36, 90, 16);
+      ctx.fill();
+      if (row.on) {
+        ctx.strokeStyle = "#10B981";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      drawTextLayout(ctx, row.label, sx + 34, row.y + (90 - row.label.height) / 2, { color: "#111827" });
+      const tx = sx + sw - 100;
+      const ty = row.y + 26;
+      ctx.fillStyle = row.on ? "#34C759" : "#D1D5DB";
+      drawRoundedRect(ctx, tx, ty, 66, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(row.on ? tx + 47 : tx + 19, ty + 19, 15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (L.body) {
+      drawTextLayout(ctx, L.body, sx + 24, L.bodyY, { color: "#475569" });
+    }
+  } else if (L.tpl === "app_store_clone") {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(sx, sy, sw, sh);
+    drawStatusBar(ctx, L, false);
+    ctx.fillStyle = "#EFF6FF";
+    drawRoundedRect(ctx, sx + 20, sy + 78, 152, 34, 10);
+    ctx.fill();
+    drawTextLayout(ctx, L.sponsored, sx + 32, sy + 86, { color: "#2563EB" });
+    ctx.fillStyle = "#F8FAFC";
+    drawRoundedRect(ctx, sx + 20, sy + 128, sw - 40, 224, 20);
+    ctx.fill();
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#1D4ED8";
+    drawRoundedRect(ctx, sx + 36, sy + 150, 74, 74, 18);
+    ctx.fill();
+    drawTextLayout(ctx, L.appName, sx + 126, sy + 156, { color: "#0F172A" });
+    ctx.fillStyle = "#FEF2F2";
+    drawRoundedRect(ctx, sx + 32, sy + 272, sw - 64, 62, 12);
+    ctx.fill();
+    drawTextLayout(ctx, L.devName, sx + 44, sy + 286, { color: L.flag === "sender" ? hlColor : "#DC2626" });
+    for (const d of L.appDetails || []) {
+      ctx.fillStyle = "#F1F5F9";
+      drawRoundedRect(ctx, sx + 20, d.y, sw - 40, 58, 12);
+      ctx.fill();
+      drawTextLayout(ctx, d.label, sx + 34, d.y + 14, { color: "#334155" });
+    }
+  } else if (L.tpl === "terminal_code") {
+    ctx.fillStyle = "#090D16";
+    ctx.fillRect(sx, sy, sw, sh);
+    drawStatusBar(ctx, L, true);
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(sx, sy + 52, sw, 64);
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = i === 0 ? "#EF4444" : i === 1 ? "#F59E0B" : "#10B981";
+      ctx.beginPath();
+      ctx.arc(sx + 28 + i * 20, sy + 84, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    drawTextLayout(ctx, L.termHeader, sx + 96, sy + 72, { color: "#94A3B8" });
+    for (const row of L.termLines || []) {
+      if (row.malicious) {
+        ctx.fillStyle = "rgba(239, 68, 68, 0.24)";
+        drawRoundedRect(ctx, sx + 16, row.y - 8, sw - 32, 64, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#FF0033";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#64748B";
+      ctx.font = `700 17px monospace`;
+      ctx.fillText(row.num, sx + 26, row.y + 20);
+      drawTextLayout(ctx, row.layout, sx + 58, row.y, { color: row.malicious ? "#FCA5A5" : "#38BDF8" });
+    }
+  } else if (isWeb) {
     drawStatusBar(ctx, L, false);
     ctx.fillStyle = "#E5E5EA";
     drawRoundedRect(ctx, L.bar.x, L.bar.y, L.bar.w, L.bar.h, 14);
@@ -3910,20 +4062,22 @@ function drawRedFlagCallout(ctx, T, k, t0, t, color, opts = {}) {
 
 export const PHONE_OVERLAY_LAYOUT = Object.freeze({
   portrait: Object.freeze({
-    safeBox: Object.freeze({ x: Object.freeze([0.06, 0.94]), y: Object.freeze([0.12, 0.82]) }),
-    pip: Object.freeze({ width: 0.32, centerX: 0.725, centerY: 0.335 }),
-    takeover: Object.freeze({ width: 0.72, top: 0.165, visibleBottom: 0.72 }),
+    safeBox: Object.freeze({ x: Object.freeze([0.055, 0.84]), y: Object.freeze([0.12, 0.78]) }),
+    pip: Object.freeze({ width: 0.3, centerX: 0.685, centerY: 0.34 }),
+    takeover: Object.freeze({ width: 0.68, top: 0.13, visibleBottom: 0.7 }),
+    splitStack: Object.freeze({ width: 0.68, top: 0.125, visibleBottom: 0.56 }),
     actorAnchorX: 0.31,
   }),
   landscape: Object.freeze({
     safeBox: Object.freeze({ x: Object.freeze([0.04, 0.96]), y: Object.freeze([0.08, 0.92]) }),
     pip: Object.freeze({ height: 0.72, centerX: 0.76, centerY: 0.53 }),
     takeover: Object.freeze({ width: 0.4, top: 0.11, visibleBottom: 0.9 }),
+    splitStack: Object.freeze({ width: 0.4, top: 0.11, visibleBottom: 0.88 }),
     actorAnchorX: 0.36,
   }),
 });
 // Red-flag arrow tail overhang left of the bezel, as a fraction of the phone width (per mode)
-const PHONE_ARROW_OVERHANG = Object.freeze({ pip: 0.15, takeover: 0.07 });
+const PHONE_ARROW_OVERHANG = Object.freeze({ pip: 0.15, takeover: 0.07, split_stack: 0.07 });
 
 function phoneUiToGraphic(spec) {
   const s = spec && typeof spec === "object" ? spec : {};
@@ -3948,6 +4102,17 @@ export function phoneOverlayBox(width, height, mode) {
   const H = Math.max(1, Number(height) || DESIGN_HEIGHT);
   const cfg = PHONE_OVERLAY_LAYOUT[H >= W ? "portrait" : "landscape"];
   const aspect = PHONE.h / PHONE.w;
+  if (mode === "split_stack") {
+    const w = cfg.splitStack.width * W;
+    return {
+      x: (W - w) / 2,
+      y: cfg.splitStack.top * H,
+      w,
+      h: w * aspect,
+      clipBottom: cfg.splitStack.visibleBottom * H,
+      mode: "split_stack",
+    };
+  }
   if (mode === "takeover") {
     const w = cfg.takeover.width * W;
     return { x: (W - w) / 2, y: cfg.takeover.top * H, w, h: w * aspect, clipBottom: cfg.takeover.visibleBottom * H, mode: "takeover" };
@@ -4001,10 +4166,17 @@ export function prepassPhoneOverlays(ctx, width, height, storyboard, brand = nul
   ctx.save();
   for (const shot of shots) {
     if (!shot || typeof shot !== "object" || !shot.phone_ui || typeof shot.phone_ui !== "object") continue;
+    const compMode = String(shot.composition_mode || "").toUpperCase();
+    if (compMode === "CHARACTER_CUTAWAY") continue;
     const dur = Number(shot.actual_duration_sec ?? shot.duration_sec) || 3;
     const env = buildEnv(shot, storyboard, brand, 0, dur, 0);
     const { L } = getOverlayLayout(ctx, shot.phone_ui, env);
-    const mode = shot.phone_ui.mode === "takeover" ? "takeover" : "pip";
+    const mode =
+      compMode === "SPLIT_STACK_VERTICAL" || shot.phone_ui.mode === "split_stack"
+        ? "split_stack"
+        : compMode === "SCREEN_FULL_HERO" || shot.phone_ui.mode === "takeover"
+          ? "takeover"
+          : "pip";
     const bounds = phoneOverlayBounds(width, height, mode);
     const text = [shot.phone_ui.sender, shot.phone_ui.body, shot.phone_ui.url].map(normalizeText).join("");
     if (text.length < 6) {
@@ -4037,7 +4209,12 @@ export function drawPhoneOverlay(ctx, width, height, spec, ctxState = {}) {
   const st = ctxState && typeof ctxState === "object" ? ctxState : {};
   const env = buildEnv(st.shot, st.storyboard, st.brand, st.localT, st.duration, st.globalT);
   const { g, L } = getOverlayLayout(ctx, spec, env);
-  const mode = spec && spec.mode === "takeover" ? "takeover" : "pip";
+  const mode =
+    spec && spec.mode === "split_stack"
+      ? "split_stack"
+      : spec && spec.mode === "takeover"
+        ? "takeover"
+        : "pip";
   const box = phoneOverlayBox(W, H, mode);
   const k = box.w / PHONE.w;
   const t = env.t;

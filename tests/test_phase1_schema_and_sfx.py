@@ -72,7 +72,7 @@ def _make_valid_shots(count: int = 16) -> list[dict[str, object]]:
             "sfx": "record_scratch" if idx == count - 2 else "pop_msg",
             "music_mood": "freeze_cut" if idx == count - 2 else "tense_pulse",
         }
-        if idx == 2:
+        if shot["set_id"] == "giant_phone_ui":
             shot["screen_ui"] = {
                 "type": "phishing_url",
                 "header": "DELIVERY ALERT",
@@ -175,7 +175,7 @@ def test_enum_counts_match_spec() -> None:
     assert len(ActorRole) == 5
     assert len(FaceExpression) == 10  # 6 classic + 4 host presenter states
     assert len(ActorAnim) == 11  # 10 classic + host 'presenting'
-    assert len(ScreenUIType) == 11
+    assert len(ScreenUIType) == 17  # 11 legacy + 6 Pillar 2 context-matched UI mockups
     assert len(PropId) == 8
     assert len(SfxId) == 10  # none + 9 active SFX
     assert len(MusicMood) == 4
@@ -288,7 +288,7 @@ def test_sfx_bank_generation_verification_and_determinism(tmp_path: Path) -> Non
     manifest_b = generate_bank(dir_b)
 
     assert len(SFX_GENERATORS) == 9
-    assert len(BGM_GENERATORS) == 4
+    assert len(BGM_GENERATORS) == 10  # 4 mood beds + 6 Pillar 2 rotating music_id pool tracks
     assert verify_bank(dir_a) == []
     assert manifest_a == manifest_b, "Procedural audio bank synthesis must be byte-deterministic."
 

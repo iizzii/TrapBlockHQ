@@ -57,10 +57,9 @@ def test_instagram_caption_and_guaranteed_release_cleanup_on_error(
     cap = build_instagram_caption(sample)
     assert sample["title"] in cap
     assert "Sources:" in cap
-    assert "@trapblockhq" in cap
-    assert "#trapblock" in cap
     assert "#shorts" not in cap.lower()
-    assert cap.count("#") <= 5
+    assert "subscribe to trapblock" not in cap.lower()
+    assert 3 <= cap.count("#") <= 5
     assert len(cap) <= 2200
 
     fake_mp4 = tmp_path / "reel.mp4"

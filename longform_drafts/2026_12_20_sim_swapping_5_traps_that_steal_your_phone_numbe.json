@@ -1099,7 +1099,7 @@
           "pause_after_sec": 0.2,
           "shots": [
             {
-              "narration_text": "{'text': \"You're commuting when your phone buzzes\", 'sfx': 'phone_buzz'}",
+              "narration_text": "You're commuting when your phone buzzes",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1117,10 +1117,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "phone_buzz"
             },
             {
-              "narration_text": "{'text': \"with an urgent text inside your carrier's existing SMS thread.\", 'sfx': 'pop_msg'}",
+              "narration_text": "with an urgent text inside your carrier's existing SMS thread.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1138,10 +1138,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "pop_msg"
             },
             {
-              "narration_text": "{'text': 'It warns of a suspicious login from an unfamiliar IP address.', 'sfx': 'none'}",
+              "narration_text": "It warns of a suspicious login from an unfamiliar IP address.",
               "hold_sec": 0.3,
               "beat_label": null,
               "graphic": {
@@ -1175,7 +1175,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': \"But this wasn't a standard fake site.\", 'sfx': 'whoosh'}",
+              "narration_text": "But this wasn't a standard fake site.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1193,10 +1193,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "whoosh"
             },
             {
-              "narration_text": "{'text': 'CISA and FBI advisories revealed that the 0ktapus campaign hit over 130 organizations this way.', 'sfx': 'alarm_ping'}",
+              "narration_text": "CISA and FBI advisories revealed that the 0ktapus campaign hit over 130 organizations this way.",
               "hold_sec": 0.4,
               "beat_label": null,
               "graphic": {
@@ -1237,7 +1237,7 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "alarm_ping"
             }
           ]
         },
@@ -1246,7 +1246,7 @@
           "pause_after_sec": 0.2,
           "shots": [
             {
-              "narration_text": "{'text': 'You tap the verification link to secure your account.', 'sfx': 'typing_fast'}",
+              "narration_text": "You tap the verification link to secure your account.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1264,10 +1264,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "typing_fast"
             },
             {
-              "narration_text": "{'text': 'The link takes you to what looks like your exact mobile carrier login portal.', 'sfx': 'none'}",
+              "narration_text": "The link takes you to what looks like your exact mobile carrier login portal.",
               "hold_sec": 0.3,
               "beat_label": null,
               "graphic": {
@@ -1305,7 +1305,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'You enter your username, password,', 'sfx': 'pop_msg'}",
+              "narration_text": "You enter your username, password,",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1323,10 +1323,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "pop_msg"
             },
             {
-              "narration_text": "{'text': 'and two-factor SMS code.', 'sfx': 'glitch_zap'}",
+              "narration_text": "and two-factor SMS code.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1347,10 +1347,10 @@
                 "glowing_cable",
                 "data_packets"
               ],
-              "sfx": "none"
+              "sfx": "glitch_zap"
             },
             {
-              "narration_text": "{'text': 'But behind the curtain, an automated reverse proxy like Evilginx mirrors the legitimate site in real time.', 'sfx': 'bass_drop'}",
+              "narration_text": "But behind the curtain, an automated reverse proxy like Evilginx mirrors the legitimate site in real time.",
               "hold_sec": 0.4,
               "beat_label": null,
               "graphic": {
@@ -1391,7 +1391,7 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "bass_drop"
             }
           ]
         },
@@ -1400,7 +1400,7 @@
           "pause_after_sec": 0.3,
           "shots": [
             {
-              "narration_text": "{'text': \"The proxy doesn't just steal your password.\", 'sfx': 'none'}",
+              "narration_text": "The proxy doesn't just steal your password.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1423,7 +1423,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'It captures your live session cookie simultaneously.', 'sfx': 'glitch_zap'}",
+              "narration_text": "It captures your live session cookie simultaneously.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1441,10 +1441,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "glitch_zap"
             },
             {
-              "narration_text": "{'text': 'That bypasses your two-factor authentication entirely.', 'sfx': 'alarm_ping'}",
+              "narration_text": "That bypasses your two-factor authentication entirely.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1462,10 +1462,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "alarm_ping"
             },
             {
-              "narration_text": "{'text': 'Attackers harvested over 9,900 distinct corporate and consumer credentials,', 'sfx': 'cash_drain'}",
+              "narration_text": "Attackers harvested over 9,900 distinct corporate and consumer credentials,",
               "hold_sec": 0.4,
               "beat_label": null,
               "graphic": {
@@ -1496,10 +1496,10 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "cash_drain"
             },
             {
-              "narration_text": "{'text': 'instantly hijacking carrier self-service portals', 'sfx': 'none'}",
+              "narration_text": "instantly hijacking carrier self-service portals",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1520,7 +1520,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'to reassign phone lines without human intervention.', 'sfx': 'bass_drop'}",
+              "narration_text": "to reassign phone lines without human intervention.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1540,7 +1540,7 @@
               "props": [
                 "glowing_cable"
               ],
-              "sfx": "none"
+              "sfx": "bass_drop"
             }
           ]
         },
@@ -1549,7 +1549,7 @@
           "pause_after_sec": 0.8,
           "shots": [
             {
-              "narration_text": "{'text': 'Pause. Can you spot the red flag?', 'sfx': 'record_scratch'}",
+              "narration_text": "Pause. Can you spot the red flag?",
               "hold_sec": 0.5,
               "beat_label": null,
               "graphic": {
@@ -1580,10 +1580,10 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "record_scratch"
             },
             {
-              "narration_text": "{'text': 'Look at the link inside that urgent security text.', 'sfx': 'none'}",
+              "narration_text": "Look at the link inside that urgent security text.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1604,7 +1604,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'The domain reads att-support-security.com instead of the real carrier domain, att.com.', 'sfx': 'alarm_ping'}",
+              "narration_text": "The domain reads att-support-security.com instead of the real carrier domain, att.com.",
               "hold_sec": 0.4,
               "beat_label": null,
               "graphic": {
@@ -1635,10 +1635,10 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "alarm_ping"
             },
             {
-              "narration_text": "{'text': 'Scammers register lookalike URLs to fool rushed victims on small screens.', 'sfx': 'none'}",
+              "narration_text": "Scammers register lookalike URLs to fool rushed victims on small screens.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1665,7 +1665,7 @@
           "pause_after_sec": 0.2,
           "shots": [
             {
-              "narration_text": "{'text': 'To defend against reverse proxies,', 'sfx': 'none'}",
+              "narration_text": "To defend against reverse proxies,",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1686,7 +1686,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'CISA and FTC security guidelines recommend never tapping login links inside text messages.', 'sfx': 'whoosh'}",
+              "narration_text": "CISA and FTC security guidelines recommend never tapping login links inside text messages.",
               "hold_sec": 0.4,
               "beat_label": null,
               "graphic": {
@@ -1721,10 +1721,10 @@
               "actors": [],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "whoosh"
             },
             {
-              "narration_text": "{'text': \"Instead, log in directly using your carrier's official mobile app\", 'sfx': 'none'}",
+              "narration_text": "Instead, log in directly using your carrier's official mobile app",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1745,7 +1745,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'or type the verified website address into a browser.', 'sfx': 'none'}",
+              "narration_text": "or type the verified website address into a browser.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1766,7 +1766,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'If you get a suspicious text, report it directly to your provider.', 'sfx': 'none'}",
+              "narration_text": "If you get a suspicious text, report it directly to your provider.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1787,7 +1787,7 @@
               "sfx": "none"
             },
             {
-              "narration_text": "{'text': 'But what happens when hackers bypass links entirely by corrupting internal staff?', 'sfx': 'bass_drop'}",
+              "narration_text": "But what happens when hackers bypass links entirely by corrupting internal staff?",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1805,10 +1805,10 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "bass_drop"
             },
             {
-              "narration_text": "{'text': 'Up next: The Retail Insider Threat.', 'sfx': 'whoosh'}",
+              "narration_text": "Up next: The Retail Insider Threat.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -1826,7 +1826,7 @@
               ],
               "screen_ui": null,
               "props": [],
-              "sfx": "none"
+              "sfx": "whoosh"
             }
           ]
         }
@@ -4448,7 +4448,7 @@
                 "title": null,
                 "body": "SPAM: ATT Alert. Verify identity here: att-support-security.com",
                 "highlight": "att-support-security.com",
-                "stamp": "Today 9:41 AM",
+                "stamp": "Today 8:22 PM",
                 "source": null,
                 "count_to": null,
                 "prefix": "",

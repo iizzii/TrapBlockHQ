@@ -27,6 +27,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from src.director.layout_guard import CompositionMode, auto_reframe_shot, validate_storyboard_layout
 from src.director.schema import EpisodeDirector, PhoneUI, SmokeStoryboard
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -44,7 +45,7 @@ EMBEDDED_SCREEN_SETS = frozenset(
     {"hacker_den", "atm_street", "office_hr_desk", "gamer_bedroom", "parking_lot_qr", "cyber_ops_center"}
 )
 HERO_PHONE_SET = "giant_phone_ui"
-PHONE_ARROW_OVERHANG = {"pip": 0.15, "takeover": 0.07}  # red-flag arrow tail / phone width (mirrors graphics.js)
+PHONE_ARROW_OVERHANG = {"pip": 0.15, "takeover": 0.07, "split_stack": 0.07}  # red-flag arrow tail / phone width (mirrors graphics.js)
 _DOMAIN_RE = re.compile(r"\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/[^\s,;]*)?", re.IGNORECASE)
 _MONEY_RE = re.compile(r"[$£€]\s?\d[\d,]*(?:\.\d+)?")
 _CODE_RE = re.compile(r"\b\d{4,8}\b")
@@ -146,6 +147,12 @@ def phone_ui_box(mode: str, aspect: str = "9x16", style: dict[str, Any] | None =
         x0 = 0.5 - w / 2.0
         y0 = float(spec["top"])
         y1 = float(spec["visible_bottom"])
+    elif mode == "split_stack":
+        spec = layout.get("split_stack") or layout["takeover"]
+        w = float(spec["width"])
+        x0 = 0.5 - w / 2.0
+        y0 = float(spec.get("top", 0.125))
+        y1 = float(spec.get("visible_bottom", 0.56 if portrait else 0.88))
     else:
         spec = layout["pip"]
         if "width" in spec:
@@ -158,7 +165,7 @@ def phone_ui_box(mode: str, aspect: str = "9x16", style: dict[str, Any] | None =
         y0 = float(spec["center_y"]) - h / 2.0
         y1 = y0 + h
     # the red-flag arrow tail starts just left of the phone bezel
-    arrow = PHONE_ARROW_OVERHANG["takeover" if mode == "takeover" else "pip"] * w
+    arrow = PHONE_ARROW_OVERHANG.get(mode, PHONE_ARROW_OVERHANG["pip"]) * w
     return {"x0": round(x0 - arrow, 4), "y0": round(y0, 4), "x1": round(x0 + w, 4), "y1": round(y1, 4)}
 
 
@@ -340,10 +347,15 @@ def apply_brand_style(
     storyboard: dict[str, Any],
     *,
     style: dict[str, Any] | None = None,
-    ensure_host_outro: bool = True,
+    ensure_host_outro: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
-    """Return ``(styled_storyboard, notes)``: locks the host, the attacker archetype, upgrades message
-    screens to the 2D phone component, fills brand status pills and closes a cut-off outro line."""
+    """Return ``(styled_storyboard, notes)``: normalizes attacker archetype, upgrades message
+    screens to the 2D phone component, enforces zero-occlusion framing, and closes cut-off outros.
+
+    Pillar 2.1: ``ensure_host_outro`` defaults to ``False`` (removes mandatory white-suit narrator
+    holding a phone at the end of every Short).
+    Pillar 2.4: removes mandatory identical ``CRITICAL THREAT`` pill across every video.
+    """
     style = style or load_style_guide()
     sb = copy.deepcopy(storyboard)
     notes: list[str] = []
@@ -355,7 +367,7 @@ def apply_brand_style(
         sb["scammer_persona"] = archetype
     attacker_pill = str(style["attacker_pool"][archetype]["status_pill"])
 
-    # Guaranteed host outro for full episodes that never show the locked narrator.
+    # Only add host_studio outro if caller explicitly requests legacy behavior.
     full_episode = len(shots) >= 16
     if ensure_host_outro and full_episode and not any(s.get("set_id") == HOST_SET_ID for s in shots):
         last = shots[-1]
@@ -369,7 +381,7 @@ def apply_brand_style(
         notes.append(f"shot {last.get('shot_id')}: outro moved to host_studio with {HOST_ID}")
 
     pill_done = {"attacker": False, "defense": False}
-    for idx, shot in enumerate(shots):
+    for _idx, shot in enumerate(shots):
         actors = [a for a in shot.get("actors") or [] if isinstance(a, dict)]
         set_id = shot.get("set_id")
         if set_id == HOST_SET_ID:
@@ -402,11 +414,16 @@ def apply_brand_style(
         if set_id == HOST_SET_ID and actors and actors[0].get("anim") == "presenting" and not has_pip_phone:
             actors[0]["anim"] = "idle"
 
+        # Auto-reframe any shot with explicit Pillar 1 composition_mode to guarantee 0% screen occlusion.
+        if shot.get("composition_mode") in {m.value for m in CompositionMode}:
+            reframed, rnotes = auto_reframe_shot(shot)
+            shot.clear()
+            shot.update(reframed)
+            notes.extend(rnotes)
+
         if not _as_text(shot.get("hud_label")):
             label: str | None = None
-            if roles == {"host"} and (idx == 0 or shot.get("beat") == "hook"):
-                label = "CRITICAL THREAT"
-            elif roles == {"scammer"} and not pill_done["attacker"]:
+            if roles == {"scammer"} and not pill_done["attacker"]:
                 label = attacker_pill
                 pill_done["attacker"] = True
             elif roles == {"host"} and shot.get("music_mood") == "defense_resolve" and not pill_done["defense"]:
@@ -540,6 +557,12 @@ def style_qa_report(
             issues.append(f"Complete-sentence audio gate: shot {final.get('shot_id', '?')} {problem}")
     if float(style["audio"]["tail_buffer_sec"]) < 0.4:
         issues.append("Complete-sentence audio gate: audio.tail_buffer_sec must be >= 0.4s.")
+
+    # Gate 5 (Pillar 1): zero-occlusion & screen-first hierarchy when composition_mode is active
+    uses_p1 = any(s.get("composition_mode") for s in shots)
+    if uses_p1:
+        layout_rep = validate_storyboard_layout(storyboard, aspect=aspect, enforce_ratios=len(shots) >= 12)
+        issues.extend(f"Layout guard: {msg}" for msg in layout_rep.issues)
     return issues
 
 

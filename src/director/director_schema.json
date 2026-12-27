@@ -138,6 +138,29 @@
       "title": "CameraMove",
       "type": "string"
     },
+    "CompositionMode": {
+      "description": "Pillar 1 hard composition modes enforcing screen-first visual hierarchy.",
+      "enum": [
+        "SCREEN_FULL_HERO",
+        "SPLIT_STACK_VERTICAL",
+        "CHARACTER_CUTAWAY"
+      ],
+      "title": "CompositionMode",
+      "type": "string"
+    },
+    "DeviceUIType": {
+      "description": "Pillar 2 context-matched UI mockup categories dynamically selected per shot.",
+      "enum": [
+        "sms_chat",
+        "browser_phish",
+        "os_settings",
+        "app_store_clone",
+        "terminal_code",
+        "bank_wallet_alert"
+      ],
+      "title": "DeviceUIType",
+      "type": "string"
+    },
     "FaceExpression": {
       "description": "Procedural 2D canvas face textures mapped to blocky heads.",
       "enum": [
@@ -164,6 +187,16 @@
         "defense_resolve"
       ],
       "title": "MusicMood",
+      "type": "string"
+    },
+    "OutroStyle": {
+      "description": "3 rotating high-share outro / loop mechanics for Shorts & Reels.",
+      "enum": [
+        "share_cta",
+        "comment_trigger",
+        "seamless_loop"
+      ],
+      "title": "OutroStyle",
       "type": "string"
     },
     "PhoneUI": {
@@ -292,19 +325,26 @@
       "description": "Presentation mode of the 2D smartphone component.",
       "enum": [
         "pip",
-        "takeover"
+        "takeover",
+        "split_stack"
       ],
       "title": "PhoneUIMode",
       "type": "string"
     },
     "PhoneUITemplate": {
-      "description": "Data-driven 2D smartphone screens drawn by the reusable brand phone component.",
+      "description": "Data-driven 2D device screens drawn by the reusable UI mockup library.",
       "enum": [
         "sms_thread",
         "imessage_thread",
         "phishing_webpage",
         "bank_otp_alert",
-        "defense_action"
+        "defense_action",
+        "sms_chat",
+        "browser_phish",
+        "os_settings",
+        "app_store_clone",
+        "terminal_code",
+        "bank_wallet_alert"
       ],
       "title": "PhoneUITemplate",
       "type": "string"
@@ -345,7 +385,7 @@
     },
     "ScreenUI": {
       "additionalProperties": false,
-      "description": "Dynamic 2D canvas content mapped onto an in-world phone, monitor, or ATM.",
+      "description": "Dynamic 2D canvas content mapped onto an in-world phone, monitor, or device hero.",
       "properties": {
         "amount_end": {
           "anyOf": [
@@ -391,6 +431,34 @@
           "title": "Body",
           "type": "string"
         },
+        "clock_text": {
+          "anyOf": [
+            {
+              "maxLength": 16,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional topic-specific device status clock (never hardcoded stock Apple clock).",
+          "title": "Clock Text"
+        },
+        "developer_name": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For app_store_clone: explicit publisher/developer string shown under the app title.",
+          "title": "Developer Name"
+        },
         "header": {
           "maxLength": 80,
           "minLength": 1,
@@ -410,6 +478,41 @@
           "default": null,
           "title": "Highlight Red Text"
         },
+        "is_sponsored": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For app_store_clone: whether the listing displays a Sponsored ad tag.",
+          "title": "Is Sponsored"
+        },
+        "payload_lines": {
+          "description": "Topic-specific lines for terminal_code, os_settings toggles, or app_store_clone rows.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Payload Lines",
+          "type": "array"
+        },
+        "toggle_state": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For os_settings: visual state of the highlighted setting toggle (True=ON, False=OFF).",
+          "title": "Toggle State"
+        },
         "type": {
           "$ref": "#/$defs/ScreenUIType"
         }
@@ -423,7 +526,7 @@
       "type": "object"
     },
     "ScreenUIType": {
-      "description": "Dynamic 2D canvas UI templates rendered onto in-world 3D screens.",
+      "description": "Dynamic 2D canvas UI templates rendered onto in-world 3D screens & device heroes.",
       "enum": [
         "sms",
         "whatsapp",
@@ -435,7 +538,13 @@
         "safe_verified_site",
         "app_store_listing",
         "cookie_hijack",
-        "alert_report"
+        "alert_report",
+        "sms_chat",
+        "browser_phish",
+        "os_settings",
+        "app_store_clone",
+        "terminal_code",
+        "bank_wallet_alert"
       ],
       "title": "ScreenUIType",
       "type": "string"
@@ -481,6 +590,18 @@
       "title": "SfxId",
       "type": "string"
     },
+    "ShortArchetype": {
+      "description": "5 distinct Shorts storytelling archetypes \u2014 NEVER repeat back-to-back.",
+      "enum": [
+        "SPOT_THE_RED_FLAG",
+        "POV_LIVE_SCAM",
+        "DUAL_VIEW_ANATOMY",
+        "DEFENSE_FIRST_HOOK",
+        "MYTH_VS_REALITY"
+      ],
+      "title": "ShortArchetype",
+      "type": "string"
+    },
     "Shot": {
       "additionalProperties": false,
       "description": "Atomic 1.2s\u20133.0s visual beat directed inside a 3D mini-set.",
@@ -521,6 +642,35 @@
         },
         "camera_move": {
           "$ref": "#/$defs/CameraMove"
+        },
+        "composition_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CompositionMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pillar 1 composition mode: SCREEN_FULL_HERO, SPLIT_STACK_VERTICAL, or CHARACTER_CUTAWAY."
+        },
+        "dual_view_role": {
+          "anyOf": [
+            {
+              "enum": [
+                "victim",
+                "hacker"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For DUAL_VIEW_ANATOMY: labels shot as 'WHAT YOU SEE' (victim) or 'WHAT THE HACKER SEES' (hacker).",
+          "title": "Dual View Role"
         },
         "duration_sec": {
           "default": 2.2,
@@ -594,6 +744,18 @@
           "minimum": 1,
           "title": "Shot Id",
           "type": "integer"
+        },
+        "ui_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeviceUIType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pillar 2 context-matched UI mockup category for active device screens."
         }
       },
       "required": [
@@ -628,6 +790,18 @@
   "additionalProperties": false,
   "description": "Production Shorts episode storyboard (16\u201328 shots, >= 4 distinct 3D sets).",
   "properties": {
+    "archetype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ShortArchetype"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pillar 2 Shorts storytelling archetype (rotated daily; never repeated back-to-back)."
+    },
     "authority_persona": {
       "anyOf": [
         {
@@ -664,6 +838,20 @@
       "title": "Hook Visual Match Check",
       "type": "string"
     },
+    "instagram_caption": {
+      "anyOf": [
+        {
+          "maxLength": 2200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Platform-native Instagram Reels caption (no #shorts, no YouTube CTAs).",
+      "title": "Instagram Caption"
+    },
     "loop_bridge_note": {
       "anyOf": [
         {
@@ -676,6 +864,46 @@
       ],
       "default": null,
       "title": "Loop Bridge Note"
+    },
+    "music_id": {
+      "anyOf": [
+        {
+          "maxLength": 40,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pillar 2 rotating BGM track ID from the audio pool.",
+      "title": "Music Id"
+    },
+    "outro_style": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OutroStyle"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pillar 3 rotating high-share outro / loop mechanic."
+    },
+    "parent_longform_youtube_id": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional companion funnel reference to this week's Long-Form episode.",
+      "title": "Parent Longform Youtube Id"
     },
     "pinned_comment": {
       "anyOf": [
@@ -722,6 +950,20 @@
       "title": "Schema Version",
       "type": "string"
     },
+    "sfx_pack": {
+      "anyOf": [
+        {
+          "maxLength": 40,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pillar 2 SFX timbre pack ID.",
+      "title": "Sfx Pack"
+    },
     "shots": {
       "items": {
         "$ref": "#/$defs/Shot"
@@ -753,6 +995,20 @@
       "minItems": 3,
       "title": "Tags",
       "type": "array"
+    },
+    "theme_id": {
+      "anyOf": [
+        {
+          "maxLength": 40,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pillar 2 visual theme ID from config/themes.json.",
+      "title": "Theme Id"
     },
     "threat_level": {
       "anyOf": [

@@ -22,6 +22,7 @@ from urllib.parse import urlparse
 import requests
 
 from src.director.schema import find_banned_terms
+from src.publish.schedule import compute_publish_at, ensure_min_publish_lead, format_rfc3339_utc
 
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YOUTUBE_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -87,8 +88,14 @@ def build_youtube_metadata(
     privacy_status: str = "public",
     category_id: str = DEFAULT_CATEGORY_ID,
     allow_long_title: bool = False,
+    publish_at: str | None = None,
 ) -> dict[str, Any]:
-    """Build and strictly policy-validate a YouTube ``videos.insert`` snippet/status payload."""
+    """Build and strictly policy-validate a YouTube ``videos.insert`` snippet/status payload.
+
+    Pillar 2.5: Zero repetitive CTA boilerplate appended to descriptions.
+    Pillar 4.2: When ``publish_at`` is supplied, forces ``privacyStatus='private'``,
+    ``publishAt=<ISO-8601 UTC >= now + 30 min>``, and ``selfDeclaredMadeForKids=False``.
+    """
     if privacy_status not in ALLOWED_PRIVACY:
         raise ValueError(f"Invalid privacy_status {privacy_status!r}; expected one of {sorted(ALLOWED_PRIVACY)}.")
 
@@ -127,18 +134,26 @@ def build_youtube_metadata(
         total_chars += len(t) + 2
 
     enriched_desc = description
-    if not allow_long_title:
-        cta_line = (
-            "Subscribe to TrapBlock for one real scam or hack decoded in 45 seconds every day "
-            "— share this with someone who needs to see it."
-        )
-        if "trapblock" not in enriched_desc.lower() and len(enriched_desc) + len(cta_line) + 2 <= 4750:
-            enriched_desc = f"{enriched_desc}\n\n{cta_line}"
+    # Optional Companion Funnel reference (no raw URL to keep policy clean)
+    parent_lf_id = str(episode.get("parent_longform_youtube_id") or "").strip()
+    if parent_lf_id and parent_lf_id not in enriched_desc and len(enriched_desc) + 90 <= 4750:
+        enriched_desc = f"{enriched_desc}\n\nFull investigation episode on TrapBlock (Ref: {parent_lf_id})."
+
     topic_tags = _build_topic_hashtags(clean_tags, limit=MAX_DESCRIPTION_HASHTAGS)
     tag_line = " ".join(topic_tags)
     has_hashtag = bool(re.search(r"#[a-zA-Z][a-zA-Z0-9_]+", enriched_desc))
     if topic_tags and not has_hashtag and len(enriched_desc) + len(tag_line) + 2 <= 4900:
         enriched_desc = f"{enriched_desc}\n\n{tag_line}"
+
+    status_block: dict[str, Any] = {
+        "privacyStatus": privacy_status,
+        "selfDeclaredMadeForKids": False,
+        "embeddable": True,
+    }
+    if publish_at:
+        # YouTube Data API v3 requires privacyStatus='private' when scheduling via publishAt
+        status_block["privacyStatus"] = "private"
+        status_block["publishAt"] = ensure_min_publish_lead(publish_at)
 
     return {
         "snippet": {
@@ -149,11 +164,7 @@ def build_youtube_metadata(
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },
-        "status": {
-            "privacyStatus": privacy_status,
-            "selfDeclaredMadeForKids": False,
-            "embeddable": True,
-        },
+        "status": status_block,
     }
 
 
@@ -392,6 +403,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--thumbnail", type=Path, default=None, help="Optional 1280x720 JPEG/PNG custom thumbnail.")
     parser.add_argument("--captions", type=Path, default=None, help="Optional SRT closed-caption file to attach.")
     parser.add_argument("--privacy", choices=sorted(ALLOWED_PRIVACY), default="public")
+    parser.add_argument("--publish-at", type=str, default="", help="Optional ISO-8601 UTC scheduled publishAt timestamp.")
+    parser.add_argument(
+        "--schedule-format",
+        choices=("short", "longform"),
+        default=None,
+        help="Auto-compute jitter-proof publishAt UTC timestamp for this format.",
+    )
     parser.add_argument("--category-id", type=str, default=DEFAULT_CATEGORY_ID)
     parser.add_argument("--allow-long-title", action="store_true", help="Allow titles up to 95 chars (long-form).")
     parser.add_argument("--post-comment", action="store_true", help="Post pinned_comment as top-level comment.")
@@ -400,11 +418,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     episode = json.loads(args.metadata_json.read_text(encoding="utf-8"))
+    resolved_publish_at = args.publish_at.strip() or None
+    if not resolved_publish_at and args.schedule_format:
+        resolved_publish_at = format_rfc3339_utc(compute_publish_at(args.schedule_format))
     metadata = build_youtube_metadata(
         episode,
         privacy_status=args.privacy,
         category_id=args.category_id,
         allow_long_title=args.allow_long_title,
+        publish_at=resolved_publish_at,
     )
     if not args.video.is_file():
         raise FileNotFoundError(f"Video file not found: {args.video}")

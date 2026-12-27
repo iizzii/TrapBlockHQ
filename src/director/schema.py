@@ -19,9 +19,15 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
+from src.audio.tts_guard import assert_no_placeholders, assert_tts_clean, find_placeholder_leaks
+from src.director.archetypes import OutroStyle, ShortArchetype
+from src.director.layout_guard import CompositionMode
+
 EPISODE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{2,63}$")
 HEX_COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 TITLE_COUNT_SPAM_PATTERN = re.compile(r"\(\+\d+\)")
+LEADING_NUMERIC_TITLE_PATTERN = re.compile(r"^\d+\s+")
+REPETITIVE_TRAPS_TITLE_PATTERN = re.compile(r"\b\d+\s+(?:traps?|scams?)\s+that\s+(?:steal|drain)\b", re.IGNORECASE)
 BANNED_LITERAL_SUBSTRINGS: tuple[str, ...] = (
     "http://",
     "https://",
@@ -200,8 +206,19 @@ class ActorAnim(StrEnum):
     PRESENTING = "presenting"
 
 
+class DeviceUIType(StrEnum):
+    """Pillar 2 context-matched UI mockup categories dynamically selected per shot."""
+
+    SMS_CHAT = "sms_chat"
+    BROWSER_PHISH = "browser_phish"
+    OS_SETTINGS = "os_settings"
+    APP_STORE_CLONE = "app_store_clone"
+    TERMINAL_CODE = "terminal_code"
+    BANK_WALLET_ALERT = "bank_wallet_alert"
+
+
 class ScreenUIType(StrEnum):
-    """Dynamic 2D canvas UI templates rendered onto in-world 3D screens."""
+    """Dynamic 2D canvas UI templates rendered onto in-world 3D screens & device heroes."""
 
     SMS = "sms"
     WHATSAPP = "whatsapp"
@@ -214,6 +231,75 @@ class ScreenUIType(StrEnum):
     APP_STORE_LISTING = "app_store_listing"
     COOKIE_HIJACK = "cookie_hijack"
     ALERT_REPORT = "alert_report"
+    # Canonical Pillar 2 context-matched UI mockup types
+    SMS_CHAT = "sms_chat"
+    BROWSER_PHISH = "browser_phish"
+    OS_SETTINGS = "os_settings"
+    APP_STORE_CLONE = "app_store_clone"
+    TERMINAL_CODE = "terminal_code"
+    BANK_WALLET_ALERT = "bank_wallet_alert"
+
+
+SCREEN_UI_TO_DEVICE_UI: dict[str, DeviceUIType] = {
+    "sms": DeviceUIType.SMS_CHAT,
+    "whatsapp": DeviceUIType.SMS_CHAT,
+    "sms_chat": DeviceUIType.SMS_CHAT,
+    "sms_thread": DeviceUIType.SMS_CHAT,
+    "imessage_thread": DeviceUIType.SMS_CHAT,
+    "phishing_url": DeviceUIType.BROWSER_PHISH,
+    "safe_verified_site": DeviceUIType.BROWSER_PHISH,
+    "browser_phish": DeviceUIType.BROWSER_PHISH,
+    "phishing_webpage": DeviceUIType.BROWSER_PHISH,
+    "os_settings": DeviceUIType.OS_SETTINGS,
+    "defense_action": DeviceUIType.OS_SETTINGS,
+    "alert_report": DeviceUIType.OS_SETTINGS,
+    "app_store_listing": DeviceUIType.APP_STORE_CLONE,
+    "app_store_clone": DeviceUIType.APP_STORE_CLONE,
+    "cookie_hijack": DeviceUIType.TERMINAL_CODE,
+    "terminal_code": DeviceUIType.TERMINAL_CODE,
+    "bank_balance": DeviceUIType.BANK_WALLET_ALERT,
+    "crypto_drain": DeviceUIType.BANK_WALLET_ALERT,
+    "otp_alert": DeviceUIType.BANK_WALLET_ALERT,
+    "bank_otp_alert": DeviceUIType.BANK_WALLET_ALERT,
+    "bank_wallet_alert": DeviceUIType.BANK_WALLET_ALERT,
+    "caller_id": DeviceUIType.SMS_CHAT,
+}
+
+_OS_SETTING_CONTEXT_RE = re.compile(
+    r"\b(settings?\s+app|lockdown mode|ios update|android update|software update|mobilebackup|"
+    r"icloud backup|toggle\b|permission prompt|usb restricted|unknown apps|passkey setting)\b",
+    re.IGNORECASE,
+)
+_TERMINAL_DEVOPS_CONTEXT_RE = re.compile(
+    r"\b(git clone|git repo|sqlite|powershell|bash script|npm install|pip install|"
+    r"devops|api key|c2 server|command line|terminal command|reverse shell)\b",
+    re.IGNORECASE,
+)
+
+
+def validate_ui_type_matches_exploit(
+    ui_type: DeviceUIType | str | None,
+    text_context: str,
+    *,
+    has_cvv_fields: bool = False,
+) -> str | None:
+    """Validate that ``ui_type`` matches the actual exploit mechanism (Pillar 2.3)."""
+    if ui_type is None:
+        return None
+    norm = ui_type.value if isinstance(ui_type, DeviceUIType) else str(ui_type).strip().lower()
+    if _OS_SETTING_CONTEXT_RE.search(text_context) and (norm == DeviceUIType.SMS_CHAT.value or has_cvv_fields):
+        return (
+            f"ui_type='{norm}' mismatches an OS settings/update exploit; "
+            "use ui_type='os_settings' (never SMS bubbles or credit-card CVV forms)."
+        )
+    if _TERMINAL_DEVOPS_CONTEXT_RE.search(text_context) and (
+        norm in (DeviceUIType.SMS_CHAT.value, DeviceUIType.BANK_WALLET_ALERT.value) or has_cvv_fields
+    ):
+        return (
+            f"ui_type='{norm}' mismatches a terminal/DevOps/SQLite/Git exploit; "
+            "use ui_type='terminal_code'."
+        )
+    return None
 
 
 class PropId(StrEnum):
@@ -264,7 +350,7 @@ class BeatId(StrEnum):
 
 
 class ScreenUI(BaseModel):
-    """Dynamic 2D canvas content mapped onto an in-world phone, monitor, or ATM."""
+    """Dynamic 2D canvas content mapped onto an in-world phone, monitor, or device hero."""
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -279,6 +365,29 @@ class ScreenUI(BaseModel):
     )
     amount_start: float | None = Field(default=None)
     amount_end: float | None = Field(default=None)
+    payload_lines: list[str] = Field(
+        default_factory=list,
+        max_length=6,
+        description="Topic-specific lines for terminal_code, os_settings toggles, or app_store_clone rows.",
+    )
+    toggle_state: bool | None = Field(
+        default=None,
+        description="For os_settings: visual state of the highlighted setting toggle (True=ON, False=OFF).",
+    )
+    developer_name: str | None = Field(
+        default=None,
+        max_length=64,
+        description="For app_store_clone: explicit publisher/developer string shown under the app title.",
+    )
+    is_sponsored: bool | None = Field(
+        default=None,
+        description="For app_store_clone: whether the listing displays a Sponsored ad tag.",
+    )
+    clock_text: str | None = Field(
+        default=None,
+        max_length=16,
+        description="Optional topic-specific device status clock (never hardcoded stock Apple clock).",
+    )
 
     @field_validator("amount_start", "amount_end")
     @classmethod
@@ -287,7 +396,7 @@ class ScreenUI(BaseModel):
             raise ValueError("ScreenUI currency amounts must be finite numbers.")
         return value
 
-    @field_validator("header", "body", "highlight_red_text", "badge_text")
+    @field_validator("header", "body", "highlight_red_text", "badge_text", "developer_name", "clock_text")
     @classmethod
     def _no_meta_jargon(cls, value: str | None) -> str | None:
         if value is None:
@@ -295,17 +404,37 @@ class ScreenUI(BaseModel):
         hits = find_meta_jargon(value)
         if hits:
             raise ValueError(f"ScreenUI text contains internal meta jargon: {hits}")
+        assert_no_placeholders(value, context="screen_ui")
         return value
+
+    @field_validator("payload_lines")
+    @classmethod
+    def _validate_payload_lines(cls, lines: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        for line in lines:
+            text = line.strip()
+            if not text or len(text) > 120:
+                raise ValueError("ScreenUI payload_lines entries must be 1-120 characters.")
+            assert_no_placeholders(text, context="screen_ui.payload_lines")
+            cleaned.append(text)
+        return cleaned
 
 
 class PhoneUITemplate(StrEnum):
-    """Data-driven 2D smartphone screens drawn by the reusable brand phone component."""
+    """Data-driven 2D device screens drawn by the reusable UI mockup library."""
 
     SMS_THREAD = "sms_thread"
     IMESSAGE_THREAD = "imessage_thread"
     PHISHING_WEBPAGE = "phishing_webpage"
     BANK_OTP_ALERT = "bank_otp_alert"
     DEFENSE_ACTION = "defense_action"
+    # Pillar 2 context-matched UI mockup templates
+    SMS_CHAT = "sms_chat"
+    BROWSER_PHISH = "browser_phish"
+    OS_SETTINGS = "os_settings"
+    APP_STORE_CLONE = "app_store_clone"
+    TERMINAL_CODE = "terminal_code"
+    BANK_WALLET_ALERT = "bank_wallet_alert"
 
 
 class PhoneUIMode(StrEnum):
@@ -313,6 +442,7 @@ class PhoneUIMode(StrEnum):
 
     PIP = "pip"
     TAKEOVER = "takeover"
+    SPLIT_STACK = "split_stack"
 
 
 PHONE_UI_FLAGS: tuple[str, ...] = ("sender", "url", "amount", "body")
@@ -342,6 +472,7 @@ class PhoneUI(BaseModel):
         hits = find_meta_jargon(value)
         if hits or BANNED_WORD_PATTERN.search(value):
             raise ValueError(f"PhoneUI text contains internal meta jargon or placeholder tokens: {value!r}")
+        assert_no_placeholders(value, context="phone_ui")
         return value
 
     @field_validator("items")
@@ -350,8 +481,9 @@ class PhoneUI(BaseModel):
         out: list[str] = []
         for item in values:
             text = item.strip()
-            if not text or len(text) > 40:
-                raise ValueError("PhoneUI items must be 1-40 characters.")
+            if not text or len(text) > 80:
+                raise ValueError("PhoneUI items must be 1-80 characters.")
+            assert_no_placeholders(text, context="phone_ui.items")
             out.append(text)
         return out
 
@@ -360,16 +492,22 @@ class PhoneUI(BaseModel):
         tpl = self.template
         if tpl in (
             PhoneUITemplate.SMS_THREAD,
+            PhoneUITemplate.SMS_CHAT,
             PhoneUITemplate.IMESSAGE_THREAD,
             PhoneUITemplate.BANK_OTP_ALERT,
+            PhoneUITemplate.BANK_WALLET_ALERT,
         ) and not (self.sender and self.body):
             raise ValueError(f"phone_ui '{tpl.value}' requires sender and body (the visible message text).")
         if tpl == PhoneUITemplate.IMESSAGE_THREAD and self.sender and "@" not in self.sender:
             raise ValueError("phone_ui 'imessage_thread' sender must be the attacker's email address.")
-        if tpl == PhoneUITemplate.PHISHING_WEBPAGE and not (self.url and self.sender):
-            raise ValueError("phone_ui 'phishing_webpage' requires url (address bar) and sender (fake site header).")
-        if tpl == PhoneUITemplate.DEFENSE_ACTION and not self.body:
-            raise ValueError("phone_ui 'defense_action' requires body (the action shown on screen).")
+        if tpl in (PhoneUITemplate.PHISHING_WEBPAGE, PhoneUITemplate.BROWSER_PHISH) and not (self.url and self.sender):
+            raise ValueError(f"phone_ui '{tpl.value}' requires url (address bar) and sender (site header).")
+        if tpl in (PhoneUITemplate.DEFENSE_ACTION, PhoneUITemplate.OS_SETTINGS) and not (self.body or self.items):
+            raise ValueError(f"phone_ui '{tpl.value}' requires body or items (the OS setting / action shown on screen).")
+        if tpl == PhoneUITemplate.APP_STORE_CLONE and not (self.sender and self.body):
+            raise ValueError("phone_ui 'app_store_clone' requires sender (developer name) and body (app listing).")
+        if tpl == PhoneUITemplate.TERMINAL_CODE and not (self.body or self.items):
+            raise ValueError("phone_ui 'terminal_code' requires body or items (real command / code lines).")
         if self.flag:
             if tpl == PhoneUITemplate.DEFENSE_ACTION:
                 raise ValueError("defense_action is a defense screen; it cannot carry a red flag.")
@@ -424,6 +562,18 @@ class Shot(BaseModel):
     )
     set_id: SetId
     camera_move: CameraMove
+    composition_mode: CompositionMode | None = Field(
+        default=None,
+        description="Pillar 1 composition mode: SCREEN_FULL_HERO, SPLIT_STACK_VERTICAL, or CHARACTER_CUTAWAY.",
+    )
+    ui_type: DeviceUIType | None = Field(
+        default=None,
+        description="Pillar 2 context-matched UI mockup category for active device screens.",
+    )
+    dual_view_role: Literal["victim", "hacker"] | None = Field(
+        default=None,
+        description="For DUAL_VIEW_ANATOMY: labels shot as 'WHAT YOU SEE' (victim) or 'WHAT THE HACKER SEES' (hacker).",
+    )
     actors: list[Actor] = Field(default_factory=list, max_length=3)
     screen_ui: ScreenUI | None = None
     phone_ui: PhoneUI | None = None
@@ -439,10 +589,47 @@ class Shot(BaseModel):
     @field_validator("narration_text")
     @classmethod
     def _check_narration_clean(cls, value: str) -> str:
+        assert_tts_clean(value, context="shot.narration_text")
         hits = find_banned_terms(value, check_shorts_tag=True)
         if hits:
             raise ValueError(f"narration_text contains banned terms: {hits}")
         return value
+
+    @model_validator(mode="after")
+    def _validate_screen_and_composition(self) -> Shot:
+        if self.set_id == SetId.GIANT_PHONE_UI and self.screen_ui is None and self.phone_ui is None:
+            raise ValueError(
+                "giant_phone_ui shot requires topic-specific screen_ui or phone_ui payload (never a blank lockscreen)."
+            )
+        if self.composition_mode == CompositionMode.SCREEN_FULL_HERO:
+            if self.actors:
+                raise ValueError("SCREEN_FULL_HERO shot must have actors=[] (zero character occlusion).")
+            if self.screen_ui is None and self.phone_ui is None:
+                raise ValueError("SCREEN_FULL_HERO shot requires topic-specific screen_ui or phone_ui payload.")
+        if self.composition_mode == CompositionMode.CHARACTER_CUTAWAY:
+            if self.screen_ui is not None or self.phone_ui is not None:
+                raise ValueError("CHARACTER_CUTAWAY must not place active screen_ui/phone_ui behind characters.")
+            if self.duration_sec > 2.5:
+                raise ValueError(f"CHARACTER_CUTAWAY duration_sec {self.duration_sec} exceeds 2.5s cap.")
+        if self.ui_type is not None:
+            has_cvv = bool(
+                self.phone_ui
+                and any(re.search(r"\b(cvv|card number|mm\s*/\s*yy)\b", item, re.I) for item in self.phone_ui.items)
+            )
+            ctx = " ".join(
+                part
+                for part in (
+                    self.narration_text,
+                    self.screen_ui.header if self.screen_ui else "",
+                    self.screen_ui.body if self.screen_ui else "",
+                    self.phone_ui.body if self.phone_ui and self.phone_ui.body else "",
+                )
+                if part
+            )
+            mismatch = validate_ui_type_matches_exploit(self.ui_type, ctx, has_cvv_fields=has_cvv)
+            if mismatch:
+                raise ValueError(mismatch)
+        return self
 
     @field_validator("hud_label")
     @classmethod
@@ -501,6 +688,39 @@ class _BaseStoryboard(BaseModel):
     victim_persona: VictimPersona | None = None
     scammer_persona: ScammerPersona | None = None
     authority_persona: AuthorityPersona | None = None
+    archetype: ShortArchetype | None = Field(
+        default=None,
+        description="Pillar 2 Shorts storytelling archetype (rotated daily; never repeated back-to-back).",
+    )
+    theme_id: str | None = Field(
+        default=None,
+        max_length=40,
+        description="Pillar 2 visual theme ID from config/themes.json.",
+    )
+    music_id: str | None = Field(
+        default=None,
+        max_length=40,
+        description="Pillar 2 rotating BGM track ID from the audio pool.",
+    )
+    sfx_pack: str | None = Field(
+        default=None,
+        max_length=40,
+        description="Pillar 2 SFX timbre pack ID.",
+    )
+    outro_style: OutroStyle | None = Field(
+        default=None,
+        description="Pillar 3 rotating high-share outro / loop mechanic.",
+    )
+    instagram_caption: str | None = Field(
+        default=None,
+        max_length=2200,
+        description="Platform-native Instagram Reels caption (no #shorts, no YouTube CTAs).",
+    )
+    parent_longform_youtube_id: str | None = Field(
+        default=None,
+        max_length=32,
+        description="Optional companion funnel reference to this week's Long-Form episode.",
+    )
 
     @field_validator("episode_id")
     @classmethod
@@ -528,6 +748,12 @@ class _BaseStoryboard(BaseModel):
             raise ValueError(f"title contains banned terms: {hits}")
         if TITLE_COUNT_SPAM_PATTERN.search(value):
             raise ValueError("title must not contain aggregator count spam like '(+4)'.")
+        if LEADING_NUMERIC_TITLE_PATTERN.match(value):
+            raise ValueError("title must not start with a numeric prefix like '1 Apple Bug...' (Pillar 2.5).")
+        if REPETITIVE_TRAPS_TITLE_PATTERN.search(value):
+            raise ValueError("title must not use repetitive 'X Traps That Steal...' formula (Pillar 2.5).")
+        if find_placeholder_leaks(value):
+            raise ValueError(f"title contains placeholder text: {value!r}")
         return value
 
     @field_validator("description")

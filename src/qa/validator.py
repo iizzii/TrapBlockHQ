@@ -31,7 +31,9 @@ from typing import Any
 import numpy as np
 
 from src.audio.mixer import measure_loudness
+from src.audio.tts_guard import find_placeholder_leaks, find_tts_markup_leaks
 from src.audio.tts_kokoro import measure_max_internal_silence_sec
+from src.director.layout_guard import validate_storyboard_layout
 from src.director.schema import EpisodeDirector, find_banned_terms, validate_episode_file
 from src.director.style import load_style_guide, style_qa_report
 from src.publish.telegram_bot import send_message
@@ -519,21 +521,25 @@ def check_safe_zones(
     bottom_m = int(safe.get("bottom", 0))
     left_m = int(safe.get("left", 0))
     right_m = int(safe.get("right", 0))
-    if top_m < 220 or bottom_m < 384 or left_m < 60 or right_m < 160:
+    # Pillar 1 mobile safe zones on 1080x1920:
+    #   Top >= 12% (231px), Bottom >= 22% (423px), Right >= 16% (173px), Left >= 60px
+    if top_m < 231 or bottom_m < 423 or left_m < 60 or right_m < 173:
         issues.append(
-            f"brand.json safe_zone_9x16 below platform minimums: {safe}"
+            f"brand.json safe_zone_9x16 below Pillar 1 mobile minimums (top>=231, bottom>=423, right>=173): {safe}"
         )
 
+    max_right_px = 1080 - 173  # 907px (16% right margin clear)
+    max_bottom_px = 1920 - 423  # 1497px (22% bottom margin clear)
     for c in cap.get("chunks", []):
         bbox = c.get("bbox_1080", {})
         if bbox.get("left", 0) < 60:
             issues.append(f"Chunk {c['index']} left={bbox.get('left')} < 60px")
-        if bbox.get("right", 1080) > 1080 - 160:
-            issues.append(f"Chunk {c['index']} right={bbox.get('right')} > 920px")
-        if bbox.get("top", 0) < 220:
-            issues.append(f"Chunk {c['index']} top={bbox.get('top')} < 220px")
-        if bbox.get("bottom", 1920) > 1920 - 384:
-            issues.append(f"Chunk {c['index']} bottom={bbox.get('bottom')} > 1536px")
+        if bbox.get("right", 1080) > max_right_px:
+            issues.append(f"Chunk {c['index']} right={bbox.get('right')} > {max_right_px}px")
+        if bbox.get("top", 0) < 231:
+            issues.append(f"Chunk {c['index']} top={bbox.get('top')} < 231px")
+        if bbox.get("bottom", 1920) > max_bottom_px:
+            issues.append(f"Chunk {c['index']} bottom={bbox.get('bottom')} > {max_bottom_px}px")
 
     if ass_path and ass_path.is_file():
         text = ass_path.read_text(encoding="utf-8")
@@ -544,7 +550,7 @@ def check_safe_zones(
         for m in ASS_POS_RE.finditer(text):
             x_1080 = int(m.group(1)) * (1080.0 / res_x)
             y_1920 = int(m.group(2)) * (1920.0 / res_y)
-            if not (60 <= x_1080 <= 920 and 220 <= y_1920 <= 1536):
+            if not (60 <= x_1080 <= max_right_px and 231 <= y_1920 <= max_bottom_px):
                 issues.append(
                     f"ASS \\pos({m.group(1)},{m.group(2)}) maps outside 9:16 safe zone ({x_1080:.0f},{y_1920:.0f})."
                 )
@@ -554,7 +560,7 @@ def check_safe_zones(
     return CheckResult(
         "6_safe_zone_bounds",
         ok,
-        f"All {len(cap.get('chunks', []))} caption bounds inside 9:16 safe zone [L>=60, R<=920, T>=220, B<=1536]"
+        f"All {len(cap.get('chunks', []))} caption bounds inside 9:16 mobile safe zone [L>=60, R<={max_right_px}, T>=231, B<={max_bottom_px}]"
         if ok
         else "; ".join(issues[:5]),
         {"safe_zone_9x16": safe, "issues": issues[:10]},
@@ -600,6 +606,55 @@ def check_brand_style(
         if ok
         else "; ".join(issues[:5]),
         {"host": style["host"]["id"], "scammer_persona": persona, "issues": issues[:12]},
+    )
+
+
+def check_tts_placeholders_and_occlusion(
+    episode_data: dict[str, Any],
+    *,
+    aspect: str = "9x16",
+    enforce_ratios: bool = True,
+) -> CheckResult:
+    """Pillar 0 + Pillar 1 gate: zero TTS markup leaks, zero hardcoded placeholders, zero screen occlusion."""
+    issues: list[str] = []
+    for shot in episode_data.get("shots", []):
+        if not isinstance(shot, dict):
+            continue
+        sid = shot.get("shot_id", "?")
+        nar = str(shot.get("narration_text") or "")
+        tts_leaks = find_tts_markup_leaks(nar)
+        if tts_leaks:
+            issues.append(f"Shot {sid} TTS markup leak: {tts_leaks[:3]}")
+    ph_leaks = find_placeholder_leaks(episode_data, path="episode")
+    issues.extend(f"Placeholder leak: {hit}" for hit in ph_leaks[:6])
+
+    uses_p1 = any(isinstance(s, dict) and s.get("composition_mode") for s in episode_data.get("shots", []))
+    layout_rep = validate_storyboard_layout(
+        episode_data,
+        aspect=aspect,
+        enforce_ratios=enforce_ratios and uses_p1,
+    )
+    if layout_rep.collision_count > 0 or (uses_p1 and not layout_rep.passed):
+        issues.extend(layout_rep.issues[:8])
+
+    ok = len(issues) == 0
+    return CheckResult(
+        "8_tts_placeholders_and_occlusion",
+        ok,
+        (
+            f"0 TTS leaks, 0 placeholders, 0 bbox collisions "
+            f"(hero={layout_rep.screen_hero_ratio * 100:.0f}%, cutaway={layout_rep.cutaway_ratio * 100:.0f}%)"
+        )
+        if ok
+        else "; ".join(issues[:5]),
+        {
+            "collision_count": layout_rep.collision_count,
+            "screen_hero_ratio": layout_rep.screen_hero_ratio,
+            "split_stack_ratio": layout_rep.split_stack_ratio,
+            "cutaway_ratio": layout_rep.cutaway_ratio,
+            "placeholder_leaks": len(ph_leaks),
+            "issues": issues[:10],
+        },
     )
 
 
@@ -787,6 +842,7 @@ def run_qa_gate(
 
     results.append(check_safe_zones(brand, captions_json_path, ass_path))
     results.append(check_brand_style(episode_raw, captions_json_path, ass_path))
+    results.append(check_tts_placeholders_and_occlusion(episode_raw, aspect="9x16", enforce_ratios=not smoke))
 
     overall_passed = all(r.passed for r in results)
     report: dict[str, Any] = {

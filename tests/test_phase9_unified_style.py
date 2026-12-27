@@ -181,7 +181,12 @@ def test_apply_brand_style_upgrades_legacy_episode() -> None:
     raw = json.loads(SAMPLE.read_text(encoding="utf-8"))
     assert raw["scammer_persona"] == "fake_courier"
     assert not any(s["set_id"] == "host_studio" for s in raw["shots"])
-    styled, notes = apply_brand_style(raw)
+    # Default apply_brand_style does NOT force a white-suit host outro (Pillar 2.1);
+    # opt-in ensure_host_outro=True still works for legacy verification.
+    styled_default, _ = apply_brand_style(raw)
+    assert styled_default["shots"][-1]["set_id"] != "host_studio"
+
+    styled, notes = apply_brand_style(raw, ensure_host_outro=True)
     assert notes
     assert raw["scammer_persona"] == "fake_courier", "apply_brand_style must not mutate its input"
     assert styled["scammer_persona"] in ATTACKER_POOL_IDS
@@ -296,7 +301,7 @@ def test_phone_ui_schema_and_safe_zone_geometry() -> None:
         box = phone_ui_box(mode, "16x9")
         assert landscape["safe_box"]["x"][0] <= box["x0"] < box["x1"] <= landscape["safe_box"]["x"][1]
         assert landscape["safe_box"]["y"][0] <= box["y0"] < box["y1"] <= landscape["safe_box"]["y"][1]
-    assert portrait["takeover"]["width"] == pytest.approx(0.72)
+    assert portrait["takeover"]["width"] == pytest.approx(0.68)
     assert landscape["takeover"]["width"] == pytest.approx(0.40)
     assert 0.28 <= style["host"]["framing"]["portrait_with_phone_anchor_x"] <= 0.35
 
@@ -364,7 +369,7 @@ def test_brand_style_qa_check_includes_caption_band(tmp_path: Path) -> None:
     base = _styled_short()
     good = tmp_path / "captions_good.json"
     good.write_text(
-        json.dumps({"aspect_mode": "9x16", "chunks": [{"index": 1, "bbox_1080": {"left": 200, "right": 800, "top": 1432, "bottom": 1524}}]}),
+        json.dumps({"aspect_mode": "9x16", "chunks": [{"index": 1, "bbox_1080": {"left": 200, "right": 800, "top": 1384, "bottom": 1476}}]}),
         encoding="utf-8",
     )
     res = check_brand_style(base, good)
@@ -373,7 +378,7 @@ def test_brand_style_qa_check_includes_caption_band(tmp_path: Path) -> None:
 
     bad = tmp_path / "captions_bad.json"
     bad.write_text(
-        json.dumps({"aspect_mode": "9x16", "chunks": [{"index": 1, "bbox_1080": {"left": 200, "right": 800, "top": 1320, "bottom": 1410}}]}),
+        json.dumps({"aspect_mode": "9x16", "chunks": [{"index": 1, "bbox_1080": {"left": 200, "right": 800, "top": 1240, "bottom": 1340}}]}),
         encoding="utf-8",
     )
     res_bad = check_brand_style(base, bad)
@@ -442,7 +447,7 @@ def test_renderer_sources_implement_host_attackers_phone_and_hud() -> None:
     assert f"actorAnchorX: {style['host']['framing']['portrait_with_phone_anchor_x']}" in gfx
 
     hud = _js("hud.js")
-    assert "| SHORT" in hud and "drawMidLayer" in hud
+    assert "| SHORT" not in hud and "drawMidLayer" in hud
     assert f"STATUS_PILL_TOP_9X16 = {style['hud']['status_pill']['portrait_top']}" in hud
     assert f"BRAND_BADGE_Y_9X16 = {style['hud']['brand_badge']['portrait_y']}" in hud
 
@@ -472,8 +477,8 @@ def test_director_prompt_and_normalizer_speak_the_brand_style() -> None:
         avoid_opening_set=None,
         recent_top_sets=[],
     )
-    for needle in ("phone_ui", "host_studio", "phishing_ninja", "sim_box_operator", "otp_interceptor",
-                   "syndicate_boss", "CLEAN, COMPLETE closing sentence", "CRITICAL THREAT", "presenting"):
+    for needle in ("phone_ui", "SCREEN_FULL_HERO", "phishing_ninja", "sim_box_operator", "otp_interceptor",
+                   "syndicate_boss", "ASSIGNED ARCHETYPE", "os_settings", "terminal_code", "instagram_caption"):
         assert needle in prompt
     assert "HARD-CUT mid-clause" not in prompt
 

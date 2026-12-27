@@ -25,12 +25,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
+from src.audio.tts_guard import assert_no_placeholders, assert_tts_clean
+from src.director.layout_guard import CompositionMode
 from src.director.schema import (
     EPISODE_ID_PATTERN,
     TITLE_COUNT_SPAM_PATTERN,
     Actor,
     AuthorityPersona,
     CameraMove,
+    DeviceUIType,
     PropId,
     ScammerPersona,
     ScreenUI,
@@ -39,6 +42,7 @@ from src.director.schema import (
     VictimPersona,
     find_banned_terms,
 )
+from src.longform.structures import LongformStructure, is_repetitive_title_formula
 
 LONGFORM_SCHEMA_VERSION = "2.0.0"
 WORDS_PER_SEC_ESTIMATE = 2.4  # natural documentary narration at kokoro_speed=1.0 (~145 wpm)
@@ -91,13 +95,20 @@ class GraphicType(StrEnum):
 
 
 class PhoneTemplate(StrEnum):
-    """Readable 2D smartphone screens (renderer: graphics.js `phone` template)."""
+    """Readable 2D device screens (renderer: graphics.js `phone` template)."""
 
     SMS = "sms"  # green-bubble SMS thread from a number / short code
     IMESSAGE = "imessage"  # blue-bubble iMessage from an iCloud email address
     PHISHING_WEB = "phishing_web"  # spoofed web page: address bar, fake agency header, fee + card fields
     BANK_ALERT = "bank_alert"  # bank OTP / wallet-provisioning alert SMS
     REPORT_SPAM = "report_spam"  # defense action: forward the scam text to 7726 (SPAM)
+    # Pillar 2 context-matched UI mockup types
+    SMS_CHAT = "sms_chat"
+    BROWSER_PHISH = "browser_phish"
+    OS_SETTINGS = "os_settings"
+    APP_STORE_CLONE = "app_store_clone"
+    TERMINAL_CODE = "terminal_code"
+    BANK_WALLET_ALERT = "bank_wallet_alert"
 
 
 PHONE_FLAGS = ("sender", "url", "amount", "body")
@@ -134,7 +145,10 @@ class Graphic(BaseModel):
     @field_validator("kicker", "title", "body", "highlight", "stamp", "source", "sender", "url", "amount")
     @classmethod
     def _no_banned(cls, value: str | None) -> str | None:
-        return _clean(value, "graphic text")
+        cleaned = _clean(value, "graphic text")
+        if cleaned is not None:
+            assert_no_placeholders(cleaned, context="longform.graphic")
+        return cleaned
 
     @field_validator("items", "item_labels")
     @classmethod
@@ -145,6 +159,7 @@ class Graphic(BaseModel):
             if not text or len(text) > 90:
                 raise ValueError("Graphic items/labels must be 1-90 characters.")
             _clean(text, "graphic item")
+            assert_no_placeholders(text, context="longform.graphic.items")
             out.append(text)
         return out
 
@@ -195,18 +210,22 @@ class Graphic(BaseModel):
         tpl = self.phone_template
         if tpl is None:
             raise ValueError("phone graphic requires phone_template.")
-        if tpl in (PhoneTemplate.SMS, PhoneTemplate.IMESSAGE, PhoneTemplate.BANK_ALERT) and not (self.sender and self.body):
+        if tpl in (PhoneTemplate.SMS, PhoneTemplate.SMS_CHAT, PhoneTemplate.IMESSAGE, PhoneTemplate.BANK_ALERT, PhoneTemplate.BANK_WALLET_ALERT) and not (self.sender and self.body):
             raise ValueError(f"phone '{tpl.value}' requires sender (number / email / short code) and body (message text).")
         if tpl == PhoneTemplate.IMESSAGE and self.sender and "@" not in self.sender:
             raise ValueError("phone 'imessage' sender must be the attacker's email address (e.g. parcel.alert882@icloud.com).")
-        if tpl == PhoneTemplate.PHISHING_WEB and not (self.url and (self.sender or self.title)):
-            raise ValueError("phone 'phishing_web' requires url (domain in the address bar) and sender/title (fake agency header).")
-        if tpl == PhoneTemplate.REPORT_SPAM and not self.body:
-            raise ValueError("phone 'report_spam' requires body (the scam text being forwarded).")
+        if tpl in (PhoneTemplate.PHISHING_WEB, PhoneTemplate.BROWSER_PHISH) and not (self.url and (self.sender or self.title)):
+            raise ValueError(f"phone '{tpl.value}' requires url (domain in the address bar) and sender/title (site header).")
+        if tpl in (PhoneTemplate.REPORT_SPAM, PhoneTemplate.OS_SETTINGS) and not (self.body or self.items):
+            raise ValueError(f"phone '{tpl.value}' requires body or items.")
+        if tpl == PhoneTemplate.APP_STORE_CLONE and not (self.sender and self.body):
+            raise ValueError("phone 'app_store_clone' requires sender (developer name) and body (app name/listing).")
+        if tpl == PhoneTemplate.TERMINAL_CODE and not (self.body or self.items):
+            raise ValueError("phone 'terminal_code' requires body or items (command/code lines).")
         if self.body and len(self.body) > 220:
             raise ValueError("phone body must be <= 220 characters so it stays readable on screen.")
-        if len(self.items) > 4 or any(len(i) > 40 for i in self.items):
-            raise ValueError("phone items (form fields / extra bubbles) must be <= 4 entries of <= 40 characters.")
+        if len(self.items) > 4 or any(len(i) > 80 for i in self.items):
+            raise ValueError("phone items must be <= 4 entries of <= 80 characters.")
         if self.flag:
             if tpl == PhoneTemplate.REPORT_SPAM:
                 raise ValueError("report_spam is a defense screen; it cannot carry a red flag.")
@@ -235,6 +254,8 @@ class LongformShot(BaseModel):
     graphic: Graphic | None = None
     set_id: SetId | None = None
     camera_move: CameraMove = CameraMove.STATIC
+    composition_mode: CompositionMode | None = None
+    ui_type: DeviceUIType | None = None
     actors: list[Actor] = Field(default_factory=list, max_length=3)
     screen_ui: ScreenUI | None = None
     props: list[PropId] = Field(default_factory=list, max_length=6)
@@ -243,6 +264,8 @@ class LongformShot(BaseModel):
     @field_validator("narration_text")
     @classmethod
     def _narration_clean(cls, value: str) -> str:
+        if value:
+            assert_tts_clean(value, context="longform.shot.narration_text")
         _clean(value, "narration_text")
         if HARD_STIFF_RE.search(value):
             raise ValueError(f"Use natural contractions (\"Let's\", not \"Let us\"): {value!r}")
@@ -450,6 +473,13 @@ class LongformDocumentary(BaseModel):
     thumbnail_path: str | None = Field(default=None, max_length=200)
     thumbnail_text: str | None = Field(default=None, max_length=32)
     narrator: NarratorConfig = Field(default_factory=NarratorConfig)
+    structure: LongformStructure | None = Field(
+        default=None,
+        description="Pillar 2 rotating long-form narrative blueprint.",
+    )
+    theme_id: str | None = Field(default=None, max_length=40)
+    music_id: str | None = Field(default=None, max_length=40)
+    sfx_pack: str | None = Field(default=None, max_length=40)
     caption_mode: Literal["cc_only", "burned"] = "cc_only"
     title_card_sec: float = Field(default=4.2, ge=2.5, le=6.0)
     end_screen_sec: float = Field(default=12.0, ge=5.0, le=20.0)
@@ -509,6 +539,10 @@ class LongformDocumentary(BaseModel):
         ids = [c.chapter_id for c in self.chapters]
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate chapter_id in documentary.")
+        if self.structure is not None and is_repetitive_title_formula(self.title):
+            raise ValueError(
+                f"Long-form title must not use numeric prefixes or repetitive 'X Traps That Steal...' formula: {self.title!r}"
+            )
         trap_levels = [c.threat_level for c in self.chapters if c.kind == "trap"]
         if any(b <= a for a, b in pairwise(trap_levels)):  # type: ignore[operator]
             raise ValueError(f"Trap threat levels must strictly escalate (each trap worse than the last); got {trap_levels}.")

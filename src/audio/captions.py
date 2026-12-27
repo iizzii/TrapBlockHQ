@@ -275,11 +275,11 @@ def estimate_chunk_layout_1080(text: str, safe_zone: dict[str, int]) -> tuple[in
     never overlap the 2D phone UI above them or the Shorts / Reels buttons below them.
     """
     safe_left = max(int(safe_zone.get("left", 60)), 60)
-    safe_right = 1080 - max(int(safe_zone.get("right", 160)), 160)
-    safe_top = max(int(safe_zone.get("top", 220)), 220)
-    safe_bottom = 1920 - max(int(safe_zone.get("bottom", 384)), 384)
-    cap_y_min = max(int(safe_zone.get("caption_y_min", 1421)), safe_top + 60)
-    cap_y_max = min(int(safe_zone.get("caption_y_max", 1536)), safe_bottom)
+    safe_right = 1080 - max(int(safe_zone.get("right", 174)), 174)
+    safe_top = max(int(safe_zone.get("top", 232)), 232)
+    safe_bottom = 1920 - max(int(safe_zone.get("bottom", 424)), 424)
+    cap_y_min = max(int(safe_zone.get("caption_y_min", 1376)), safe_top + 60)
+    cap_y_max = min(int(safe_zone.get("caption_y_max", 1490)), safe_bottom)
 
     safe_w = safe_right - safe_left
     cx = (safe_left + safe_right) // 2
@@ -489,13 +489,11 @@ def render_ass_text(
     danger_accent_hex: str = "#FF2E4C",
     safe_accent_hex: str = "#00E676",
     font_name: str = "Montserrat",
+    caption_anim: str = "pop",
+    inactive_hex: str = "#FFFFFF",
+    stroke_hex: str = "#000000",
 ) -> str:
-    """Build a complete ASS subtitle document with an active-word karaoke pop bounce.
-
-    Brand style guide: the ACTIVE word is always bright yellow (``primary_accent_hex``, #FFD60A) and
-    every inactive word is white with a thick black outline (4 px at 1080 px wide). The legacy
-    semantic cyan / red / green emphasis colours are intentionally no longer used.
-    """
+    """Build a complete ASS subtitle document with theme-rotated active-word animation."""
     is_landscape = width > height
     ref_w = 1920.0 if is_landscape else 1080.0
     ref_h = 1080.0 if is_landscape else 1920.0
@@ -503,20 +501,26 @@ def render_ass_text(
     scale_y = height / ref_h
     scale = min(scale_x, scale_y)
 
-    white_ass = _hex_to_ass_bgr("#FFFFFF")
+    white_ass = _hex_to_ass_bgr(inactive_hex)
     yellow_ass = _hex_to_ass_bgr(primary_accent_hex)
-    black_ass = _hex_to_ass_bgr("#000000")
-    shadow_ass = _hex_to_ass_bgr("#000000", alpha_hex="44")
+    black_ass = _hex_to_ass_bgr(stroke_hex)
+    shadow_ass = _hex_to_ass_bgr(stroke_hex, alpha_hex="44")
 
-    base_font = max(16, int(round((58 if is_landscape else 76) * scale)))
+    base_font = max(16, int(round((58 if is_landscape else 74) * scale)))
     outline = round(max(1.4, (4.0 if is_landscape else CAPTION_STROKE_PX_1080) * scale), 2)
     shadow = round(max(1.0, (2.8 if is_landscape else 3.4) * scale), 2)
     margin_l = max(16, int(round((120 if is_landscape else 60) * scale_x)))
-    margin_r = max(32, int(round((120 if is_landscape else 160) * scale_x)))
-    margin_v = max(40, int(round((90 if is_landscape else 384) * scale_y)))
-    pop_start = 95 if is_landscape else 94
-    pop_peak = 108 if is_landscape else 114
-    pop_settle = 102 if is_landscape else 104
+    margin_r = max(32, int(round((120 if is_landscape else 174) * scale_x)))
+    margin_v = max(40, int(round((90 if is_landscape else 424) * scale_y)))
+    anim_presets = {
+        "pop": (94, 114, 104),
+        "snap": (100, 110, 100),
+        "glitch": (92, 118, 102),
+        "scale_settle": (96, 108, 102),
+    }
+    pop_start, pop_peak, pop_settle = (
+        (95, 108, 102) if is_landscape else anim_presets.get(caption_anim, (94, 114, 104))
+    )
 
     header = [
         "[Script Info]",

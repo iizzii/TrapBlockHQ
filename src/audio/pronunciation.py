@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.audio.tts_guard import assert_tts_clean
+
 DEFAULT_CONFIG_PATH = Path("config/pronunciation.json")
 
 _ONES = (
@@ -165,7 +167,11 @@ class PronunciationSanitizer:
         return cls(data)
 
     def sanitize(self, text: str) -> str:
-        """Return TTS-ready spoken text with normalized acronyms, domains, and currency."""
+        """Return TTS-ready spoken text with normalized acronyms, domains, and currency.
+
+        Fails fast via :func:`assert_tts_clean` if raw script markup or SFX cues are present.
+        """
+        assert_tts_clean(text, context="pre_pronunciation")
         out = _STRIP_MARKDOWN_RE.sub("", text)
         out = out.replace("—", ", ").replace("–", " to ")
         out = out.replace("’", "'").replace("“", '"').replace("”", '"')
@@ -194,6 +200,7 @@ class PronunciationSanitizer:
         out = _SNAKE_SEP_RE.sub(" ", out)
         out = out.replace(" ,", ",").replace(" .", ".")
         out = _MULTI_SPACE_RE.sub(" ", out).strip()
+        assert_tts_clean(out, context="post_pronunciation")
         return out
 
 

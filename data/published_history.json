@@ -532,6 +532,31 @@
       "instagram_permalink": "https://www.instagram.com/reel/DhaU3jHN7zw/",
       "facebook_video_id": "2269463416986026",
       "facebook_permalink": "https://www.facebook.com/reel/2269463416986026/"
+    },
+    {
+      "episode_id": "2026_12_17_north_korean_tradertraitor_operated_fictit",
+      "title": "1 North Korean Scam Fake Job Ad Stole Millions in Crypto!",
+      "source_url": "https://www.ic3.gov/PSA/2026/PSA261217",
+      "source_name": "FBI IC3",
+      "topic_fingerprint": "a4f345b70251d1e4",
+      "entity_tags": [
+        "north_korea",
+        "tradertraitor",
+        "cita_lab",
+        "devops",
+        "crypto_theft",
+        "fbi_ic3"
+      ],
+      "published_at_utc": "2026-12-27T12:17:24.353266+00:00",
+      "published_date_ist": "2026-12-27",
+      "publish_target": "all",
+      "youtube_id": "d6ZLJw0IzRs",
+      "youtube_url": "https://www.youtube.com/shorts/d6ZLJw0IzRs",
+      "youtube_privacy": "public",
+      "instagram_media_id": "17953686555383398",
+      "instagram_permalink": "https://www.instagram.com/reel/Dhc6Badz7DT/",
+      "facebook_video_id": "3701843696660970",
+      "facebook_permalink": "https://www.facebook.com/reel/3701843696660970/"
     }
   ]
 }

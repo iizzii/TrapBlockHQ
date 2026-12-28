@@ -9,9 +9,10 @@
     "category": "consumer_security_storytelling"
   },
   "schedule": {
-    "shorts_daily_cron_utc": "30 10 * * *",
+    "scheduler": "cloudflare:gh-actions-dispatcher",
+    "shorts_daily_window_ist": "15:55-21:30",
     "shorts_publish_time_utc": "12:00",
-    "longform_biweekly_cron_utc": "0 15 * * 2,5",
+    "longform_biweekly_window_ist": "20:25-23:30",
     "longform_publish_time_utc": "17:00",
     "longform_weekdays": [2, 5],
     "min_stagger_hours": 5,

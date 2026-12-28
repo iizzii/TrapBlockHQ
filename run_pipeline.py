@@ -965,7 +965,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
         )
 
         chosen_slug = ""
-        if has_live_llm and not args.dry_run:
+        if has_live_llm and not args.offline_demo:
             from src.director.generate_director import generate_director_episode
             from src.ingest.feeds import run_ingestion
 
@@ -1025,39 +1025,21 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             )
             report["video_path"] = str(mp4_path)
             report["qa_report_path"] = str(render_res.get("qa_report", ""))
-            if args.notify_telegram:
-                tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-                tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-                if tg_token and tg_chat:
-                    from src.publish.telegram_bot import send_video
-
-                    is_hd = args.render_mode == "shorts"
-                    caption = (
-                        f"TrapBlock Refactored Short Sample ({'1080x1920 @ 30fps' if is_hd else args.render_mode})\n"
-                        f"{report['title']}\n"
-                        f"Archetype: {report['archetype']} | Theme: {report['theme_id']} | Music: {report['music_id']}\n"
-                        f"UI: {', '.join(report['ui_types'])}\n"
-                        f"Screen Hero: {int(round(report['layout']['screen_hero_ratio'] * 100))}% | "
-                        f"Collisions: {report['layout']['collision_count']} | TTS Leaks: 0"
-                    )
-                    tg_res = send_video(
-                        mp4_path,
-                        caption,
-                        token=tg_token,
-                        chat_id=tg_chat,
-                        width=1080 if is_hd else 360,
-                        height=1920 if is_hd else 640,
-                        duration=int(round(float(report["estimated_duration_sec"]))),
-                    )
-                    report["telegram_message_id"] = tg_res.get("result", {}).get("message_id")
 
         yt_video_id: str | None = None
+        yt_url: str | None = None
         ig_media_id: str | None = None
+        ig_permalink: str | None = None
+        fb_video_id: str | None = None
+        fb_permalink: str | None = None
         if args.publish and not args.dry_run:
             if mp4_path is None or not mp4_path.is_file():
                 raise RuntimeError("Refusing live publish without a QA-verified rendered MP4 (--render).")
-            from src.publish.instagram_upload import publish_reel_with_staging
-            from src.publish.youtube_upload import exchange_refresh_token, upload_video_resumable
+            from src.publish.youtube_upload import (
+                exchange_refresh_token,
+                post_top_level_comment,
+                upload_video_resumable,
+            )
 
             yt_meta = build_youtube_metadata(payload, privacy_status="private", publish_at=publish_at_iso)
             yt_token = exchange_refresh_token(
@@ -1067,7 +1049,16 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             )
             uploaded = upload_video_resumable(mp4_path, yt_meta, access_token=yt_token)
             yt_video_id = str(uploaded["id"])
+            yt_url = f"https://www.youtube.com/shorts/{yt_video_id}"
+            report["youtube_video_id"] = yt_video_id
+            report["youtube_url"] = yt_url
+            pinned = str(payload.get("pinned_comment") or "").strip()
+            if pinned:
+                post_top_level_comment(yt_video_id, pinned, access_token=yt_token)
+
             if os.environ.get("INSTAGRAM_BUSINESS_ACCOUNT_ID") and os.environ.get("INSTAGRAM_ACCESS_TOKEN"):
+                from src.publish.instagram_upload import publish_reel_with_staging
+
                 ig_res = publish_reel_with_staging(
                     video_path=mp4_path,
                     episode=payload,
@@ -1077,6 +1068,104 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                     github_token=os.environ.get("GITHUB_TOKEN"),
                 )
                 ig_media_id = str(ig_res["media_id"])
+                ig_permalink = str(ig_res.get("permalink") or "") or None
+                report["instagram_media_id"] = ig_media_id
+                report["instagram_permalink"] = ig_permalink
+
+            fb_page_id = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
+            fb_token = (
+                os.environ.get("FACEBOOK_ACCESS_TOKEN", "").strip()
+                or os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip()
+            )
+            if fb_page_id and fb_token:
+                from src.publish.facebook_upload import publish_facebook_reel
+
+                fb_res = publish_facebook_reel(
+                    video_path=mp4_path,
+                    episode=payload,
+                    page_id=fb_page_id,
+                    access_token=fb_token,
+                )
+                fb_video_id = str(fb_res["video_id"])
+                fb_permalink = str(fb_res.get("permalink") or "") or None
+                report["facebook_video_id"] = fb_video_id
+                report["facebook_permalink"] = fb_permalink
+
+            # Keep published/ and legacy data/published_history.json in sync
+            pub_dir = Path("published")
+            pub_dir.mkdir(parents=True, exist_ok=True)
+            (pub_dir / f"{payload['episode_id']}.json").write_text(
+                json.dumps(payload, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            legacy_hist_p = Path("data/published_history.json")
+            if legacy_hist_p.is_file():
+                from datetime import timedelta, timezone
+
+                from src.ingest.feeds import compute_topic_fingerprint
+
+                ist_tz = timezone(timedelta(hours=5, minutes=30))
+                now_u = datetime.now(tz=UTC)
+                legacy_hist = json.loads(legacy_hist_p.read_text(encoding="utf-8"))
+                eps = [e for e in legacy_hist.get("episodes", []) if e.get("episode_id") != payload["episode_id"]]
+                platforms = [p for p, ok in (("youtube", yt_video_id), ("instagram", ig_media_id), ("facebook", fb_video_id)) if ok]
+                target_lbl = "all" if len(platforms) == 3 else ("both" if platforms == ["youtube", "instagram"] else ",".join(platforms))
+                eps.append(
+                    {
+                        "episode_id": payload["episode_id"],
+                        "title": payload.get("title"),
+                        "source_url": payload.get("source_url"),
+                        "source_name": payload.get("source_name"),
+                        "topic_fingerprint": compute_topic_fingerprint(str(payload.get("title") or payload["episode_id"])),
+                        "entity_tags": payload.get("entity_tags") or [],
+                        "published_at_utc": now_u.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "published_date_ist": now_u.astimezone(ist_tz).strftime("%Y-%m-%d"),
+                        "publish_target": target_lbl,
+                        "youtube_id": yt_video_id,
+                        "youtube_url": yt_url,
+                        "youtube_privacy": "private",
+                        "youtube_publish_at": publish_at_iso,
+                        "instagram_media_id": ig_media_id,
+                        "instagram_permalink": ig_permalink,
+                        "facebook_video_id": fb_video_id,
+                        "facebook_permalink": fb_permalink,
+                    }
+                )
+                legacy_hist["episodes"] = eps
+                legacy_hist_p.write_text(json.dumps(legacy_hist, indent=2) + "\n", encoding="utf-8")
+
+        if args.notify_telegram and mp4_path is not None and mp4_path.is_file():
+            tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+            if tg_token and tg_chat:
+                from src.publish.telegram_bot import send_video
+
+                is_hd = args.render_mode == "shorts"
+                mode_tag = "DRY-RUN SAMPLE" if args.dry_run else "SCHEDULED LIVE"
+                lines = [
+                    f"TrapBlock Short {mode_tag} ({'1080x1920 @ 30fps' if is_hd else args.render_mode})",
+                    f"{report['title']}",
+                    f"Archetype: {report['archetype']} | Theme: {report['theme_id']} | Music: {report['music_id']}",
+                    f"UI: {', '.join(report['ui_types'])}",
+                    f"Screen Hero: {int(round(report['layout']['screen_hero_ratio'] * 100))}% | "
+                    f"Collisions: {report['layout']['collision_count']} | TTS Leaks: 0",
+                ]
+                if yt_url:
+                    lines.append(f"YouTube (publishAt {publish_at_iso}): {yt_url}")
+                if ig_permalink or ig_media_id:
+                    lines.append(f"Instagram: {ig_permalink or ig_media_id}")
+                if fb_permalink or fb_video_id:
+                    lines.append(f"Facebook: {fb_permalink or fb_video_id}")
+                tg_res = send_video(
+                    mp4_path,
+                    "\n".join(lines),
+                    token=tg_token,
+                    chat_id=tg_chat,
+                    width=1080 if is_hd else 360,
+                    height=1920 if is_hd else 640,
+                    duration=int(round(float(report["estimated_duration_sec"]))),
+                )
+                report["telegram_message_id"] = tg_res.get("result", {}).get("message_id")
 
         entry = LedgerEntry(
             id=payload["episode_id"],
@@ -1122,7 +1211,7 @@ def run_longform_pipeline(args: argparse.Namespace) -> dict[str, Any]:
     )
 
     has_live_llm = bool(get_gemini_api_keys()) and not args.offline_demo
-    if has_live_llm and not args.dry_run:
+    if has_live_llm and not args.offline_demo:
         from src.longform.generate_documentary import generate_documentary
 
         doc, doc_path = generate_documentary(
@@ -1136,7 +1225,7 @@ def run_longform_pipeline(args: argparse.Namespace) -> dict[str, Any]:
         payload = doc.model_dump(mode="json")
     else:
         payload = _make_demo_longform_documentary(plan, topic_override=args.topic or "", date_str=today)
-        doc_path = out_dir / f"longform_{payload['documentary_id']}.json"
+        doc_path = out_dir / f"{payload['documentary_id']}.json"
         doc_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     report = validate_longform_gates(payload, publish_at_iso=publish_at_iso)
@@ -1158,7 +1247,7 @@ def run_longform_pipeline(args: argparse.Namespace) -> dict[str, Any]:
             music_id=str(payload.get("music_id") or plan["music_id"]),
             youtube_video_id=None,
             instagram_media_id=None,
-            status="scheduled",
+            status="rendering",
             sfx_pack=payload.get("sfx_pack"),
         )
         append_ledger_entry(entry, ledger_path, dry_run=False)

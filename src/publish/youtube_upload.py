@@ -478,11 +478,13 @@ def main(argv: list[str] | None = None) -> int:
         comment_id = post_top_level_comment(video_id, pinned, access_token=access_token)
 
     actual_privacy = str((uploaded.get("status") or {}).get("privacyStatus") or args.privacy)
+    actual_publish_at = (uploaded.get("status") or {}).get("publishAt") or resolved_publish_at
     result = {
         "video_id": video_id,
         "url": watch_url,
         "requested_privacy": args.privacy,
         "privacy_status": actual_privacy,
+        "publish_at": actual_publish_at,
         "title": metadata["snippet"]["title"],
         "thumbnail_uploaded": thumbnail_uploaded,
         "caption_uploaded": caption_id is not None,

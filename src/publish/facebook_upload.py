@@ -76,17 +76,11 @@ def build_facebook_caption(episode: dict[str, Any]) -> str:
         if fallback_ht not in hashtags:
             hashtags.append(fallback_ht)
 
-    cta = (
-        "Share this with a friend or family member so they don't fall for it.\n"
-        "Follow Trap Block HQ for 1 real scam or hack decoded in 45 seconds every day."
-    )
-
-    parts = [f"🚨 {title}"] if title else []
+    parts = [title] if title else []
     if pinned and not find_banned_terms(pinned, check_shorts_tag=True):
-        parts.append(f"💬 {pinned}")
+        parts.append(pinned)
     if description:
         parts.append(description)
-    parts.append(cta)
     if hashtags:
         parts.append(" ".join(hashtags[:MAX_FB_HASHTAGS]))
 

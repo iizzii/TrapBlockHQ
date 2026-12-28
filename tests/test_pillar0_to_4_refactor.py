@@ -474,12 +474,22 @@ def test_pillar4_consecutive_shorts_and_longform_dry_run_gates() -> None:
 def test_pillar4_github_workflows_configured_correctly() -> None:
     short_wf = (REPO_ROOT / ".github/workflows/publish-short-daily.yml").read_text(encoding="utf-8")
     lf_wf = (REPO_ROOT / ".github/workflows/publish-longform-biweekly.yml").read_text(encoding="utf-8")
+    render_lf_wf = (REPO_ROOT / ".github/workflows/5_render_longform_episode.yml").read_text(encoding="utf-8")
 
-    for needle in ('cron: "30 10 * * *"', "dry_run:", "topic_override:", "archetype_override:", "group: trapblock-shorts", "cancel-in-progress: false", "state/publish_history.json", "[skip ci]"):
+    # ALL posting schedules are driven by Cloudflare Worker `gh-actions-dispatcher` (zero GitHub Actions crons)
+    for wf_name, wf_text in (("publish-short-daily.yml", short_wf), ("publish-longform-biweekly.yml", lf_wf)):
+        assert "\n  schedule:" not in wf_text, f"{wf_name} must not define GitHub Actions schedule crons (Cloudflare owns scheduling)"
+        assert "\n    - cron:" not in wf_text, f"{wf_name} must not define GitHub Actions crons"
+        assert "gh-actions-dispatcher" in wf_text
+
+    for needle in ("workflow_dispatch:", "dry_run:", "topic_override:", "archetype_override:", "group: trapblock-shorts", "cancel-in-progress: false", "state/publish_history.json", "[skip ci]", "FACEBOOK_PAGE_ID"):
         assert needle in short_wf
 
-    for needle in ('cron: "0 15 * * 2,5"', "dry_run:", "topic_override:", "structure_override:", "group: trapblock-longform", "cancel-in-progress: false", "state/publish_history.json", "[skip ci]"):
+    for needle in ("workflow_dispatch:", "dry_run:", "topic_override:", "structure_override:", "group: trapblock-longform", "cancel-in-progress: false", "state/publish_history.json", "[skip ci]", "5_render_longform_episode.yml", "publish_at"):
         assert needle in lf_wf
+
+    assert "publish_at:" in render_lf_wf
+    assert "state/publish_history.json" in render_lf_wf
 
     # Verify unified CLI schedule preview runs cleanly via subprocess
     proc = subprocess.run(

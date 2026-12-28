@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 import numpy as np
 
 from src.audio.pronunciation import PronunciationSanitizer
+from src.audio.tts_guard import assert_tts_clean
 from src.director.schema import EpisodeDirector, SmokeStoryboard, validate_episode_file
 
 TARGET_SAMPLE_RATE = 48_000
@@ -37,12 +38,12 @@ ALLOWED_DOWNLOAD_HOSTS = frozenset(
     }
 )
 MIN_SPEED = 1.08
-MAX_SPEED = 1.22
-DEFAULT_LEAD_PAD_SEC = 0.02
-DEFAULT_TRAIL_PAD_SEC = 0.03
-DEFAULT_INTER_SHOT_GAP_SEC = 0.065
-CONTINUATION_GAP_SEC = 0.02
-MAX_INTERNAL_SILENCE_SEC = 0.22
+MAX_SPEED = 1.15
+DEFAULT_LEAD_PAD_SEC = 0.018
+DEFAULT_TRAIL_PAD_SEC = 0.025
+DEFAULT_INTER_SHOT_GAP_SEC = 0.055
+CONTINUATION_GAP_SEC = 0.018
+MAX_INTERNAL_SILENCE_SEC = 0.18
 MIN_SHOT_DURATION_SEC = 0.45
 OUTRO_TAIL_BUFFER_SEC = 0.4  # brand style guide: audio tail buffer after the final spoken word
 
@@ -295,7 +296,9 @@ def synthesize_episode(
     total_shots = len(episode.shots)
 
     for idx, shot in enumerate(episode.shots):
+        assert_tts_clean(shot.narration_text, context=f"short.shot_{shot.shot_id}")
         spoken = sanitizer.sanitize(shot.narration_text)
+        assert_tts_clean(spoken, context=f"short.shot_{shot.shot_id}.spoken")
         if not spoken:
             raise ValueError(f"Shot {shot.shot_id} narration sanitized to empty string.")
 

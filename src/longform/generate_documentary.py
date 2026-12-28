@@ -33,6 +33,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+from src.audio.tts_guard import extract_narration_text, strip_stage_directions
 from src.director.longform_schema import (
     ALLOWED_ICONS,
     LONGFORM_SCHEMA_VERSION,
@@ -62,7 +63,14 @@ from src.director.schema import (
     SfxId,
     VictimPersona,
 )
+from src.director.themes import pick_next_music_id, pick_next_sfx_pack, pick_next_theme
 from src.gemini_keys import get_gemini_api_keys, is_quota_exhausted_error, redact_secrets
+from src.longform.structures import (
+    LONGFORM_BLUEPRINTS,
+    LongformStructure,
+    is_repetitive_title_formula,
+    pick_next_longform_structure,
+)
 
 DEFAULT_MODEL = "gemini-3.8-flash"
 FAILOVER_MODELS: tuple[str, ...] = (
@@ -99,18 +107,18 @@ CHAPTER_WORDS: dict[str, tuple[int, int, int, int]] = {
 TRAP_WORD_BONUS: dict[int, int] = {5: 0, 4: 60, 3: 130}
 
 EVERGREEN_TOPICS: tuple[str, ...] = (
-    "Grandparent & AI Voice-Clone Emergency Call Scams (5 Real Traps)",
-    "Fake Package Delivery Texts & Toll Smishing (5 Real Traps)",
-    "QR Code Quishing & Parking Meter Scams (5 Real Traps)",
-    "Gift Card Payment Scams at the Checkout (5 Real Traps)",
-    "SIM Swapping & Phone Number Hijacks (5 Real Traps)",
-    "Fake Tech Support & Remote Access Takeovers (5 Real Traps)",
-    "Gaming Account Scams Targeting Kids & Teens (5 Real Traps)",
-    "Romance Scams & Pig-Butchering Fake Trading Apps (5 Real Traps)",
-    "Fake Job Offers & Task Scams on WhatsApp (5 Real Traps)",
-    "Marketplace Overpayment & Fake Escrow Scams (5 Real Traps)",
-    "Public Wi-Fi Evil Twin & Juice-Jacking Myths vs Real Attacks (5 Real Traps)",
-    "Crypto Wallet Drainers & Fake Airdrop Approvals (5 Real Traps)",
+    "How AI Voice-Clone Emergency Call Scams Fool Families",
+    "Inside Fake Package Delivery Texts & Toll Smishing Rings",
+    "QR Code Quishing & Spoofed Parking Meter Payment Traps",
+    "Checkout Gift Card Coercion & Impersonation Playbooks",
+    "Inside SIM Swapping & Phone Number Hijack Attacks",
+    "Fake Tech Support & Remote Access Takeover Forensics",
+    "How Gaming Account Scams Target Teens on Discord & Roblox",
+    "Pig-Butchering Fake Trading Apps: Anatomy of a Drain",
+    "WhatsApp Fake Job Offer & Task Scam Forensics",
+    "Online Marketplace Overpayment & Fake Escrow Investigations",
+    "Public Wi-Fi Myths vs Real Browser Session Hijacks",
+    "Crypto Wallet Drainers & Malicious Approval Forensics",
 )
 
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
@@ -122,12 +130,15 @@ _DOMAIN_RE = re.compile(
     re.IGNORECASE,
 )
 _PHONE_TEMPLATE_ALIASES = {
-    "sms": "sms", "text": "sms", "green": "sms", "whatsapp": "sms",
+    "sms": "sms", "text": "sms", "green": "sms", "whatsapp": "sms", "sms_chat": "sms_chat",
     "imessage": "imessage", "i_message": "imessage", "blue": "imessage",
     "phishing_web": "phishing_web", "web": "phishing_web", "phishing": "phishing_web",
-    "phishing_page": "phishing_web", "website": "phishing_web", "browser": "phishing_web",
-    "bank_alert": "bank_alert", "bank": "bank_alert", "otp": "bank_alert", "wallet": "bank_alert",
+    "phishing_page": "phishing_web", "website": "phishing_web", "browser": "phishing_web", "browser_phish": "browser_phish",
+    "bank_alert": "bank_alert", "bank": "bank_alert", "otp": "bank_alert", "wallet": "bank_alert", "bank_wallet_alert": "bank_wallet_alert",
     "report_spam": "report_spam", "report": "report_spam", "spam": "report_spam", "7726": "report_spam",
+    "os_settings": "os_settings", "settings": "os_settings",
+    "app_store_clone": "app_store_clone", "app_store": "app_store_clone",
+    "terminal_code": "terminal_code", "terminal": "terminal_code",
 }
 _SCREEN_TO_PHONE = {
     "sms": "sms", "whatsapp": "sms", "caller_id": "sms",
@@ -588,26 +599,33 @@ def build_outline(
     trap_count: int,
     api_key: str,
     primary_model: str = DEFAULT_MODEL,
+    structure: LongformStructure | None = None,
 ) -> dict[str, Any]:
     """Produce packaging metadata and per-chapter verified blueprints (strict JSON)."""
     ladder = THREAT_LADDER[trap_count]
-    ladder_desc = ", ".join(f"Trap {i + 1}: {lvl}/10 ({lbl})" for i, (lvl, lbl) in enumerate(ladder))
+    ladder_desc = ", ".join(f"Chapter {i + 1}: {lvl}/10 ({lbl})" for i, (lvl, lbl) in enumerate(ladder))
     today = datetime.now(tz=UTC).strftime("%Y-%m-%d")
+    bp_spec = LONGFORM_BLUEPRINTS[structure] if structure else pick_next_longform_structure([], seed_key=topic)
+    chapter_outline = "\n".join(f"  - {role} ({kind}): {purpose}" for role, kind, purpose in bp_spec.chapter_plan)
 
     prompt = (
-        "You are the showrunner for TrapBlock (fast-paced 16:9 YouTube documentaries exposing real consumer scams).\n"
+        "You are the showrunner for TrapBlock (fast-paced, screen-first 16:9 YouTube cybersecurity investigations).\n"
         "Using ONLY the verified research dossier below, output a single JSON object defining the documentary "
-        f"packaging and {trap_count + 2} chapters (1 intro + {trap_count} traps + 1 defense playbook).\n\n"
-        f"TOPIC: {topic}\nDATE: {today}\nESCALATING THREAT LADDER: {ladder_desc}\n\n"
+        f"packaging and {trap_count + 2} chapters (1 intro + {trap_count} investigation chapters + 1 defense playbook).\n\n"
+        f"TOPIC: {topic}\nDATE: {today}\n"
+        f"ASSIGNED NARRATIVE BLUEPRINT: {bp_spec.id.value} ({bp_spec.label})\n"
+        f"BLUEPRINT CHAPTER ARC:\n{chapter_outline}\n"
+        f"PACING: {bp_spec.pacing_rules}\n"
+        f"ESCALATING THREAT LADDER: {ladder_desc}\n\n"
         f"VERIFIED DOSSIER:\n{dossier}\n\n"
-        "PACKAGING RULES (CTR is everything):\n"
-        "- title: 40-70 chars, curiosity gap + concrete stakes, front-load the searchable keyword; numbers beat words "
-        "(e.g. '5 Scams That Empty Your Bank Account in Minutes', 'How Scammers Clone Your Voice in 3 Seconds'). "
+        "PACKAGING RULES (ANTI-TEMPLATE & HIGH CTR):\n"
+        f"- title: 35-72 chars. {bp_spec.title_style_guide} "
+        "STRICTLY BANNED: leading numeric prefixes ('1 ...', '5 ...') and 'X Traps That Steal...' templates! "
         "No clickbait lies, no ALL CAPS sentences, no emojis.\n"
-        "- thumbnail_text: 2-4 punchy ALL-CAPS words that ADD to the title, never repeat it (e.g. 'DON'T ANSWER', 'IT WASN'T HER').\n"
-        "- description: first 150 chars must hook with the main keyword; then 2-3 short lines on what viewers learn; "
+        "- thumbnail_text: 2-4 punchy ALL-CAPS words that ADD to the title, never repeat it (e.g. 'DON'T ANSWER', 'CHECK THIS LINE').\n"
+        "- description: unique natural summary tailored to THIS investigation (zero copy-pasted boilerplate); "
         "1-line educational disclaimer; final plain-text 'Sources: ...' line. NO URLs, NO timestamps, NO hashtags-only lines.\n"
-        "- pinned_comment: 1 debate question viewers answer in one word (e.g. 'Would you have fallen for Trap #3? Yes or No').\n\n"
+        "- pinned_comment: 1 sharp question viewers can answer fast.\n\n"
         "REQUIRED JSON SHAPE:\n"
         "{\n"
         '  "title": "...",\n'
@@ -879,11 +897,17 @@ def _normalize_chapter_blocks(chapter_dict: dict[str, Any], *, source_name: str 
         for shot in block.get("shots") or []:
             if not isinstance(shot, dict):
                 continue
-            nar = str(shot.get("narration_text") or shot.get("narration") or shot.get("text") or "").strip()
+            # Pillar 0 fix: unwrap dict or stringified-dict narration objects safely so raw
+            # {'text': ..., 'sfx': ...} cues NEVER leak into narration_text / TTS!
+            raw_nar = shot.get("narration_text") if "narration_text" in shot else (shot.get("narration") or shot.get("text"))
+            unwrapped_nar, extracted_sfx = extract_narration_text(raw_nar)
+            nar = strip_stage_directions(unwrapped_nar)
             shot = {k: v for k, v in shot.items() if k in _SHOT_KEYS}
             nar = _LET_US_RE.sub(lambda m: f"{m.group(1)}et's", nar)
             nar = _URL_RE.sub("", nar).strip()
             shot["narration_text"] = nar[:360]
+            if extracted_sfx and extracted_sfx in valid_sfx and (not shot.get("sfx") or shot.get("sfx") == "none"):
+                shot["sfx"] = extracted_sfx
             hold = _to_float(shot.get("hold_sec"))
             hold = 0.0 if hold is None else hold
             if shot.get("sfx") not in valid_sfx:
@@ -1194,10 +1218,12 @@ def generate_chapter(
             f"{[e.value for e in PhoneTemplate]}; sender (exact number like '+1 (202) 555-0147', short code like '28777', "
             "iCloud email for imessage, bank name for bank_alert, fake agency name for phishing_web); body (the exact message, "
             "<= 200 chars); url (bare domain like 'toll-pay-express-us.top', no https://); amount (e.g. '$11.69'); stamp "
-            "(e.g. 'Today 9:41 AM'); items (phishing_web form fields like ['Card number','MM/YY','CVV'], <= 4); kicker "
+            "(e.g. 'Today 2:14 PM' — NEVER use stock Apple clock or dummy lockscreen dates); items (context-accurate rows or fields, <= 4); kicker "
             "(red-flag callout, e.g. 'RED FLAG: RANDOM 10-DIGIT SENDER'); flag one of "
             f"{list(PHONE_FLAGS)} naming the exact element the narration points at (flag='body' needs highlight = a phrase "
             "copied verbatim from body, e.g. 'Apple Pay'). Use realistic illustrative details consistent with the dossier.\n"
+            "- STRICT TTS HYGIENE: narration_text MUST be a plain spoken English string ONLY — NEVER return a dict, "
+            "NEVER put 'sfx', 'text:', '[...]', '{...}', or sound-cue labels inside narration_text!\n"
             "- CHANNEL HOST: the narrator's on-camera anchor is role 'host' and ONLY appears alone (slot 'center') in set "
             "'host_studio' (anims idle/pointing). Never put the host in any other set or other actors in host_studio.\n"
             "- SPLIT SCREEN: split_screen_call ALWAYS shows the victim in slot 'left' AND the attacker in slot 'right' - never one side empty.\n"
@@ -1370,6 +1396,10 @@ def _assemble_payload(
         "thumbnail_path": thumbnail_path,
         "thumbnail_text": outline.get("thumbnail_text"),
         "narrator": _narrator_payload(),
+        "structure": outline.get("structure"),
+        "theme_id": outline.get("theme_id"),
+        "music_id": outline.get("music_id"),
+        "sfx_pack": outline.get("sfx_pack"),
         "caption_mode": "cc_only",
         "title_card_sec": TITLE_CARD_SEC,
         "end_screen_sec": END_SCREEN_SEC,
@@ -1432,6 +1462,11 @@ def generate_documentary(
     thumbnail_path: str | None = None,
     primary_model: str = DEFAULT_MODEL,
     api_key: str | None = None,
+    structure_override: str | None = None,
+    recent_structures: list[str] | None = None,
+    theme_id: str | None = None,
+    music_id: str | None = None,
+    sfx_pack: str | None = None,
 ) -> tuple[LongformDocumentary, Path]:
     """End-to-end autonomous research + validated schema-2.x documentary draft creation."""
     keys = get_gemini_api_keys(api_key)
@@ -1444,14 +1479,31 @@ def generate_documentary(
     chosen_topic = (topic or "").strip() or discover_topic_from_feeds(
         drafts_dir=drafts_dir, api_key=key, primary_model=primary_model
     )
-    print(f"TOPIC: {chosen_topic}")
+    bp_spec = pick_next_longform_structure(recent_structures or [], seed_key=chosen_topic, override=structure_override)
+    chosen_theme_id = theme_id or pick_next_theme([], seed_key=chosen_topic)["theme_id"]
+    chosen_music_id = music_id or pick_next_music_id([], seed_key=chosen_topic)
+    chosen_sfx_pack = sfx_pack or pick_next_sfx_pack([], seed_key=chosen_topic)
+    print(f"TOPIC: {chosen_topic} | STRUCTURE: {bp_spec.id.value} | THEME: {chosen_theme_id} | MUSIC: {chosen_music_id}")
 
     dossier, _refs = research_topic(chosen_topic, trap_count=trap_count, api_key=key, primary_model=primary_model)
     outline: dict[str, Any] | None = None
     last_exc: Exception | None = None
     for attempt in range(1, 4):
         try:
-            outline = build_outline(chosen_topic, dossier, trap_count=trap_count, api_key=key, primary_model=primary_model)
+            outline = build_outline(
+                chosen_topic,
+                dossier,
+                trap_count=trap_count,
+                api_key=key,
+                primary_model=primary_model,
+                structure=bp_spec.id,
+            )
+            if is_repetitive_title_formula(str(outline.get("title") or "")):
+                raise ValueError(f"Title uses banned numeric/listicle formula: {outline.get('title')!r}")
+            outline["structure"] = bp_spec.id.value
+            outline["theme_id"] = chosen_theme_id
+            outline["music_id"] = chosen_music_id
+            outline["sfx_pack"] = chosen_sfx_pack
             break
         except Exception as exc:
             if "stopping to preserve quality" in str(exc):
@@ -1579,6 +1631,7 @@ def generate_documentary(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Autonomous TrapBlock long-form documentary researcher & writer.")
     parser.add_argument("--topic", type=str, default="", help="Optional topic (auto-picked if empty).")
+    parser.add_argument("--structure", type=str, default="", help="Optional LongformStructure override.")
     parser.add_argument("--trap-count", type=int, choices=[3, 4, 5], default=5)
     parser.add_argument("--drafts-dir", type=Path, default=Path("longform_drafts"))
     parser.add_argument("--thumbnail-path", type=str, default=None)
@@ -1592,6 +1645,7 @@ def main(argv: list[str] | None = None) -> int:
         drafts_dir=args.drafts_dir,
         thumbnail_path=args.thumbnail_path or None,
         primary_model=args.model,
+        structure_override=args.structure or None,
     )
     if args.github_output and os.environ.get("GITHUB_OUTPUT"):
         rel_path = f"{args.drafts_dir.as_posix().rstrip('/')}/{dest.name}"

@@ -40,6 +40,11 @@ on:
           - unlisted
           - public
           - private
+      publish_at:
+        description: "Optional ISO-8601 UTC scheduled publishAt timestamp (forces privacyStatus=private until go-live)"
+        required: false
+        default: ""
+        type: string
       notify_telegram:
         description: "Send final link, runtime, chapters and QA summary to Telegram"
         required: false
@@ -363,6 +368,7 @@ jobs:
         env:
           DOC_ID: ${{ needs.plan.outputs.documentary_id }}
           PRIVACY: ${{ inputs.youtube_privacy || 'unlisted' }}
+          PUBLISH_AT: ${{ inputs.publish_at || '' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -373,6 +379,9 @@ jobs:
           fi
           if [ -f out/narration/captions.srt ]; then
             EXTRA+=(--captions out/narration/captions.srt)
+          fi
+          if [ -n "$PUBLISH_AT" ]; then
+            EXTRA+=(--publish-at "$PUBLISH_AT")
           fi
           python -m src.publish.youtube_upload \
             --video "out/${DOC_ID}_16x9_master.mp4" \
@@ -402,21 +411,27 @@ jobs:
             --result-out out/facebook_longform_result.json
       - name: Record published documentary
         if: inputs.publish_youtube == true
+        env:
+          DOC_PATH: ${{ inputs.documentary_path }}
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from datetime import UTC, datetime
           from pathlib import Path
+          from src.state.ledger import LedgerEntry, append_ledger_entry, slugify_topic
 
           meta = json.loads(Path("out/longform_metadata.json").read_text(encoding="utf-8"))
+          doc_p = Path(os.environ.get("DOC_PATH", ""))
+          doc = json.loads(doc_p.read_text(encoding="utf-8")) if doc_p.is_file() else {}
           yt_p = Path("out/youtube_longform_result.json")
           yt = json.loads(yt_p.read_text(encoding="utf-8")) if yt_p.is_file() else None
           hist_path = Path("data/compilations_history.json")
           hist = json.loads(hist_path.read_text(encoding="utf-8"))
+          now_iso = datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
           hist.setdefault("documentaries", []).append({
               "documentary_id": meta["documentary_id"],
               "title": meta["title"],
-              "published_at_utc": datetime.now(tz=UTC).isoformat(),
+              "published_at_utc": now_iso,
               "chapter_count": meta["chapter_count"],
               "total_duration_sec": meta["total_duration_sec"],
               "measured_lufs": meta.get("measured_lufs"),
@@ -424,14 +439,39 @@ jobs:
               "youtube_id": yt.get("video_id") if yt else None,
               "youtube_url": yt.get("url") if yt else None,
               "privacy_status": yt.get("privacy_status") if yt else None,
+              "publish_at": yt.get("publish_at") if yt else None,
               "thumbnail_uploaded": yt.get("thumbnail_uploaded") if yt else False,
               "caption_uploaded": yt.get("caption_uploaded") if yt else False,
           })
           hist_path.write_text(json.dumps(hist, indent=2) + "\n", encoding="utf-8")
+
+          ui_types = sorted({
+              *(s.get("ui_type") for ch in doc.get("chapters", []) for b in ch.get("blocks", []) for s in b.get("shots", []) if s.get("ui_type")),
+              *((s.get("graphic") or {}).get("phone_template") for ch in doc.get("chapters", []) for b in ch.get("blocks", []) for s in b.get("shots", []) if (s.get("graphic") or {}).get("phone_template")),
+          })
+          append_ledger_entry(
+              LedgerEntry(
+                  id=str(meta["documentary_id"]),
+                  date_utc=now_iso,
+                  format="longform",
+                  topic_slug=slugify_topic(str(meta.get("title") or meta["documentary_id"])),
+                  headline=str(meta.get("title") or meta["documentary_id"]),
+                  archetype_or_structure=str(doc.get("structure") or "ANATOMY_OF_A_HEIST"),
+                  theme_id=str(doc.get("theme_id") or "obsidian_amber"),
+                  ui_types=ui_types,
+                  music_id=str(doc.get("music_id") or "forensic_synth"),
+                  youtube_video_id=yt.get("video_id") if yt else None,
+                  instagram_media_id=None,
+                  status="scheduled" if (yt and yt.get("publish_at")) else "published",
+                  sfx_pack=doc.get("sfx_pack"),
+              ),
+              Path("state/publish_history.json"),
+              dry_run=False,
+          )
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/compilations_history.json
+          git add data/compilations_history.json state/publish_history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(longform): publish documentary ${{ needs.plan.outputs.documentary_id }} [skip ci]"
             git pull --rebase origin main

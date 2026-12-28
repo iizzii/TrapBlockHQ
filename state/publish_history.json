@@ -1,0 +1,564 @@
+{
+  "schema_version": "2.0.0",
+  "description": "Shared persistent anti-repetition and publishing ledger for TrapBlock Shorts & Long-Form.",
+  "updated_at_utc": "2026-12-27T19:36:14Z",
+  "entries": [
+    {
+      "id": "2026_12_03_fake_meta_ads_manager_apps_in_app_store_st",
+      "date_utc": "2026-12-04T17:37:02.901378+00:00",
+      "format": "short",
+      "topic_slug": "19_fake_meta_apps_bypassed_apple_stole_2fa_login",
+      "headline": "19 Fake Meta Apps Bypassed Apple & Stole 2FA Logins!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "HilOscrUqKs",
+      "instagram_media_id": "18098406656662358",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_05_how_hackers_bypass_2fa_5_real_traps",
+      "date_utc": "2026-12-04T20:04:36.193479+00:00",
+      "format": "longform",
+      "topic_slug": "how_hackers_bypass_2fa_without_your_code_5_real",
+      "headline": "How Hackers Bypass 2FA Without Your Code (5 Real Traps)",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "dEyytMEpr-8",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_06_how_hackers_bypass_2fa_v2",
+      "date_utc": "2026-12-05T14:05:48.137255+00:00",
+      "format": "longform",
+      "topic_slug": "how_hackers_bypass_2fa_without_your_code_5_real",
+      "headline": "How Hackers Bypass 2FA Without Your Code (5 Real Traps)",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "aR52wkdrSYU",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_04_hackers_use_820_youtube_videos_to_spread_r",
+      "date_utc": "2026-12-05T19:27:40.003252+00:00",
+      "format": "short",
+      "topic_slug": "820_youtube_videos_spread_fake_roblox_malware_to",
+      "headline": "820 YouTube Videos Spread Fake Roblox Malware to 3M!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "Uwt0DxuxDEg",
+      "instagram_media_id": "18083062904725446",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_04_meta_faces_massive_eu_fine_over_facebook_i",
+      "date_utc": "2026-12-06T13:06:56.762324+00:00",
+      "format": "short",
+      "topic_slug": "meta_faces_6_fine_over_billions_of_fake_scam_ads",
+      "headline": "Meta Faces 6% Fine Over Billions of Fake Scam Ads!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "IJucmDv6nvk",
+      "instagram_media_id": "18138885607827449",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_04_woolworths_discloses_data_breach_affecting",
+      "date_utc": "2026-12-07T06:06:53.674233+00:00",
+      "format": "short",
+      "topic_slug": "14m_woolworths_accounts_leaked_in_supermarket_ha",
+      "headline": "14M Woolworths Accounts Leaked in Supermarket Hack!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "vw4lE7OFGTk",
+      "instagram_media_id": "18135085864819300",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_05_ctm360_fake_google_play_and_app_store_page",
+      "date_utc": "2026-12-07T12:59:27.488855+00:00",
+      "format": "short",
+      "topic_slug": "36_000_fake_google_play_app_store_sites_stealing",
+      "headline": "36,000 Fake Google Play & App Store Sites Stealing Cash!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "YIseExQkVyM",
+      "instagram_media_id": "18118787132034965",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_07_grand_theft_access_how_gta_vi_became_a_lur",
+      "date_utc": "2026-12-08T06:17:29.163819+00:00",
+      "format": "short",
+      "topic_slug": "36_fake_gta_6_downloads_drain_cards_hijack_pcs",
+      "headline": "36 Fake GTA 6 Downloads Drain Cards & Hijack PCs!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "Fla8mfejt6s",
+      "instagram_media_id": "17929945254202376",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_08_sim_swap_fraud_how_criminals_use_phone_num",
+      "date_utc": "2026-12-08T13:00:21.554767+00:00",
+      "format": "short",
+      "topic_slug": "sim_swap_scams_drained_accounts_via_1_secret_tex",
+      "headline": "SIM Swap Scams Drained Accounts Via 1 Secret Text Code!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "RGFSjbTeuic",
+      "instagram_media_id": "18105752915060732",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_08_texas_workforce_commission_down_for_days_a",
+      "date_utc": "2026-12-09T06:06:17.466471+00:00",
+      "format": "short",
+      "topic_slug": "overnight_hack_locks_thousands_out_of_texas_unem",
+      "headline": "Overnight Hack Locks Thousands Out of Texas Unemployment!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "UN32TME7s9w",
+      "instagram_media_id": "18165960517497262",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_08_new_macos_malware_hides_remote_access_behi",
+      "date_utc": "2026-12-09T13:13:19.683991+00:00",
+      "format": "short",
+      "topic_slug": "new_mac_malware_hides_fake_virtual_screen_to_spy",
+      "headline": "New Mac Malware Hides Fake Virtual Screen to Spy!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "W7FzTVieE1g",
+      "instagram_media_id": "18178453861458171",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_09_clickfix_attacks_install_opencode_ai_agent",
+      "date_utc": "2026-12-10T06:12:34.208100+00:00",
+      "format": "short",
+      "topic_slug": "fake_captcha_installs_ai_agent_that_steals_your",
+      "headline": "Fake CAPTCHA Installs AI Agent That Steals Your Passwords",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "3-_mvvk7hN0",
+      "instagram_media_id": "18142836691652626",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_09_what_social_engineering_attacks_in_2026_ta",
+      "date_utc": "2026-12-10T12:16:56.199404+00:00",
+      "format": "short",
+      "topic_slug": "100_us_companies_hired_deepfake_it_workers_stole",
+      "headline": "100 US Companies Hired Deepfake IT Workers Stole $5M!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "EhizL9dSA08",
+      "instagram_media_id": "17916150027666155",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_10_5_fake_text_scams_that_steal_your_credit_card_in",
+      "date_utc": "2026-12-10T14:45:39.506726+00:00",
+      "format": "longform",
+      "topic_slug": "5_fake_text_scams_that_steal_your_credit_card_in",
+      "headline": "5 Fake Text Scams That Steal Your Credit Card in Minutes",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "Ax4gL0rtfjs",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_09_microsoft_patches_1_300_flaws_warns_of_exc",
+      "date_utc": "2026-12-11T06:07:08.765043+00:00",
+      "format": "short",
+      "topic_slug": "microsoft_fixed_1_300_flaws_but_left_your_email",
+      "headline": "Microsoft Fixed 1,300 Flaws But Left Your Email Exposed!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "BPLAhRzPOxE",
+      "instagram_media_id": "18121635092040856",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_09_meta_platforms_whatsapp_meta_platforms_wha",
+      "date_utc": "2026-12-11T13:03:50.047407+00:00",
+      "format": "short",
+      "topic_slug": "meta_zero_day_1_whatsapp_ad_leaks_your_live_ip_a",
+      "headline": "Meta Zero-Day: 1 WhatsApp Ad Leaks Your Live IP Address!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "WQXQJwxCc-8",
+      "instagram_media_id": "18113277398194281",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_11_ryanair_data_breach_at_payment_provider_im",
+      "date_utc": "2026-12-12T13:05:40.893164+00:00",
+      "format": "short",
+      "topic_slug": "500k_ryanair_flight_records_leaked_in_apexx_data",
+      "headline": "500k Ryanair Flight Records Leaked in APEXX Data Breach!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "gBX36uQ30HY",
+      "instagram_media_id": "17969514336213673",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_12_mobile_apps_are_on_the_front_line_of_finan",
+      "date_utc": "2026-12-13T06:18:25.601210+00:00",
+      "format": "short",
+      "topic_slug": "1_8_million_apps_scanned_by_ai_to_steal_bank_tok",
+      "headline": "1.8 Million Apps Scanned by AI to Steal Bank Tokens!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "XH2-rA6MVxo",
+      "instagram_media_id": "18123611399095176",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_13_5_qr_code_scams_that_drain_your_bank_account_in",
+      "date_utc": "2026-12-13T15:49:16.494309+00:00",
+      "format": "longform",
+      "topic_slug": "5_qr_code_scams_that_drain_your_bank_account_in",
+      "headline": "5 QR Code Scams That Drain Your Bank Account in Seconds",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "RJ1q0Kf5Lmk",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_02_lawmakers_probe_data_security_at_id_verifi",
+      "date_utc": "2026-12-14T07:43:23.958779+00:00",
+      "format": "short",
+      "topic_slug": "153m_driver_licenses_leaked_from_id_verification",
+      "headline": "153M Driver Licenses Leaked from ID Verification Firm!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "RyLnvFI8PxU",
+      "instagram_media_id": "18361100221170555",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_11_fl_studio_tells_users_please_update_to_fix",
+      "date_utc": "2026-12-15T12:24:58.985203+00:00",
+      "format": "short",
+      "topic_slug": "fl_studio_flaw_lets_hackers_hijack_pc_via_beat_f",
+      "headline": "FL Studio Flaw Lets Hackers Hijack PC via Beat Files!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "wTWnyqRikqU",
+      "instagram_media_id": "17890257819511683",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_14_microsoft_365_flaw_let_hackers_spoof_100_b",
+      "date_utc": "2026-12-16T12:16:20.369129+00:00",
+      "format": "short",
+      "topic_slug": "10_million_fake_emails_bypassed_microsoft_365_au",
+      "headline": "10 Million Fake Emails Bypassed Microsoft 365 Auth!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "x68PlCRJeWI",
+      "instagram_media_id": "18136290583704810",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_14_official_windows_mailbird_installer_compro",
+      "date_utc": "2026-12-17T12:13:59.705598+00:00",
+      "format": "short",
+      "topic_slug": "official_windows_mailbird_app_hacked_to_push_mal",
+      "headline": "Official Windows Mailbird App Hacked To Push Malware!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "kdWhIh_looE",
+      "instagram_media_id": "17910436434602402",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_18_fake_job_scams_5_whatsapp_traps_draining_bank_ac",
+      "date_utc": "2026-12-18T18:17:54.301858+00:00",
+      "format": "longform",
+      "topic_slug": "fake_job_scams_5_whatsapp_traps_draining_bank_ac",
+      "headline": "Fake Job Scams: 5 WhatsApp Traps Draining Bank Accounts",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "yPV9_aX6rIk",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_20_sim_swapping_5_traps_that_steal_your_phone_numbe",
+      "date_utc": "2026-12-20T17:56:36.411064+00:00",
+      "format": "longform",
+      "topic_slug": "sim_swapping_5_traps_that_steal_your_phone_numbe",
+      "headline": "SIM Swapping: 5 Traps That Steal Your Phone Number & Life Savings",
+      "archetype_or_structure": "LEGACY_LISTICLE",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat",
+        "browser_phish"
+      ],
+      "music_id": "forensic_synth",
+      "youtube_video_id": "zHVcwsH36pw",
+      "instagram_media_id": null,
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_22_insurance_giant_sompo_warns_of_breach_expo",
+      "date_utc": "2026-12-24T12:13:36.724025+00:00",
+      "format": "short",
+      "topic_slug": "27_6m_insurance_records_leaked_in_massive_vendor",
+      "headline": "27.6M Insurance Records Leaked in Massive Vendor Breach!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "cjIHS_UlApg",
+      "instagram_media_id": "18238367632326202",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_22_apple_ios_and_ipados_apple_ios_and_ipados",
+      "date_utc": "2026-12-25T12:14:36.150036+00:00",
+      "format": "short",
+      "topic_slug": "1_apple_backup_bug_lets_hackers_take_over_your_i",
+      "headline": "1 Apple Backup Bug Lets Hackers Take Over Your iPhone!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "hcpaM6WaD1Q",
+      "instagram_media_id": "18365625877168385",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_11_sanctioned_exchange_cryptomus_rebrands_emb",
+      "date_utc": "2026-12-26T12:14:06.004899+00:00",
+      "format": "short",
+      "topic_slug": "busted_7b_crypto_exchange_rebrands_to_dodge_sanc",
+      "headline": "Busted $7B Crypto Exchange Rebrands to Dodge Sanctions!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "T6VfYVTa7IM",
+      "instagram_media_id": "18117803630087725",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    },
+    {
+      "id": "2026_12_17_north_korean_tradertraitor_operated_fictit",
+      "date_utc": "2026-12-27T12:17:24.353266+00:00",
+      "format": "short",
+      "topic_slug": "1_north_korean_scam_fake_job_ad_stole_millions_i",
+      "headline": "1 North Korean Scam Fake Job Ad Stole Millions in Crypto!",
+      "archetype_or_structure": "LEGACY_SHORT",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "sms_chat"
+      ],
+      "music_id": "pulse_minimal",
+      "youtube_video_id": "d6ZLJw0IzRs",
+      "instagram_media_id": "17953686555383398",
+      "status": "published",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": null
+    }
+  ]
+}

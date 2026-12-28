@@ -57,10 +57,9 @@ def test_instagram_caption_and_guaranteed_release_cleanup_on_error(
     cap = build_instagram_caption(sample)
     assert sample["title"] in cap
     assert "Sources:" in cap
-    assert "@trapblockhq" in cap
-    assert "#trapblock" in cap
     assert "#shorts" not in cap.lower()
-    assert cap.count("#") <= 5
+    assert "subscribe to trapblock" not in cap.lower()
+    assert 3 <= cap.count("#") <= 5
     assert len(cap) <= 2200
 
     fake_mp4 = tmp_path / "reel.mp4"
@@ -154,7 +153,7 @@ def test_facebook_reels_caption_allowlist_and_three_phase_upload(
     sample = json.loads((REPO_ROOT / "fixtures/sample_delivery_scam.json").read_text(encoding="utf-8"))
     cap = facebook_upload.build_facebook_caption(sample)
     assert sample["title"] in cap
-    assert "Trap Block HQ" in cap
+    assert "Follow Trap Block HQ for 1 real scam" not in cap
     assert "Sources:" in cap
     assert "#trapblock" in cap
     assert "#shorts" not in cap.lower()

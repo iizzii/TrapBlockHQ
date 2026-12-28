@@ -235,14 +235,30 @@ def mix_episode_audio(
     voice_stem = np.column_stack((voice_mono, voice_mono))
     voice_rms = _active_rms(voice_stem)
 
-    # Load loopable BGM beds indexed by mood
+    # Load loopable BGM beds: prefer rotating episode music_id track when present,
+    # blended with mood beds so consecutive videos have distinct sonic identities.
+    music_id = str(episode.get("music_id") or "").strip().lower()
+    sfx_pack = str(episode.get("sfx_pack") or "tactile_ui").strip().lower()
+    primary_track: np.ndarray | None = None
+    if music_id and SAFE_TOKEN_RE.match(music_id):
+        track_file = _safe_audio_child(audio_bank_dir, f"bgm_track_{music_id}.wav")
+        if track_file.is_file():
+            clip, _ = _read_wav_float(track_file)
+            primary_track = _tile_stereo(clip / _active_rms(clip), total_samples)
+
     bgm_cache: dict[str, np.ndarray] = {}
     for mood in ("tense_pulse", "escalation_drive", "freeze_cut", "defense_resolve"):
         bgm_file = _safe_audio_child(audio_bank_dir, f"bgm_{mood}.wav")
         if bgm_file.is_file():
             clip, _ = _read_wav_float(bgm_file)
-            clip_rms = _active_rms(clip)
-            bgm_cache[mood] = _tile_stereo(clip / clip_rms, total_samples)
+            tiled = _tile_stereo(clip / _active_rms(clip), total_samples)
+            bgm_cache[mood] = (
+                (0.75 * primary_track + 0.25 * tiled)
+                if (primary_track is not None and mood in ("tense_pulse", "escalation_drive"))
+                else tiled
+            )
+        elif primary_track is not None:
+            bgm_cache[mood] = primary_track
 
     # Assemble dynamic multi-mood BGM bed with smooth crossfades + ducking/boost/mute envelope
     bgm_bed = np.zeros((total_samples, CHANNELS), dtype=np.float64)
@@ -380,6 +396,8 @@ def mix_episode_audio(
         "measured_lra": round(final_metrics["input_lra"], 2),
         "duck_db": duck_db,
         "boost_db": boost_db,
+        "music_id": music_id or "default",
+        "sfx_pack": sfx_pack,
         "record_scratch_mutes": record_scratch_mutes,
         "sfx_count": len(sfx_events),
         "sfx_events": sfx_events,

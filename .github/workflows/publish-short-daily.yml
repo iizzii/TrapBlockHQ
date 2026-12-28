@@ -1,0 +1,288 @@
+name: Publish Short & Reel Daily (TrapBlock)
+
+# Scheduled 100% by Cloudflare Worker `gh-actions-dispatcher` (daily 15:55-21:30 IST -> 12:00 UTC / 17:30 IST publishAt).
+# Zero GitHub Actions `on: schedule` crons to prevent drift or duplicate posting.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate, render & check all quality gates without uploading or committing publish_history.json"
+        required: false
+        default: false
+        type: boolean
+      topic_override:
+        description: "Optional topic override / editor hint (leave blank for automated consumer-first feed scoring)"
+        required: false
+        default: ""
+        type: string
+      archetype_override:
+        description: "Optional Shorts archetype override (SPOT_THE_RED_FLAG, POV_LIVE_SCAM, DUAL_VIEW_ANATOMY, DEFENSE_FIRST_HOOK, MYTH_VS_REALITY)"
+        required: false
+        default: ""
+        type: string
+      notify_telegram:
+        description: "Send rendered MP4 & upload summary to Telegram if secrets are configured"
+        required: false
+        default: true
+        type: boolean
+      offline_demo:
+        description: "Dry-run helper: use deterministic local storyboard instead of live Gemini API"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: trapblock-shorts
+  cancel-in-progress: false
+
+jobs:
+  publish-short-daily:
+    name: Daily Short & Reel Pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Daily idempotency & skip-date guard
+        id: guard
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import UTC, datetime, timedelta, timezone
+          from pathlib import Path
+
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          if os.environ.get("DRY_RUN", "false").lower() == "true":
+              print("PROCEED: dry_run=true (idempotency guard bypassed)")
+              out.open("a").write("should_run=true\n")
+              raise SystemExit(0)
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+          now_utc = datetime.now(tz=UTC)
+          today_ist = now_utc.astimezone(IST).strftime("%Y-%m-%d")
+          today_utc = now_utc.strftime("%Y-%m-%d")
+
+          brand_p = Path("config/brand.json")
+          if brand_p.is_file():
+              skip_dates = {
+                  str(d).strip()
+                  for d in (json.loads(brand_p.read_text(encoding="utf-8")).get("schedule") or {}).get("skip_auto_publish_dates_ist", [])
+                  if str(d).strip()
+              }
+              if today_ist in skip_dates:
+                  print(f"SKIP: auto-publish paused for {today_ist} IST via config/brand.json")
+                  out.open("a").write("should_run=false\n")
+                  raise SystemExit(0)
+
+          ledger_p = Path("state/publish_history.json")
+          entries = json.loads(ledger_p.read_text(encoding="utf-8")).get("entries", []) if ledger_p.is_file() else []
+          for e in entries:
+              if e.get("format") != "short" or e.get("status") == "dry_run":
+                  continue
+              raw = str(e.get("date_utc") or "").strip()
+              if not raw:
+                  continue
+              try:
+                  dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=UTC)
+              except ValueError:
+                  continue
+              if dt.astimezone(IST).strftime("%Y-%m-%d") == today_ist or dt.strftime("%Y-%m-%d") == today_utc:
+                  print(f"SKIP: daily Short already recorded for today ({e.get('id')}, status={e.get('status')}).")
+                  out.open("a").write("should_run=false\n")
+                  raise SystemExit(0)
+
+          print(f"PROCEED: daily Short due for {today_ist} IST.")
+          out.open("a").write("should_run=true\n")
+          PY
+
+      - name: Set up Python 3.11
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        if: steps.guard.outputs.should_run == 'true'
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Cache procedural CC0 audio bank (6 BGM tracks + SFX packs)
+        if: steps.guard.outputs.should_run == 'true'
+        id: cache-sfx
+        uses: actions/cache@v4
+        with:
+          path: |
+            assets/audio/*.wav
+            assets/audio/MANIFEST.json
+          key: sfx-bank-v2-${{ hashFiles('src/audio/generate_sfx_bank.py', 'src/director/themes.py', 'src/director/schema.py') }}
+
+      - name: Ensure procedural audio bank
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          if [ "${{ steps.cache-sfx.outputs.cache-hit }}" = "true" ]; then
+            python -m src.audio.generate_sfx_bank --output-dir assets/audio --verify-only
+          else
+            python -m src.audio.generate_sfx_bank --output-dir assets/audio --verify
+          fi
+
+      - name: Cache renderer node_modules
+        if: steps.guard.outputs.should_run == 'true'
+        id: cache-node-modules
+        uses: actions/cache@v4
+        with:
+          path: renderer/node_modules
+          key: renderer-node-v1-${{ runner.os }}-${{ hashFiles('renderer/package.json') }}
+
+      - name: Install Node renderer dependencies
+        if: steps.guard.outputs.should_run == 'true' && steps.cache-node-modules.outputs.cache-hit != 'true'
+        working-directory: renderer
+        run: npm install --no-audit --no-fund
+
+      - name: Cache Playwright Chromium browser
+        if: steps.guard.outputs.should_run == 'true'
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-v1-${{ runner.os }}-${{ hashFiles('renderer/package.json') }}
+
+      - name: Cache Kokoro ONNX int8 weights
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: models/kokoro
+          key: kokoro-onnx-v1.0-int8-${{ runner.os }}
+
+      - name: Cache faster-whisper base.en model
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: faster-whisper-base-en-v1-${{ runner.os }}
+
+      - name: Install Playwright Chromium, system libs, FFmpeg & espeak-ng
+        if: steps.guard.outputs.should_run == 'true'
+        working-directory: renderer
+        run: |
+          if [ "${{ steps.cache-playwright.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install chromium
+          fi
+          npx playwright install-deps chromium
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v espeak-ng >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+          fi
+
+      - name: Compute anti-repetition plan & jitter-proof publishAt UTC slot
+        if: steps.guard.outputs.should_run == 'true'
+        id: plan
+        env:
+          ARCHETYPE_OVERRIDE: ${{ inputs.archetype_override || '' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from src.publish.schedule import compute_publish_at, format_rfc3339_utc
+          from src.state.ledger import load_ledger, select_next_generation_plan
+
+          entries = load_ledger(Path("state/publish_history.json"))
+          plan = select_next_generation_plan(
+              "short",
+              entries,
+              seed_key=os.environ.get("GITHUB_RUN_ID", "daily"),
+              archetype_override=os.environ.get("ARCHETYPE_OVERRIDE") or None,
+          )
+          publish_at = format_rfc3339_utc(compute_publish_at("short"))
+          Path("out").mkdir(parents=True, exist_ok=True)
+          Path("out/short_plan.json").write_text(json.dumps({**plan, "publish_at_utc": publish_at}, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"publish_at_utc={publish_at}\n")
+              fh.write(f"archetype={plan['archetype_or_structure']}\n")
+              fh.write(f"theme_id={plan['theme_id']}\n")
+              fh.write(f"music_id={plan['music_id']}\n")
+          print(f"Plan: archetype={plan['archetype_or_structure']} theme={plan['theme_id']} music={plan['music_id']} publishAt={publish_at}")
+          PY
+
+      - name: Run daily Short pipeline (Ingest -> Script -> Quality Gates -> Render -> Scheduled Publish)
+        if: steps.guard.outputs.should_run == 'true'
+        id: pipeline
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          OFFLINE_DEMO: ${{ inputs.offline_demo || false }}
+          TOPIC_OVERRIDE: ${{ inputs.topic_override || '' }}
+          ARCHETYPE_OVERRIDE: ${{ steps.plan.outputs.archetype }}
+          PUBLISH_AT_UTC: ${{ steps.plan.outputs.publish_at_utc }}
+          NOTIFY_TELEGRAM: ${{ inputs.notify_telegram != false }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY1: ${{ secrets.GEMINI_API_KEY1 }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          IZAZ246_GEM_API_KEY: ${{ secrets.IZAZ246_GEM_API_KEY }}
+          DEVIZZIE_GEM_API_KEY: ${{ secrets.DEVIZZIE_GEM_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_BUSINESS_ACCOUNT_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ARGS=(--format short --out-dir out/daily_short --render --publish-at "$PUBLISH_AT_UTC" --report-out out/daily_short/report.json)
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          else
+            ARGS+=(--publish)
+          fi
+          if [ "$OFFLINE_DEMO" = "true" ]; then
+            ARGS+=(--offline-demo)
+          fi
+          if [ "$NOTIFY_TELEGRAM" = "true" ]; then
+            ARGS+=(--notify-telegram)
+          fi
+          if [ -n "$TOPIC_OVERRIDE" ]; then
+            ARGS+=(--topic "$TOPIC_OVERRIDE")
+          fi
+          if [ -n "$ARCHETYPE_OVERRIDE" ]; then
+            ARGS+=(--archetype "$ARCHETYPE_OVERRIDE")
+          fi
+          python run_pipeline.py "${ARGS[@]}"
+
+      - name: Upload dry-run / daily artifacts
+        if: always() && steps.guard.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-short-${{ github.run_id }}
+          path: out/daily_short/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Commit updated state/publish_history.json on live runs
+        if: ${{ inputs.dry_run != true && steps.guard.outputs.should_run == 'true' }}
+        run: |
+          git add state/publish_history.json data/published_history.json
+          if [ -d published ]; then
+            git add published/
+          fi
+          if git diff --cached --quiet; then
+            echo "No ledger changes to commit."
+            exit 0
+          fi
+          git config user.name "TrapBlock Bot"
+          git config user.email "trapblock-bot@users.noreply.github.com"
+          git commit -m "chore(ledger): record daily Short (${{ steps.plan.outputs.publish_at_utc }}) [skip ci]"
+          git pull --rebase origin main
+          git push origin main

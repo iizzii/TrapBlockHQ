@@ -917,7 +917,7 @@
               "graphic": {
                 "type": "phone",
                 "kicker": "RED FLAG: FOREIGN NUMBER",
-                "title": "Official USPS alerts use 28777 — never +44 consumer numbers",
+                "title": "Official USPS alerts use 28777 \u2014 never +44 consumer numbers",
                 "body": "USPS Alert: Your parcel cannot be delivered due to an incomplete street address. Pay $0.30 fee:",
                 "highlight": null,
                 "stamp": "Today 10:14 AM",
@@ -1666,7 +1666,7 @@
               "graphic": {
                 "type": "phone",
                 "kicker": "RED FLAG: FAKE .TOP DOMAIN",
-                "title": "Real toll agencies use .gov — never hyphenated .top sites",
+                "title": "Real toll agencies use .gov \u2014 never hyphenated .top sites",
                 "body": "Pay $11.69 immediately to prevent license suspension and a $50 penalty.",
                 "highlight": null,
                 "stamp": null,
@@ -2508,7 +2508,7 @@
                 "type": "phone",
                 "kicker": null,
                 "title": "Report Junk & Block Sender",
-                "body": "Forwarded scam from parcel.alert882@icloud.com — Reported as Junk to Apple & carrier filters.",
+                "body": "Forwarded scam from parcel.alert882@icloud.com \u2014 Reported as Junk to Apple & carrier filters.",
                 "highlight": null,
                 "stamp": "Today 2:20 PM",
                 "source": null,
@@ -3195,7 +3195,7 @@
               "sfx": "record_scratch"
             },
             {
-              "narration_text": "The message clearly displays a twelve-hundred-dollar purchase at Target—not a dollar-fifty shipping fee.",
+              "narration_text": "The message clearly displays a twelve-hundred-dollar purchase at Target\u2014not a dollar-fifty shipping fee.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -3910,7 +3910,7 @@
               "sfx": "record_scratch"
             },
             {
-              "narration_text": "The SMS text explicitly states it's for adding your card to Apple Pay—while you're sitting on a third-party website.",
+              "narration_text": "The SMS text explicitly states it's for adding your card to Apple Pay\u2014while you're sitting on a third-party website.",
               "hold_sec": 0.0,
               "beat_label": null,
               "graphic": null,
@@ -4131,7 +4131,7 @@
                 "title": "Zero-Trust SMS Rule",
                 "body": "Urgent Notice: Pay your $5.99 toll or package fee now to avoid penalties:",
                 "highlight": null,
-                "stamp": "Today 9:41 AM",
+                "stamp": "Today 2:38 PM",
                 "source": null,
                 "count_to": null,
                 "prefix": "",
@@ -4324,7 +4324,7 @@
                 "type": "phone",
                 "kicker": null,
                 "title": "Short-Lived Throwaway Domains",
-                "body": "Scammers spin up fresh domains every day — forwarding to 7726 shuts down the sender.",
+                "body": "Scammers spin up fresh domains every day \u2014 forwarding to 7726 shuts down the sender.",
                 "highlight": null,
                 "stamp": null,
                 "source": null,
@@ -4585,7 +4585,7 @@
                 "type": "phone",
                 "kicker": null,
                 "title": "Protected: Forwarded to 7726",
-                "body": "Reported scam link to 7726 (SPAM) — carrier filter updated and sender blocked.",
+                "body": "Reported scam link to 7726 (SPAM) \u2014 carrier filter updated and sender blocked.",
                 "highlight": null,
                 "stamp": "Now",
                 "source": null,

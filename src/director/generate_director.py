@@ -23,6 +23,16 @@ from typing import Any
 from pydantic import ValidationError
 
 from src.audio.pronunciation import PronunciationSanitizer
+from src.audio.tts_guard import extract_narration_text, strip_stage_directions
+from src.director.archetypes import (
+    ARCHETYPE_SPECS,
+    OUTRO_INSTRUCTIONS,
+    OutroStyle,
+    ShortArchetype,
+    pick_next_archetype,
+    pick_next_outro_style,
+)
+from src.director.layout_guard import CompositionMode, auto_reframe_shot, validate_storyboard_layout
 from src.director.schema import (
     ActorAnim,
     ActorRole,
@@ -30,6 +40,7 @@ from src.director.schema import (
     AuthorityPersona,
     BeatId,
     CameraMove,
+    DeviceUIType,
     EpisodeDirector,
     FaceExpression,
     MusicMood,
@@ -44,6 +55,7 @@ from src.director.schema import (
     VictimPersona,
 )
 from src.director.style import ATTACKER_POOL_IDS, apply_brand_style, style_qa_report
+from src.director.themes import get_theme, pick_next_music_id, pick_next_sfx_pack, pick_next_theme
 from src.gemini_keys import get_gemini_api_keys, is_quota_exhausted_error, redact_secrets
 from src.ingest.feeds import strip_tracking_params
 
@@ -52,25 +64,17 @@ DIRECTOR_FAILOVER_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
     "gemini-3.5-flash",
 )
-# Calibrated for Kokoro am_michael @ 1.16x with 0.02s continuation gaps (~120 raw words ≈ 44-46s)
-MIN_RAW_WORDS = 95
+# Calibrated for Kokoro am_michael @ 1.12x (target 28-38s Shorts -> ~75-112 raw words; hard upper bound 142)
+MIN_RAW_WORDS = 68
 MAX_RAW_WORDS = 142
 MAX_SPOKEN_WORDS = 162
-MIN_DISTINCT_SETS = 5
-MAX_GIANT_PHONE_SHOTS = 6
+MIN_DISTINCT_SETS = 4
+MAX_GIANT_PHONE_SHOTS = 14
 RECENT_EPISODES_WINDOW = 4
 
-# Rotating narrative formats so consecutive Shorts never feel like the same video.
-STORY_FORMATS: tuple[str, ...] = (
-    "POV THRILLER: second-person present tense ('You tap the link...'), the viewer IS the victim.",
-    "SCAMMER'S PLAYBOOK: the attacker's cold step-by-step plan narrated in second person about the victim "
-    "('First, they text you... then they wait...'), flipped at the twist into how YOU beat it.",
-    "COUNTDOWN: a ticking clock frames the story ('You have 60 seconds before your account is gone'), "
-    "each beat burns time, the twist stops the clock.",
-    "SPOT THE RED FLAG: challenge the viewer up front ('One detail gives this scam away - find it'), "
-    "show the trap, freeze on the red flag, reveal it.",
-    "CASE FILE: a fast investigator-style retelling of the real case with hard numbers, "
-    "cutting between the victim, the attacker and the people who caught on.",
+# Rotating narrative formats mapped to Pillar 2 Shorts Storytelling Archetypes
+STORY_FORMATS: tuple[str, ...] = tuple(
+    f"{spec.id.value}: {spec.hook_rule} | {spec.beat_outline}" for spec in ARCHETYPE_SPECS.values()
 )
 
 WEAK_HOOK_PREFIXES: tuple[str, ...] = (
@@ -82,6 +86,12 @@ WEAK_HOOK_PREFIXES: tuple[str, ...] = (
     "welcome back",
     "have you ever wondered",
     "breaking news",
+    "hackers deployed",
+    "a new report reveals",
+    "a new report",
+    "security researchers discovered",
+    "researchers discovered",
+    "cybercriminals have",
 )
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 _URL_STRIP_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
@@ -126,6 +136,12 @@ CORPORATE_JARGON_PHRASES: tuple[str, ...] = (
     "malicious actor",
     "unauthorized third party",
     "exfiltrat",
+    "discontinue unpatched backups",
+    "verify domains through independent channels",
+    "remediate",
+    "mitigate",
+    "cyber hygiene",
+    "malicious payload delivery",
 )
 KNOWN_CONSUMER_BRANDS: tuple[str, ...] = (
     "Meta",
@@ -261,24 +277,38 @@ def _build_director_prompt(
     recent_top_sets: list[str],
     feedback_errors: list[str] | None = None,
     recent_history: dict[str, Any] | None = None,
+    archetype: ShortArchetype | None = None,
+    theme_id: str | None = None,
+    music_id: str | None = None,
+    sfx_pack: str | None = None,
+    outro_style: OutroStyle | None = None,
+    companion_longform: dict[str, Any] | None = None,
 ) -> str:
+    chosen_arch = ARCHETYPE_SPECS[archetype] if archetype else pick_next_archetype([], seed_key=episode_id)
+    chosen_outro = outro_style or pick_next_outro_style([], seed_key=episode_id)
+    chosen_theme = theme_id or pick_next_theme([], seed_key=episode_id)["theme_id"]
+    chosen_music = music_id or pick_next_music_id([], seed_key=episode_id)
+    chosen_sfx_pack = sfx_pack or pick_next_sfx_pack([], seed_key=episode_id)
+
     enum_block = (
         f"- set_id ({len(SetId)} exact values): {[e.value for e in SetId]}\n"
+        f"- composition_mode (3 exact values — Pillar 1 screen-first hierarchy): {[e.value for e in CompositionMode]}\n"
+        f"- ui_type (6 context-matched device mockups): {[e.value for e in DeviceUIType]}\n"
         f"- camera_move (7 exact values): {[e.value for e in CameraMove]}\n"
         f"- beat (5 exact values): {[e.value for e in BeatId]}\n"
-        f"- actor.role ({len(ActorRole)} exact values; 'host' = the locked channel anchor, ONLY alone in set 'host_studio'): {[e.value for e in ActorRole]}\n"
+        f"- actor.role ({len(ActorRole)} exact values): {[e.value for e in ActorRole]}\n"
         f"- actor.slot (3 exact values, UNIQUE per shot): {[e.value for e in ActorSlot]}\n"
-        f"- actor.face ({len(FaceExpression)} exact values; 'alert', 'explaining', 'warning', 'confident' are the HOST's presenter states): {[e.value for e in FaceExpression]}\n"
-        f"- actor.anim ({len(ActorAnim)} exact values; 'presenting' = the host gesturing at the floating phone): {[e.value for e in ActorAnim]}\n"
+        f"- actor.face ({len(FaceExpression)} exact values): {[e.value for e in FaceExpression]}\n"
+        f"- actor.anim ({len(ActorAnim)} exact values): {[e.value for e in ActorAnim]}\n"
         '- actor.accessory (optional, usually omit): ["none", "hoodie", "glasses", "cap", "badge", "headset"] or null\n'
         f"- victim_persona: {[e.value for e in VictimPersona]}\n"
-        f"- scammer_persona (pick ONE of the 4 black-and-red brand attacker archetypes): {list(ATTACKER_POOL_IDS)}\n"
+        f"- scammer_persona (pick ONE of the 4 brand attacker archetypes): {list(ATTACKER_POOL_IDS)}\n"
         f"- authority_persona: {[e.value for e in AuthorityPersona]}\n"
-        f"- screen_ui.type (11 exact values): {[e.value for e in ScreenUIType]}\n"
-        f"- phone_ui.template ({len(PhoneUITemplate)} exact values): {[e.value for e in PhoneUITemplate]}; "
+        f"- screen_ui.type: {[e.value for e in ScreenUIType]}\n"
+        f"- phone_ui.template: {[e.value for e in PhoneUITemplate]}; "
         f"phone_ui.mode: {[e.value for e in PhoneUIMode]}; phone_ui.flag: ['sender', 'url', 'amount', 'body'] or null\n"
-        f"- props (0-4 items from 8 exact values): {[e.value for e in PropId]}\n"
-        f"- sfx (10 exact values): {[e.value for e in SfxId]}\n"
+        f"- props (0-4 items): {[e.value for e in PropId]}\n"
+        f"- sfx (10 exact values — NEVER put sfx tokens inside narration_text!): {[e.value for e in SfxId]}\n"
         f"- music_mood (4 exact values): {[e.value for e in MusicMood]}\n"
     )
 
@@ -286,23 +316,23 @@ def _build_director_prompt(
     if avoid_opening_set:
         variety_note = (
             f"\nANTI-REPETITION RULE: The previous episode opened on set_id='{avoid_opening_set}' "
-            f"(heavy sets: {recent_top_sets}). Choose a DIFFERENT opening set_id for Shot 1!\n"
+            f"(heavy sets: {recent_top_sets}). Vary your visual framing and sets.\n"
         )
     if recent_history:
         overused = recent_history.get("overused_sets") or []
         fresh = recent_history.get("fresh_sets") or []
-        personas = recent_history.get("recent_personas") or {}
         if overused:
-            variety_note += (
-                f"- OVERUSED LATELY (viewers are bored of them): {overused}. Use each of these AT MOST 2 shots, "
-                "and only if the story truly happens there.\n"
-            )
+            variety_note += f"- OVERUSED LATELY: {overused}. Minimize reuse unless essential.\n"
         if fresh:
-            variety_note += f"- FRESH SETS not seen recently (prefer them when they fit the story): {fresh}.\n"
-        if any(personas.values()):
-            variety_note += (
-                f"- RECENTLY CAST personas {personas}: if the facts allow, cast a DIFFERENT victim/scammer type this time.\n"
-            )
+            variety_note += f"- FRESH SETS available: {fresh}.\n"
+
+    companion_note = ""
+    if companion_longform and companion_longform.get("youtube_video_id"):
+        companion_note = (
+            f"\nCOMPANION FUNNEL ANGLE: Cover a fresh standalone sub-angle connected to our recent deep dive "
+            f"'{companion_longform.get('headline', '')}' (full episode ID: {companion_longform['youtube_video_id']}). "
+            "Write a completely fresh standalone hook and script — never recycle lines.\n"
+        )
 
     retry_block = ""
     if feedback_errors:
@@ -321,163 +351,79 @@ def _build_director_prompt(
     brand_rule = ""
     if required_brands:
         brand_rule = (
-            f"- MANDATORY REAL BRAND NAMES: Say the REAL names viewers recognize out loud — {required_brands}! "
-            "Name at least one in Shot 1 or Shot 2 AND name the real brand/site in your defense beat. "
-            "NEVER hide behind vague generic words like 'ad utilities', 'official app stores', or 'verified vendor sites'!\n"
+            f"- MANDATORY REAL BRAND NAMES: Name the recognizable consumer brands out loud — {required_brands}! "
+            "Say at least one in Shots 1-3 and name the real app/setting in the defense beat.\n"
         )
 
     return (
-        "You are the showrunner and visual director for TrapBlock — a high-retention, viral "
-        "blocky 3D (Roblox/low-poly) storytelling Shorts channel ('Real scams. Exposed in 45 seconds.').\n"
+        "You are the showrunner and visual director for TrapBlock — a screen-first, high-retention "
+        "consumer cybersecurity Shorts & Reels channel.\n"
         "NEVER write Three.js, JavaScript, HTML, or CSS code. Output ONLY ONE strict JSON object.\n\n"
-        "=== MANDATORY COMPLIANCE & POLICY RULES ===\n"
-        "- Frame strictly as a dramatized real-world consumer security story & educational warning.\n"
-        "- NEVER give personalized financial, investment, legal, or medical advice.\n"
-        "- Stay strictly faithful to facts in the verified source below — never invent fake agencies, fake stats, or 'dark web' clichés if the article doesn't say that.\n"
-        "- Title (SEO & CTR): MAX 58 characters, punchy curiosity gap combining a specific number + real brand conflict + high-stakes outcome "
-        "(e.g. '19 Fake Meta Apps Bypassed Apple & Stole 2FA Logins!'). NO '#Shorts', NO '(+4)' spam, NO URLs, NO 'News246'/'News247'.\n"
-        "- Description (YouTube & Instagram Search SEO, 350-780 chars, ZERO URLs): "
-        "Open with 1 urgent hook line naming the real brand/platform, then a short 3-step numbered breakdown ('How it worked: 1.. 2.. 3..') "
-        "using plain natural search keywords viewers actually type, then 1 concrete 'How to stay safe:' sentence, "
-        f"and end with plain-text 'Sources: {source_name}'. "
-        "ZERO URLs (no http://, https://, www., ?at_medium, or tracking params) in description or narration!\n"
-        "- Pinned comment (reply velocity): 1 sharp, polarizing binary debate question viewers can answer in 1 word "
-        "(e.g. 'Should Apple refund hacked accounts when fake ads rank #1? Yes or No').\n"
-        "- Tags (12-15 lowercase search queries, NO '#Shorts'): order MOST specific first (exact brand/scam query, attack type, device/platform) "
-        "down to broad niche ('cybersecurity', 'scam alert', 'online safety', 'hacking explained', 'trapblock').\n"
-        "- ZERO META JARGON ON SCREEN OR IN AUDIO: NEVER write 'LOOP WARNING', 'APP REVIEW LOOP', 'SEAMLESS LOOP', "
-        "'LOOP BRIDGE', 'PATTERN INTERRUPT', 'HOOK VISUAL', 'BEAT 1..5', 'INSERT TEXT', 'CTA HERE', TODO, or FIXME "
-        "inside screen_ui, hud_label, or narration_text! Even Shot N (loop_ending) MUST display realistic in-story UI.\n\n"
-        "=== PLAIN HUMAN VOICE & VIRAL MICRO-THRILLER RULES (NO CORPORATE JARGON!) ===\n"
+        "=== PILLAR 0: STRICT TTS HYGIENE & REAL PAYLOADS (CRITICAL) ===\n"
+        "- narration_text MUST contain ONLY clean spoken English words! NEVER put 'sfx', 'text:', '[...]', "
+        "'{...}', '<...>', or sound-cue tokens (like phone_buzz, pop_msg, whoosh) inside narration_text.\n"
+        "- EVERY device screen MUST contain real, topic-specific payload text, domains, settings, or terminal lines. "
+        "NEVER use generic lockscreens, stock Apple clocks, or recycled fake session tokens.\n\n"
+        "=== PILLAR 1: SCREEN-FIRST VISUAL HIERARCHY (80% SCREEN HERO / 20% CHARACTER) ===\n"
+        "- ZERO OCCLUSION: NEVER place any 3D character in front of, overlapping, or obstructing a phone/laptop screen. "
+        "NEVER place a readable phone screen behind a character.\n"
+        "- SCREEN_FULL_HERO (MINIMUM 65-75% of total runtime): actors=[] ALWAYS, with active topic-specific phone_ui or screen_ui "
+        "filling 75-85% of the mobile safe viewport (animated zoom, spotlight dim, highlight boxes on the real red flag).\n"
+        "- SPLIT_STACK_VERTICAL (optional): top 70% crisp device UI, bottom 30% non-overlapping corner character badge (max 1 actor).\n"
+        "- CHARACTER_CUTAWAY (MAX 20% of total duration, STRICTLY <= 2.5s per cut): brief reaction/transition ONLY with "
+        "screen_ui=null and phone_ui=null.\n"
+        "- Do NOT force the white-suit host onto the ending — end on the clearest visual fix or screen payoff!\n\n"
+        "=== PILLAR 2: STORYTELLING ARCHETYPE & CONTEXT-MATCHED UI ===\n"
+        f"- ASSIGNED ARCHETYPE: {chosen_arch.id.value} ({chosen_arch.label})\n"
+        f"  Hook Rule: {chosen_arch.hook_rule}\n"
+        f"  Beat Arc: {chosen_arch.beat_outline}\n"
+        f"  Visual Direction: {chosen_arch.visual_direction}\n"
+        f"  Preferred ui_type values: {list(chosen_arch.preferred_ui_types)}\n"
+        f"- ASSIGNED THEME / AUDIO: theme_id='{chosen_theme}', music_id='{chosen_music}', sfx_pack='{chosen_sfx_pack}'.\n"
+        f"- ASSIGNED OUTRO MECHANIC ({chosen_outro.value}): {OUTRO_INSTRUCTIONS[chosen_outro]}\n"
+        "- DO NOT use the tired 'Freeze!' + record_scratch cliché at second 31.\n"
+        "- CONTEXT-MATCHED ui_type (STRICT): Match ui_type to the ACTUAL exploit:\n"
+        "  * sms_chat -> iMessage / Android SMS / WhatsApp phishing\n"
+        "  * browser_phish -> mobile/desktop browser with zoomed typosquatted URL bar + fake login/checkout\n"
+        "  * os_settings -> iOS/Android Settings menus, toggles, update alerts, permission prompts (NEVER put OS settings in SMS/CVV bubbles!)\n"
+        "  * app_store_clone -> App Store / Play Store listing highlighting Sponsored fake ad & developer mismatch\n"
+        "  * terminal_code -> dark CLI / Git repo / SQLite / API leak with syntax-highlighted malicious line in payload_lines\n"
+        "  * bank_wallet_alert -> realistic transfer alert / card freeze / wallet approval notification\n\n"
+        "=== PILLAR 3: VIRAL RETENTION, GRADE-6 VOICE & NON-TEMPLATED METADATA ===\n"
         f"{brand_rule}"
-        "- Write like a friend warning you at 8th-grade spoken English — NEVER a corporate SOC memo or compliance report!\n"
-        "- BANNED CORPORATE JARGON (NEVER use these phrases in narration): 'ad utilities', 'sponsored search result', "
-        "'confidential account login', 'webview container', 'malicious webview', 'verified vendor site', "
-        "'automated store review', 'browser storage', 'business analytics tool', 'threat actor', 'malicious actor', "
-        "'unauthorized third party', 'exfiltrate' / 'exfiltrated'.\n"
-        "- Use concrete human translations instead:\n"
-        "    BAD: 'embedded malicious webview container'  -> GOOD: 'a fake login screen hidden inside the app'\n"
-        "    BAD: 'ad utilities'                          -> GOOD: 'Meta Ads Manager'\n"
-        "    BAD: 'verified vendor sites'                 -> GOOD: 'the real Meta website'\n"
-        "    BAD: 'confidential account login details'    -> GOOD: 'your Facebook password'\n"
-        "    BAD: 'automated store reviews'               -> GOOD: 'Apple's app review'\n"
-        "- Write in gripping PRESENT TENSE, mostly second person, following the NARRATIVE FORMAT below. Check singular/plural grammar "
-        "('session cookies... send them', NOT 'cookie... sends them').\n"
-        f"- NARRATIVE FORMAT FOR THIS EPISODE (rotates every video so the channel never feels samey): {pick_story_format(episode_id)}\n"
-        "- NO CODE TOKENS IN SPOKEN AUDIO: Never put raw snake_case variable names like 'c_user', 'datr', or 'xs' in "
-        "narration_text (keep them visually on screen_ui only; speak plain English like 'hidden login tokens' or 'session cookies').\n"
-        "- CONNECT CLAUSES ACROSS CUTS: Do NOT write 16 standalone choppy sentences! Chain 2–3 visual cuts into one smooth "
-        "conversational sentence using bridges like 'and', 'while', 'until', 'without even checking' (omit trailing '.', '!', '?' "
-        "on continuation shots so our audio engine stitches them with a 20ms gap instead of robotic stops).\n"
-        "- Use sharp rhetorical questions ('?') and punchy exclamations ('!') on twists and warnings.\n"
-        "- ALWAYS USE NATURAL CONTRACTIONS like a real person talking: \"Let's\", \"don't\", \"it's\", \"you're\", \"they've\", "
-        "\"here's\", \"can't\". NEVER write stiff uncontracted phrasing such as 'Let us', 'do not', 'it is', 'you are'.\n\n"
-        "=== MANDATORY 5-BEAT PACING BLUEPRINT (TARGET 40-47 SECONDS TOTAL!) ===\n"
-        "- Generate 16 to 19 shots (sequential shot_id 1..N). Each shot duration_sec between 1.5 and 2.8.\n"
-        "- STRICT WORD COUNT BUDGET: 112 to 132 TOTAL words across ALL shots combined (6 to 8 punchy words per shot!). "
-        "DO NOT EXCEED 138 total words — our narrator speaks ~2.7 words/second so >142 words risks breaking the 58s Shorts limit!\n"
-        "- Use AT LEAST 6 DISTINCT set_id values across the episode.\n"
-        "  1. Beat 1 — hook (Shot 1): Thumb-stopping concrete stakes naming the real brand/number right away "
-        "(e.g. '19 fake Meta apps just hit the App Store!'). Visual MUST be high-stakes conflict: open on "
-        "set_id='host_studio' (the host presenting the fake text/alert on a phone_ui), "
-        "set_id='giant_phone_ui' (showing the fake app/text/alert immediately!) OR a dark dramatic set "
-        "('hacker_den', 'bank_vault', 'server_rack_room', 'front_door_delivery', 'living_room_night', 'atm_street'). "
-        "NEVER open Shot 1 on the plain bright 'office_hr_desk' with screen_ui=null! "
-        "NEVER start with 'Today we...', 'According to...', 'In this video...', 'Hey guys...', or 'Breaking news'.\n"
-        "  2. Beat 2 — setup (Shots 2-5): Put the viewer in the victim's shoes searching, scrolling, tapping.\n"
-        "  3. Beat 3 — escalation (Shots 6-12): Reveal the hidden trap in plain English — spoofed pages, fake app listings, "
-        "stolen cookies/tokens, password theft, or draining balances — with exact story-matched screen_ui. "
-        "Include at least one 'bass_drop' sfx climax!\n"
-        "  4. Beat 4 — twist_defense (Shots 13-17): MUST include one shot with sfx='record_scratch', "
-        "camera_move='freeze_frame', music_mood='freeze_cut' (e.g. 'Freeze! Check that seller name.'). "
-        "Highlight the 1 exact red flag (highlight_red_text) and give 1 concrete 10-second fix naming the real site/app (music_mood='defense_resolve').\n"
-        "  5. Beat 5 — loop_ending (Final Shot): a CLEAN, COMPLETE closing sentence delivered by the host in "
-        "set_id='host_studio' (e.g. 'Check the sender before you tap, every single time.'). It MUST end with '.', '!' or '?' "
-        "and NEVER trail off on a conjunction like 'because', 'so', 'and', 'but' or 'when' — our audio engine adds a "
-        "0.4s tail and the video must end on a finished thought. NEVER REPEAT Shot 1's opening sentence "
-        "inside the final shot — YouTube Shorts & Reels auto-loop will supply Shot 1 automatically! "
-        "Include a 1-line debate question in 'pinned_comment'.\n\n"
-        "=== SEMANTIC SCREEN_UI TEMPLATE RULES (MATCH THE STORY — NEVER FORCE WRONG TEMPLATES!) ===\n"
-        "- 'app_store_listing': Fake or real App Store / Google Play listings, sponsored search ads, sketchy seller names, "
-        "clone apps (set badge_text like 'SPONSORED AD', 'FAKE DEVELOPER', or '19 CLONE APPS'). Keep 'body' concise (<= 38 chars, exact app name). "
-        "IMPORTANT: Put a realistic fake developer/publisher name in highlight_red_text (e.g. 'AdToolz Dev LLC', 'Unknown Studio') — "
-        "NEVER status slogans like '19 FAKE APPS DETECTED' or 'SPONSORED FAKE RESULT' (because the card renders 'Publisher: <highlight_red_text>')!\n"
-        "- 'cookie_hijack': Stolen session cookies/tokens (e.g. c_user, xs, OAuth token, API key, silent account takeover). "
-        "NEVER use 'crypto_drain' with fake $1->$0 numbers for cookie or account theft!\n"
-        "- 'safe_verified_site': Official, legitimate, or safe defense URLs (renders green padlock + OFFICIAL SITE). "
-        "NEVER use 'phishing_url' on a real official website!\n"
-        "- 'alert_report': Takedown updates, vendor security alerts, app removal notices, breach reports, status bulletins.\n"
-        "- 'otp_alert': ONLY for actual 4–8 digit numeric one-time verification codes (put the digits in highlight_red_text, "
-        "e.g. '482910'). NEVER put words like 'REMOVAL' or 'ALERT' inside otp_alert!\n"
-        "- 'crypto_drain': ONLY when real crypto/wallet funds >= $10 are stolen (set real numeric amount_start >= 10 & amount_end).\n"
-        "- 'bank_balance': ONLY when real fiat bank/card money >= $10 is charged or drained.\n"
-        "- 'phishing_url': ONLY fake, spoofed, lookalike, or malicious web pages / webviews.\n"
-        "- 'sms' / 'whatsapp' / 'caller_id': Text messages, chat lures, or spoofed incoming calls.\n"
-        "- Always set screen_ui.badge_text (<= 28 chars) to a crisp story-accurate pill label when helpful.\n"
-        "- Keep URLs concise in screen_ui (e.g. 'facebook.com/business/tools', NO 'https://').\n\n"
-        "=== 3D BLOCKING, STORY-ACCURATE SETS & CASTING RULES ===\n"
-        "- CASTING (top-level keys): set victim_persona, scammer_persona and authority_persona to match WHO this story "
-        "really hits and HOW the attacker poses (e.g. senior for grandparent/voice-clone calls, gamer or teen for Roblox/"
-        "Steam/Discord/Fortnite, office_worker for work email/HR/payroll, shop_owner for merchant/POS fraud, parent for "
-        "school/kids lures, student for loans/jobs). For scammer_persona pick the brand attacker archetype by THREAT "
-        "CATEGORY: phishing_ninja (SMS/email phishing, fake links, credential harvesting), sim_box_operator (smishing "
-        "blasts, fake toll/postal texts, SIM-box farms), otp_interceptor (MFA/OTP proxy bypass, session hijacking, "
-        "zero-day exploits), syndicate_boss (organized fraud rings, mobile wallet hijacks, enterprise breaches). "
-        "All attackers render in matte black + crimson red; never give a scammer actor a color_hex or accessory.\n"
-        "- ACCESSORIES: usually OMIT actor.accessory (the renderer casts a unique outfit per episode). If you do set one "
-        "(e.g. 'headset' for a call-center scammer), keep it IDENTICAL for that role on every shot - never flip to 'none'.\n"
-        "- PICK SETS THAT MATCH THE STORY: gamer_bedroom (teen/gamer room, RGB PC & console), checkout_counter (store "
-        "checkout, gift-card rack, card reader), parking_lot_qr (street pay station with a QR sticker), cyber_ops_center "
-        "(investigators, bank fraud team or security analysts at a wall of screens), front_door_delivery (parcels), "
-        "split_screen_call (two people on a call), cafe_wifi (public Wi-Fi), atm_street (cards/ATMs), bank_vault (bank money), "
-        "crypto_tunnel (crypto), office_hr_desk (work email/HR), courtroom_jail (ONLY if the source reports charges/arrest).\n"
-        "- giant_phone_ui is powerful but overused: use it for AT MOST 4 shots; show other screens on in-set monitors/phones.\n"
-        "- ENDINGS: never default to a police arrest. Only show courtroom_jail/authority arrests if the source reports one; "
-        "otherwise end on the defense action (cyber_ops_center, safe_verified_site, the victim locking things down).\n"
-        "- VILLAIN EXPRESSION LOCK: For actor.role='scammer', ONLY use face='evil_grin' or 'smug' (or 'shocked' when busted in jail). NEVER 'calm'!\n"
-        "- NO UNRELATED CALL / WI-FI TEMPLATES: ONLY use set_id='split_screen_call' or anim='answering_call' if the story actually involves a PHONE CALL! "
-        "ONLY use props=['wifi_waves'] if the story actually involves public Wi-Fi hacking!\n"
-        "- PROP ACCURACY: Save 'lock_icon' for safe/verified/defense shots ONLY — use 'warning_stamp' or 'red_arrow' on fake/scam shots!\n"
-        "- NO 'phone_close_up' WITHOUT 'screen_ui': Only use camera_move='phone_close_up' when screen_ui is non-null!\n"
-        "- CLEAN PHONE FRAMING: On set_id='giant_phone_ui' shots, ALWAYS set actors=[] and use 0 or 1 prop. Never clutter phone screens.\n"
-        "- DYNAMIC CAMERA VARIETY: Alternate camera_move across consecutive shots (orbit_reveal, whip_pan, "
-        "dramatic_zoom, phone_close_up, shake_impact) — avoid back-to-back 'static' shots.\n"
-        f"{variety_note}\n"
-        "=== LOCKED BRAND STYLE (HOST, 2D PHONE UI, STATUS PILL) ===\n"
-        "- THE HOST: our single narrator is the locked White Cyber Investigator (white suit, red tie, clear glasses). "
-        "Use actors=[{role:'host', slot:'center', face:'alert'|'explaining'|'warning'|'confident', anim:'presenting'|'pointing'|'idle'}] "
-        "ONLY in set_id='host_studio', always alone. The host MUST appear in at least 2 shots: one early shot presenting "
-        "the scam message, and the FINAL shot delivering the closing line. Never set accessory or color_hex on the host.\n"
-        "- 2D PHONE UI (phone_ui): whenever a text message, iMessage, phishing page, bank/OTP alert or the defense action "
-        "(forwarding the scam to 7726, turning on app-based 2FA) is on screen, describe it with phone_ui instead of screen_ui: "
-        "{template, mode, sender, body, url, amount, stamp, items, highlight, flag}. mode='pip' floats the phone beside "
-        "the host (use it in host_studio shots); mode='takeover' fills the frame for dense payloads or 'spot the red flag' "
-        "reveals. Write REAL readable content: exact sender number/name, the full message body, the spoofed domain in url "
-        "(no 'https://'), the exact dollar amount. When narration calls out the red flag, set flag to the exact element "
-        "('sender', 'url', 'amount', or 'body' + highlight = a phrase copied verbatim from body) — the renderer animates a "
-        "red arrow and bracket onto it. Any amount, code or domain spoken in that shot MUST be visible in the phone_ui.\n"
-        "- STATUS PILL (hud_label): prefer the brand vocabulary 'CRITICAL THREAT', 'PHISHING ATTACK', 'SIM BROADCAST', "
-        "'AUTH BYPASSED', 'DATA DRAIN', 'DEFENSE ACTION' (or a short story-specific label).\n\n"
-        "=== EXACT ALLOWED ENUMS (DO NOT INVENT NEW KEYS OR VALUES; extra='forbid') ===\n"
+        "- 0-3 SECOND VISUAL HOOK: Shot 1 MUST display a recognizable real-world UI trigger (SCREEN_FULL_HERO) paired with a "
+        "<10-word spoken curiosity-gap hook. BANNED news-anchor intros: 'Hackers deployed...', 'A new report reveals...', "
+        "'Security researchers discovered...', 'Today we...', 'According to...', 'In this video...'.\n"
+        "- CONVERSATIONAL GRADE-6 SCRIPT: Active voice, 6-12 word average sentences, write like a sharp security engineer "
+        "warning a friend. BANNED corporate/compliance jargon: 'discontinue unpatched backups', 'verify domains through "
+        "independent channels', 'remediate', 'mitigate', 'threat actor', 'exfiltrate', 'webview container', 'ad utilities'.\n"
+        "- TARGET 28-38 SECONDS: 16 to 19 brisk shots (1.5-2.5s visual state changes), 75 to 108 total narration words.\n"
+        "- DE-TEMPLATIZED TITLE (<= 58 chars): NEVER start with a number (BAN '1 Apple Backup Bug...', '1 North Korean Scam...'), "
+        "NEVER use 'X Traps That Steal...', NO '#Shorts', NO '(+4)', NO URLs.\n"
+        "- UNIQUE NATURAL DESCRIPTION (250-700 chars, ZERO URLs): Write a fresh, natural 2-3 sentence summary tailored to THIS "
+        "exact threat (NEVER use copy-pasted 'How it worked: 1. 2. 3.' or 'Subscribe to TrapBlock...' boilerplate!), "
+        f"ending with plain-text 'Sources: {source_name}'.\n"
+        "- PLATFORM-NATIVE INSTAGRAM CAPTION ('instagram_caption'): Punchy IG Reels caption written natively for Instagram "
+        "(ZERO '#shorts', ZERO YouTube CTAs like 'subscribe' or 'link in description'), ending with 3-5 targeted hashtags.\n"
+        f"{variety_note}{companion_note}\n"
+        "=== EXACT ALLOWED ENUMS (extra='forbid') ===\n"
         f"{enum_block}\n"
         "=== REQUIRED TOP-LEVEL JSON KEYS ===\n"
         "schema_version ('1.0.0'), episode_id, source_url, source_name, published_date (YYYY-MM-DD), "
-        "verified_facts (EXACTLY 3 strings, each 15-240 chars citing concrete receipts from the article), "
-        "title (<= 58 chars), description (with 'Sources: ...' and ZERO URLs), pinned_comment, "
-        "tags (12-15 lowercase search queries, no '#Shorts'), entity_tags (3-8 snake_case tags), "
-        "threat_level (integer 1-10), hook_visual_match_check (explains how Shot 1 visual depicts Line 1), "
-        "loop_bridge_note, victim_persona, scammer_persona, authority_persona, shots[].\n"
-        "Each shot object keys (ONLY these keys allowed): shot_id, beat, narration_text, duration_sec, "
-        "set_id, camera_move, actors (list of 0-3 objects with role, slot, face, anim, accessory), "
-        "screen_ui (null or object with type, header, body, highlight_red_text, badge_text, amount_start, amount_end), "
-        "phone_ui (null or object with template, mode, sender, body, url, amount, stamp, items, highlight, flag), "
-        "props (list of 0-4 PropId strings), sfx, music_mood, hud_label (null or short <= 24 char badge).\n"
+        "verified_facts (EXACTLY 3 strings), title (<= 58 chars, NO leading digit), description (with 'Sources: ...' and ZERO URLs), "
+        "instagram_caption, pinned_comment, tags (8-14 lowercase search terms, NO '#Shorts'), entity_tags, threat_level (1-10), "
+        "hook_visual_match_check, loop_bridge_note, victim_persona, scammer_persona, authority_persona, "
+        f"archetype ('{chosen_arch.id.value}'), theme_id ('{chosen_theme}'), music_id ('{chosen_music}'), "
+        f"sfx_pack ('{chosen_sfx_pack}'), outro_style ('{chosen_outro.value}'), shots[].\n"
+        "Each shot keys: shot_id, beat, narration_text, duration_sec, set_id, camera_move, composition_mode, ui_type, "
+        "dual_view_role (optional: 'victim'|'hacker'), actors, screen_ui, phone_ui, props, sfx, music_mood, hud_label.\n"
         f"Use exact episode_id='{episode_id}', source_url='{source_url}', source_name='{source_name}', published_date='{pub_date}'.\n"
         f"{retry_block}\n"
         "=== VERIFIED PRIMARY SOURCE ARTICLE ===\n"
         f"Source: {source_name}\n"
         f"Date: {pub_date}\n"
         f"Headline: {headline}\n"
+        f"Consumer Reframe: {story.get('consumer_impact_reframe', '')}\n"
         f"Suggested Hook Angle: {story.get('suggested_hook_angle', '')}\n"
         f"Article Content:\n{article_excerpt}\n"
     )
@@ -590,6 +536,13 @@ def _normalize_candidate_payload(
         "victim_persona",
         "scammer_persona",
         "authority_persona",
+        "archetype",
+        "theme_id",
+        "music_id",
+        "sfx_pack",
+        "outro_style",
+        "instagram_caption",
+        "parent_longform_youtube_id",
         "shots",
     }
     data = {k: v for k, v in raw.items() if k in allowed_top}
@@ -633,19 +586,28 @@ def _normalize_candidate_payload(
     # Clamp shot numeric defaults and strip unknown keys inside shots/actors/screen_ui
     allowed_shot = {
         "shot_id", "beat", "narration_text", "duration_sec", "actual_duration_sec",
-        "set_id", "camera_move", "actors", "screen_ui", "phone_ui", "props", "sfx", "music_mood", "hud_label",
+        "set_id", "camera_move", "composition_mode", "ui_type", "dual_view_role",
+        "actors", "screen_ui", "phone_ui", "props", "sfx", "music_mood", "hud_label",
     }
     allowed_actor = {"role", "slot", "face", "anim", "accessory", "color_hex"}
     allowed_ui = {
         "type", "header", "body", "highlight_red_text", "badge_text", "amount_start", "amount_end",
+        "payload_lines", "toggle_state", "developer_name", "is_sponsored", "clock_text",
     }
     if isinstance(data.get("shots"), list):
         norm_shots = []
+        valid_sfx = {e.value for e in SfxId}
         for idx, shot in enumerate(data["shots"], start=1):
             if not isinstance(shot, dict):
                 continue
             s = {k: v for k, v in shot.items() if k in allowed_shot}
             s["shot_id"] = idx
+            # Pillar 0: unwrap dict/JSON narration and strip any stray stage directions or SFX cues
+            raw_nar = shot.get("narration_text") if "narration_text" in shot else (shot.get("narration") or shot.get("text"))
+            clean_nar, extracted_sfx = extract_narration_text(raw_nar)
+            s["narration_text"] = strip_stage_directions(clean_nar)
+            if extracted_sfx and extracted_sfx in valid_sfx and (not s.get("sfx") or s.get("sfx") == "none"):
+                s["sfx"] = extracted_sfx
             if isinstance(s.get("duration_sec"), int | float):
                 s["duration_sec"] = max(1.2, min(3.0, round(float(s["duration_sec"]), 2)))
             else:
@@ -739,6 +701,8 @@ def _normalize_candidate_payload(
             elif isinstance(s.get("props"), list):
                 s["props"] = s["props"][:4]
             s["actors"] = _repair_short_cast(str(s.get("set_id") or ""), s.get("actors") or [])
+            if s.get("composition_mode") in {m.value for m in CompositionMode}:
+                s, _ = auto_reframe_shot(s)
             norm_shots.append(s)
 
         # Strip unrelated call/Wi-Fi templates, scam lock_icon, and cute calm scammer face
@@ -921,8 +885,17 @@ def check_editorial_quality(
                 "name at least one right in Shots 1-3 and mention the real brand/site out loud."
             )
 
-    if not any(s.sfx == SfxId.RECORD_SCRATCH for s in episode.shots):
-        errors.append("Beat 4 twist missing: include at least one shot with sfx='record_scratch'.")
+    # Pillar 2.1: record_scratch is NO LONGER mandatory on every Short!
+    # Pillar 1: validate zero-occlusion & screen-first ratios when composition_mode is populated.
+    if any(s.composition_mode is not None for s in episode.shots):
+        layout_rep = validate_storyboard_layout(episode.model_dump(mode="json"), aspect="9x16", enforce_ratios=True)
+        errors.extend(layout_rep.issues)
+        if episode.shots[0].screen_ui is None and episode.shots[0].phone_ui is None:
+            errors.append("Pillar 3 hook rule: Shot 1 must display a recognizable real-world UI trigger (screen_ui or phone_ui).")
+        if len(episode.shots[0].narration_text.split()) > 10:
+            errors.append(
+                f"Pillar 3 hook rule: Shot 1 spoken hook must be <= 10 words (got {len(episode.shots[0].narration_text.split())})."
+            )
 
     # Prevent baked-in double loops where the final shot replays Shot 1's opening line verbatim
     first_words = set(re.findall(r"[a-z0-9]+", episode.shots[0].narration_text.lower()))
@@ -1070,6 +1043,15 @@ def generate_director_episode(
     pronunciation_path: Path = Path("config/pronunciation.json"),
     api_key: str | None = None,
     llm_caller: Callable[[str], tuple[dict[str, Any], str]] | None = None,
+    archetype_override: str | None = None,
+    theme_id: str | None = None,
+    music_id: str | None = None,
+    sfx_pack: str | None = None,
+    outro_style: OutroStyle | None = None,
+    recent_archetypes: list[str] | None = None,
+    recent_themes: list[str] | None = None,
+    recent_music: list[str] | None = None,
+    companion_longform: dict[str, Any] | None = None,
 ) -> tuple[EpisodeDirector, Path, str]:
     """Generate, validate (up to 3 retries), and write ``drafts/<episode_id>.json``."""
     story = story_payload.get("story", story_payload)
@@ -1109,6 +1091,13 @@ def generate_director_episode(
     story_context = f"{story_title} {story.get('summary') or ''} {str(story.get('article_text') or '')[:1200]}"
     required_brands = extract_story_brands(story_title)
 
+    chosen_arch = pick_next_archetype(recent_archetypes or [], seed_key=episode_id, override=archetype_override)
+    chosen_theme_id = theme_id or pick_next_theme(recent_themes or [], seed_key=episode_id)["theme_id"]
+    _ = get_theme(chosen_theme_id)
+    chosen_music_id = music_id or pick_next_music_id(recent_music or [], seed_key=episode_id)
+    chosen_sfx_pack = sfx_pack or pick_next_sfx_pack([], seed_key=episode_id)
+    chosen_outro = outro_style or pick_next_outro_style([], seed_key=episode_id)
+
     feedback: list[str] = []
     used_model = primary_model
     episode: EpisodeDirector | None = None
@@ -1121,6 +1110,12 @@ def generate_director_episode(
             recent_top_sets=recent_top,
             feedback_errors=feedback or None,
             recent_history=recent_history,
+            archetype=chosen_arch.id,
+            theme_id=chosen_theme_id,
+            music_id=chosen_music_id,
+            sfx_pack=chosen_sfx_pack,
+            outro_style=chosen_outro,
+            companion_longform=companion_longform,
         )
         raw_obj, used_model = caller(prompt)
         normalized = _normalize_candidate_payload(
@@ -1132,9 +1127,15 @@ def generate_director_episode(
             fallback_entity_tags=fallback_tags,
             story_context=story_context,
         )
-        # Deterministic brand style: lock the host, pick the black & red attacker archetype, upgrade
-        # message screens to the 2D phone component and close any cut-off outro line.
-        normalized, _style_notes = apply_brand_style(normalized)
+        normalized.setdefault("archetype", chosen_arch.id.value)
+        normalized.setdefault("theme_id", chosen_theme_id)
+        normalized.setdefault("music_id", chosen_music_id)
+        normalized.setdefault("sfx_pack", chosen_sfx_pack)
+        normalized.setdefault("outro_style", chosen_outro.value)
+        if companion_longform and companion_longform.get("youtube_video_id"):
+            normalized.setdefault("parent_longform_youtube_id", str(companion_longform["youtube_video_id"]))
+        # Deterministic brand style: pick attacker archetype, enforce zero-occlusion & complete outro
+        normalized, _style_notes = apply_brand_style(normalized, ensure_host_outro=False)
         try:
             candidate = EpisodeDirector.model_validate(normalized)
         except ValidationError as exc:

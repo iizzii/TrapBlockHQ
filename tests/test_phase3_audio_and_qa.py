@@ -98,9 +98,9 @@ def test_caption_alignment_non_overlap_and_safe_zone() -> None:
         assert 1 <= len(ch.words) <= 3
         assert ch.end > ch.start
         assert ch.bbox_1080["left"] >= 60
-        assert ch.bbox_1080["right"] <= 920
-        assert ch.bbox_1080["top"] >= 1421  # karaoke band: y = 74%..80% of 1920
-        assert ch.bbox_1080["bottom"] <= 1536
+        assert ch.bbox_1080["right"] <= 906
+        assert ch.bbox_1080["top"] >= 1376  # Pillar 1 mobile safe zone (bottom >= 22% clear)
+        assert ch.bbox_1080["bottom"] <= 1490
         if idx < len(chunks) - 1:
             gap = round(chunks[idx + 1].start - ch.end, 4)
             assert gap >= 0.02, f"Overlap/tight gap between chunk {ch.index} and next: {gap}s"

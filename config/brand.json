@@ -9,6 +9,14 @@
     "category": "consumer_security_storytelling"
   },
   "schedule": {
+    "scheduler": "cloudflare:gh-actions-dispatcher",
+    "shorts_daily_window_ist": "15:55-21:30",
+    "shorts_publish_time_utc": "12:00",
+    "longform_biweekly_window_ist": "20:25-23:30",
+    "longform_publish_time_utc": "17:00",
+    "longform_weekdays": [2, 5],
+    "min_stagger_hours": 5,
+    "min_publish_lead_minutes": 30,
     "skip_auto_publish_dates_ist": [
       "2026-12-10"
     ]
@@ -33,6 +41,7 @@
   },
   "style_guide": {
     "config": "config/style_guide.json",
+    "themes_config": "config/themes.json",
     "host": "HOST_WHITE_INVESTIGATOR",
     "attacker_pool": ["phishing_ninja", "sim_box_operator", "otp_interceptor", "syndicate_boss"],
     "reference_narrator": "assets/style_guides/reference_a_host_white_investigator.jpg",
@@ -50,10 +59,10 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "min_duration_sec": 35.0,
-      "target_min_sec": 40.0,
-      "target_max_sec": 52.0,
-      "max_duration_sec": 58.0
+      "min_duration_sec": 26.0,
+      "target_min_sec": 28.0,
+      "target_max_sec": 38.0,
+      "max_duration_sec": 55.0
     },
     "preview": {
       "width": 360,
@@ -70,21 +79,21 @@
       "end_screen_subtitle": "Real scams, exposed. New breakdowns every week."
     },
     "safe_zone_9x16": {
-      "top": 220,
-      "bottom": 384,
+      "top": 232,
+      "bottom": 424,
       "left": 60,
-      "right": 160,
-      "caption_y_min": 1421,
-      "caption_y_max": 1536
+      "right": 174,
+      "caption_y_min": 1376,
+      "caption_y_max": 1490
     }
   },
   "audio": {
     "tts_engine": "kokoro-onnx",
     "voice_id": "am_michael",
-    "speech_speed": 1.16,
-    "max_shot_silence_trim_sec": 0.08,
-    "max_inter_shot_gap_sec": 0.12,
-    "max_internal_silence_sec": 0.35,
+    "speech_speed": 1.12,
+    "max_shot_silence_trim_sec": 0.06,
+    "max_inter_shot_gap_sec": 0.09,
+    "max_internal_silence_sec": 0.28,
     "outro_tail_buffer_sec": 0.4,
     "sample_rate": 48000,
     "channels": 2,
@@ -101,8 +110,8 @@
     "scoring_model": "gemini-3.5-flash-lite",
     "director_model": "gemini-3.8-flash",
     "max_validation_retries": 3,
-    "target_word_count_min": 110,
-    "target_word_count_max": 140
+    "target_word_count_min": 75,
+    "target_word_count_max": 112
   },
   "compliance": {
     "framing_disclaimer": "Dramatized real-world consumer security story for awareness only — not financial, legal, investment, or medical advice.",

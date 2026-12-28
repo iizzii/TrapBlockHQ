@@ -37,16 +37,63 @@ HASHTAG_CLEAN_RE = re.compile(r"[^a-z0-9]+")
 
 
 MAX_IG_HASHTAGS = 5
+MIN_IG_HASHTAGS = 3
 DEFAULT_REEL_THUMB_OFFSET_MS = 1200
+_YT_CTA_STRIP_RE = re.compile(
+    r"(?:subscribe\s+to\s+trapblock[^.\n]*\.?|hit\s+the\s+bell[^.\n]*\.?|"
+    r"link\s+in\s+(?:the\s+)?description[^.\n]*\.?|#shorts\b|"
+    r"watch\s+more\s+on\s+youtube[^.\n]*\.?)",
+    re.IGNORECASE,
+)
+
+
+def _request_with_retry(
+    method: str,
+    url: str,
+    *,
+    access_token: str = "",
+    max_attempts: int = 4,
+    base_delay_sec: float = 2.0,
+    **kwargs: Any,
+) -> requests.Response:
+    """Safe retry/backoff wrapper for transient Instagram Graph API 429/5xx/network errors."""
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            resp = requests.request(method, url, **kwargs)
+            if resp.status_code not in (429, 500, 502, 503, 504) or attempt == max_attempts:
+                return resp
+            delay = base_delay_sec * (2 ** (attempt - 1))
+            print(
+                f"  WARN: IG API HTTP {resp.status_code} (attempt {attempt}/{max_attempts}); retrying in {delay:.1f}s...",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt == max_attempts:
+                raise RuntimeError(
+                    f"Instagram API request failed after {max_attempts} attempts: {redact_secrets(str(exc), access_token)}"
+                ) from None
+            delay = base_delay_sec * (2 ** (attempt - 1))
+            time.sleep(delay)
+    raise RuntimeError(f"Instagram API request failed: {redact_secrets(str(last_exc), access_token)}")
 
 
 def build_instagram_caption(episode: dict[str, Any]) -> str:
-    """Format a high-retention, SEO-structured, URL-free Instagram Reels caption (<= 2200 chars)."""
+    """Build a platform-native, URL-free Instagram Reels caption (<= 2200 chars, 3-5 hashtags).
+
+    Pillar 2.5: Strips ``#shorts`` and YouTube-specific CTAs, prefers explicit ``instagram_caption``
+    if provided, and never injects identical boilerplate across consecutive Reels.
+    """
     title = str(episode.get("title") or "").strip()
     description = str(episode.get("description") or "").strip()
+    custom_ig = str(episode.get("instagram_caption") or "").strip()
     pinned = str(episode.get("pinned_comment") or "").strip()
 
-    for label, text in (("title", title), ("description", description)):
+    for label, text in (("title", title), ("description", description), ("instagram_caption", custom_ig)):
+        if not text:
+            continue
         hits = find_banned_terms(text, check_shorts_tag=True)
         if hits:
             raise ValueError(f"Instagram {label} contains banned terms: {hits}")
@@ -54,33 +101,41 @@ def build_instagram_caption(episode: dict[str, Any]) -> str:
     hashtags: list[str] = []
     for raw_tag in episode.get("tags") or []:
         slug = HASHTAG_CLEAN_RE.sub("", str(raw_tag).lower())
-        if not slug or "shorts" in slug or len(slug) > 28:
+        if not slug or "shorts" in slug or "youtube" in slug or len(slug) > 28:
             continue
         ht = f"#{slug}"
         if ht not in hashtags:
             hashtags.append(ht)
         if len(hashtags) >= MAX_IG_HASHTAGS - 1:
             break
-    for fallback_ht in ("#trapblock", "#cybersecurity", "#onlinesafety"):
-        if len(hashtags) >= MAX_IG_HASHTAGS:
+    for fallback_ht in ("#cybersecurity", "#scamalert", "#onlinesafety", "#phonesecurity"):
+        if len(hashtags) >= MIN_IG_HASHTAGS:
             break
         if fallback_ht not in hashtags:
             hashtags.append(fallback_ht)
+    hashtags = hashtags[:MAX_IG_HASHTAGS]
 
-    share_cta = (
-        "📩 Send this to a friend so they don't fall for it.\n"
-        "🔖 Save this to spot the red flag fast.\n"
-        "➕ Follow @trapblockhq for 1 real scam decoded every day."
-    )
+    if custom_ig:
+        cleaned_ig = _YT_CTA_STRIP_RE.sub("", custom_ig).strip()
+        existing_tags = re.findall(r"#[A-Za-z][A-Za-z0-9_]+", cleaned_ig)
+        if len(existing_tags) < MIN_IG_HASHTAGS:
+            extra = [h for h in hashtags if h.lower() not in {t.lower() for t in existing_tags}]
+            if extra:
+                cleaned_ig = f"{cleaned_ig}\n\n{' '.join(extra[: MAX_IG_HASHTAGS - len(existing_tags)])}"
+        return cleaned_ig[:MAX_IG_CAPTION_LEN].rstrip()
 
-    parts = [f"🚨 {title}"] if title else []
+    # Transform natural description into punchy IG-native copy (strip YouTube-only phrasing)
+    clean_desc = _YT_CTA_STRIP_RE.sub("", description).strip()
+    clean_desc = re.sub(r"\n{3,}", "\n\n", clean_desc)
+    parts: list[str] = []
+    if title:
+        parts.append(title)
+    if clean_desc:
+        parts.append(clean_desc)
     if pinned and not find_banned_terms(pinned, check_shorts_tag=True):
-        parts.append(f"💬 {pinned}")
-    if description:
-        parts.append(description)
-    parts.append(share_cta)
+        parts.append(pinned)
     if hashtags:
-        parts.append(" ".join(hashtags[:MAX_IG_HASHTAGS]))
+        parts.append(" ".join(hashtags))
 
     caption = "\n\n".join(p for p in parts if p)
     return caption[:MAX_IG_CAPTION_LEN].rstrip()
@@ -193,8 +248,10 @@ def _create_ig_reel_container(
     }
     if thumb_offset_ms > 0:
         payload["thumb_offset"] = str(int(thumb_offset_ms))
-    resp = requests.post(
+    resp = _request_with_retry(
+        "POST",
         f"{GRAPH_API_BASE}/{ig_user_id}/media",
+        access_token=access_token,
         headers={"Authorization": f"Bearer {access_token}"},
         data=payload,
         timeout=45.0,
@@ -218,8 +275,10 @@ def _poll_ig_container(
     deadline = time.monotonic() + max_wait_sec
     last_status = "UNKNOWN"
     while time.monotonic() < deadline:
-        resp = requests.get(
+        resp = _request_with_retry(
+            "GET",
             f"{GRAPH_API_BASE}/{container_id}",
+            access_token=access_token,
             headers={"Authorization": f"Bearer {access_token}"},
             params={"fields": "status_code,status"},
             timeout=30.0,
@@ -240,8 +299,10 @@ def _poll_ig_container(
 
 
 def _publish_ig_container(ig_user_id: str, container_id: str, access_token: str) -> str:
-    resp = requests.post(
+    resp = _request_with_retry(
+        "POST",
         f"{GRAPH_API_BASE}/{ig_user_id}/media_publish",
+        access_token=access_token,
         headers={"Authorization": f"Bearer {access_token}"},
         data={"creation_id": container_id},
         timeout=45.0,

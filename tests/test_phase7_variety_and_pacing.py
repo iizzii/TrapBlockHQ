@@ -346,7 +346,7 @@ def test_story_formats_rotate_and_prompt_drops_legacy_lock(tmp_path: Path) -> No
         recent_history=hist,
     )
     assert "victim='glasses' in EVERY victim shot" not in prompt
-    for needle in ("victim_persona", "parking_lot_qr", "NARRATIVE FORMAT", "OVERUSED LATELY", "never default to a police arrest"):
+    for needle in ("victim_persona", "parking_lot_qr", "ASSIGNED ARCHETYPE", "OVERUSED LATELY", "SCREEN_FULL_HERO"):
         assert needle in prompt
 
 

@@ -40,7 +40,7 @@
       "props": [],
       "sfx": "phone_buzz",
       "music_mood": "tense_pulse",
-      "hud_label": "CRITICAL THREAT"
+      "hud_label": "RED FLAG"
     },
     {
       "shot_id": 2,
@@ -62,7 +62,7 @@
       "props": [],
       "sfx": "alarm_ping",
       "music_mood": "tense_pulse",
-      "hud_label": "CRITICAL THREAT"
+      "hud_label": "RED FLAG"
     },
     {
       "shot_id": 3,

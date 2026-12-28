@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026_12_24_kfc_japan_warns_of_data_breach_affecting_u",
+  "source_url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers",
+  "source_name": "BleepingComputer",
+  "published_date": "2026-12-24",
+  "verified_facts": [
+    "KFC Japan disclosed a breach of a cloud analytics service, exposing personal details of up to 17.45 million app users.",
+    "Exposed customer data includes names, phone numbers, birth dates, email addresses, and KFC card numbers, but no credit card data or passwords.",
+    "In response, KFC Japan blocked the breach vector, suspended prepaid card functions, and notified Japan's Personal Information Protection Commission."
+  ],
+  "title": "17.45M KFC Japan Accounts Exposed Before Christmas!",
+  "description": "KFC Japan just reported a massive data breach affecting up to 17.45 million customers right before Christmas Eve! How it worked:\n1. Attackers breached a third-party cloud analytics database containing customer records.\n2. Compromised info includes names, emails, phone numbers, birth dates, and KFC card IDs.\n3. KFC suspended prepaid card features while scammers prepare phishing texts. How to stay safe:\nNever click links inside text messages claiming your KFC account or points are compromised. Sources: BleepingComputer",
+  "pinned_comment": "Should KFC reimburse customers if stolen data leads to phishing fraud? Yes or No",
+  "tags": [
+    "kfc japan data breach",
+    "kfc app breach",
+    "kfc customer data leaked",
+    "japan fast food hack",
+    "cloud database breach",
+    "smishing scam alert",
+    "prepaid card fraud",
+    "kfc card security",
+    "personal data leak",
+    "phishing text scam",
+    "cybersecurity news",
+    "online safety tips",
+    "trapblock"
+  ],
+  "entity_tags": [
+    "kfc_japan",
+    "bleepingcomputer",
+    "yum_brands",
+    "data_breach",
+    "phishing_scam"
+  ],
+  "threat_level": 8,
+  "hook_visual_match_check": "Shot 1 opens in a server rack room showing a critical breach report of 17.45M KFC accounts, visually matching Line 1's announcement of 17 million breached app accounts.",
+  "loop_bridge_note": "Shot 16 finishes with a crisp defense warning on host studio, seamlessly looping into Shot 1's dramatic breach reveal.",
+  "victim_persona": "gamer",
+  "scammer_persona": "syndicate_boss",
+  "authority_persona": "it_security",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "narration_text": "Seventeen million KFC app accounts just got breached",
+      "duration_sec": 2.2,
+      "actual_duration_sec": null,
+      "set_id": "server_rack_room",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "smug",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "KFC JAPAN BREACH",
+        "body": "17.45M Accounts Exposed",
+        "highlight_red_text": "17.45M USERS",
+        "badge_text": "CRITICAL DATA LEAK",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "alarm_ping",
+      "music_mood": "tense_pulse",
+      "hud_label": "CRITICAL THREAT"
+    },
+    {
+      "shot_id": 2,
+      "beat": "setup",
+      "narration_text": "Right before Christmas hackers targeted external cloud analytics",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "tense_pulse",
+      "hud_label": "CUSTOMER DATA"
+    },
+    {
+      "shot_id": 3,
+      "beat": "setup",
+      "narration_text": "and stole names phone numbers and email details",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "alert",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "pop_msg",
+      "music_mood": "tense_pulse",
+      "hud_label": "DATA LEAK"
+    },
+    {
+      "shot_id": 4,
+      "beat": "setup",
+      "narration_text": "First attackers breach the third party customer server",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "cookie_hijack",
+        "header": "DATA EXFILTRATION",
+        "body": "Names, Phones, Dates of Birth",
+        "highlight_red_text": "EXPOSED DATA",
+        "badge_text": "STOLEN DATABASE",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "glowing_cable"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "DATA DRAIN"
+    },
+    {
+      "shot_id": 5,
+      "beat": "setup",
+      "narration_text": "then they dump stolen member IDs online",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "checkout_counter",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "left",
+          "face": "suspicious",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "KFC CARD STATUS",
+        "body": "Prepaid balance features frozen",
+        "highlight_red_text": "PREPAID FROZEN",
+        "badge_text": "CARD SUSPENDED",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "SYSTEM LOCK"
+    },
+    {
+      "shot_id": 6,
+      "beat": "escalation",
+      "narration_text": "Next they send fake text messages impersonating support",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "+81 90-1234-5678",
+        "body": "KFC Alert: Re-verify your points balance immediately at kfc-japan-login.com",
+        "url": "kfc-japan-login.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "kfc-japan-login.com",
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "escalation_drive",
+      "hud_label": "PHISHING ATTACK"
+    },
+    {
+      "shot_id": 7,
+      "beat": "escalation",
+      "narration_text": "hoping you'll click link traps to reset passwords",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "bank_vault",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "left",
+          "face": "smug",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        },
+        {
+          "role": "victim",
+          "slot": "right",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "KFC Security",
+        "body": "Urgent verification required.",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "phone_buzz",
+      "music_mood": "escalation_drive",
+      "hud_label": "SPOOFED CALL"
+    },
+    {
+      "shot_id": 8,
+      "beat": "escalation",
+      "narration_text": "while KFC shuts down prepaid card features to prevent theft",
+      "duration_sec": 2.6,
+      "actual_duration_sec": null,
+      "set_id": "cafe_wifi",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "CREDENTIAL TRAP"
+    },
+    {
+      "shot_id": 9,
+      "beat": "escalation",
+      "narration_text": "Security teams blocked the breach route immediately",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "dramatic_zoom",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "alert",
+          "anim": "typing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "alert_report",
+        "header": "CYBER INCIDENT REPORT",
+        "body": "Access route blocked by security team",
+        "highlight_red_text": "ROUTE BLOCKED",
+        "badge_text": "OFFICIAL RESPONSE",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "data_packets"
+      ],
+      "sfx": "typing_fast",
+      "music_mood": "escalation_drive",
+      "hud_label": "DEFENSE LOCK"
+    },
+    {
+      "shot_id": 10,
+      "beat": "escalation",
+      "narration_text": "but scam texts are already flooding user phones",
+      "duration_sec": 2.3,
+      "actual_duration_sec": null,
+      "set_id": "front_door_delivery",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "staring_at_phone",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "Unknown Sender",
+        "body": "Your KFC order failed. Tap http://kfc-pickup-alert.com to fix",
+        "url": "kfc-pickup-alert.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "http://kfc-pickup-alert.com",
+        "flag": "url"
+      },
+      "props": [],
+      "sfx": "bass_drop",
+      "music_mood": "escalation_drive",
+      "hud_label": "SMISHING ALERT"
+    },
+    {
+      "shot_id": 11,
+      "beat": "escalation",
+      "narration_text": "using leaked birth dates to personalize phishing traps",
+      "duration_sec": 2.4,
+      "actual_duration_sec": null,
+      "set_id": "hacker_den",
+      "camera_move": "shake_impact",
+      "actors": [
+        {
+          "role": "scammer",
+          "slot": "center",
+          "face": "evil_grin",
+          "anim": "smug_nod",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "phishing_url",
+        "header": "TARGETED CAMPAIGN",
+        "body": "17.45M Phone Numbers Loaded",
+        "highlight_red_text": "ACTIVE SPAM",
+        "badge_text": "MASS SMISHING",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "warning_stamp"
+      ],
+      "sfx": "glitch_zap",
+      "music_mood": "escalation_drive",
+      "hud_label": "MASS SPAM"
+    },
+    {
+      "shot_id": 12,
+      "beat": "escalation",
+      "narration_text": "until millions face fraudulent texts asking for credentials",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "atm_street",
+      "camera_move": "whip_pan",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "panicked",
+          "anim": "panic_wave",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "bank_otp_alert",
+        "mode": "takeover",
+        "sender": "KFC Card",
+        "body": "Prepaid card functionality temporarily suspended due to security audit.",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [],
+      "sfx": "alarm_ping",
+      "music_mood": "escalation_drive",
+      "hud_label": "CARD LOCK"
+    },
+    {
+      "shot_id": 13,
+      "beat": "twist_defense",
+      "narration_text": "Freeze! KFC will never text you links asking for card PINs",
+      "duration_sec": 2.7,
+      "actual_duration_sec": null,
+      "set_id": "gamer_bedroom",
+      "camera_move": "freeze_frame",
+      "actors": [
+        {
+          "role": "victim",
+          "slot": "center",
+          "face": "suspicious",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "sms_thread",
+        "mode": "takeover",
+        "sender": "+81 80-9999-0000",
+        "body": "KFC Security: Verify your PIN at http://kfc-japan-sec.com",
+        "url": "kfc-japan-sec.com",
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": "http://kfc-japan-sec.com",
+        "flag": "url"
+      },
+      "props": [
+        "red_arrow"
+      ],
+      "sfx": "record_scratch",
+      "music_mood": "freeze_cut",
+      "hud_label": "RED FLAG SPOT"
+    },
+    {
+      "shot_id": 14,
+      "beat": "twist_defense",
+      "narration_text": "If you get a text ignore the link",
+      "duration_sec": 2.1,
+      "actual_duration_sec": null,
+      "set_id": "cyber_ops_center",
+      "camera_move": "orbit_reveal",
+      "actors": [
+        {
+          "role": "authority",
+          "slot": "center",
+          "face": "confident",
+          "anim": "pointing",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": {
+        "type": "safe_verified_site",
+        "header": "KFC JAPAN OFFICIAL",
+        "body": "Official Customer Support Portal",
+        "highlight_red_text": "VERIFIED SITE",
+        "badge_text": "OFFICIAL APP ONLY",
+        "amount_start": 0.0,
+        "amount_end": 0.0
+      },
+      "phone_ui": null,
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "SAFE RESPONSE"
+    },
+    {
+      "shot_id": 15,
+      "beat": "twist_defense",
+      "narration_text": "and check your account directly inside the official app",
+      "duration_sec": 2.5,
+      "actual_duration_sec": null,
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "actors": [],
+      "screen_ui": null,
+      "phone_ui": {
+        "template": "defense_action",
+        "mode": "takeover",
+        "sender": "KFC Official App",
+        "body": "Check official app support directly or report scam to customer care.",
+        "url": null,
+        "amount": null,
+        "stamp": null,
+        "items": [],
+        "highlight": null,
+        "flag": null
+      },
+      "props": [
+        "lock_icon"
+      ],
+      "sfx": "pop_msg",
+      "music_mood": "defense_resolve",
+      "hud_label": "VERIFIED STEP"
+    },
+    {
+      "shot_id": 16,
+      "beat": "loop_ending",
+      "narration_text": "Never tap security links in text messages.",
+      "duration_sec": 2.0,
+      "actual_duration_sec": null,
+      "set_id": "host_studio",
+      "camera_move": "static",
+      "actors": [
+        {
+          "role": "host",
+          "slot": "center",
+          "face": "confident",
+          "anim": "idle",
+          "accessory": null,
+          "color_hex": null
+        }
+      ],
+      "screen_ui": null,
+      "phone_ui": null,
+      "props": [],
+      "sfx": "whoosh",
+      "music_mood": "defense_resolve",
+      "hud_label": "DEFENSE ACTION"
+    }
+  ]
+}

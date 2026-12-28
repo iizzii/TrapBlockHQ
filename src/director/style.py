@@ -409,6 +409,11 @@ def apply_brand_style(
         phone = shot.get("phone_ui")
         if isinstance(phone, dict) and phone.get("mode", "pip") == "pip" and len(actors) >= 2:
             phone["mode"] = "takeover"
+        # Zero-occlusion guard: full-screen takeover phones must never have characters behind them.
+        if isinstance(phone, dict) and phone.get("mode") == "takeover" and actors:
+            actors = []
+            shot["actors"] = []
+            notes.append(f"shot {shot.get('shot_id')}: cleared actors behind takeover phone_ui (zero occlusion)")
         # The 'presenting' pose gestures at the floating phone, so it needs one beside the host.
         has_pip_phone = isinstance(phone, dict) and phone.get("mode", "pip") == "pip"
         if set_id == HOST_SET_ID and actors and actors[0].get("anim") == "presenting" and not has_pip_phone:

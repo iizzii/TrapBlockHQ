@@ -102,9 +102,10 @@
       "beat": "twist_defense",
       "narration_text": "Forward it to 7-7-2-6.",
       "duration_sec": 2.2,
-      "set_id": "host_studio",
-      "camera_move": "static",
-      "actors": [{ "role": "host", "slot": "center", "face": "explaining", "anim": "presenting" }],
+      "set_id": "giant_phone_ui",
+      "camera_move": "dramatic_zoom",
+      "composition_mode": "SCREEN_FULL_HERO",
+      "actors": [],
       "phone_ui": {
         "template": "defense_action",
         "mode": "takeover",

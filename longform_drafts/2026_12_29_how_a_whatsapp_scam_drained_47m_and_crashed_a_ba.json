@@ -1,0 +1,5309 @@
+{
+  "schema_version": "2.0.0",
+  "documentary_id": "2026_12_29_how_a_whatsapp_scam_drained_47m_and_crashed_a_ba",
+  "published_date": "2026-12-29",
+  "title": "How a WhatsApp Scam Drained $47M and Crashed a Bank",
+  "description": "An investigation into the escalating mechanics of pig butchering scams, tracing how organized cyber syndicates use web clones, Apple TestFlight exploits, Web3 smart contract approvals, and recovery fraud to systematically drain personal savings and crash financial institutions. Based on verified court records and federal law enforcement advisories.\n\nThis video is produced strictly for educational and threat-awareness purposes.\n\nSources: U.S. Department of Justice, FBI IC3, Sophos X-Ops, Financial Crimes Enforcement Network (FinCEN), Federal Trade Commission.",
+  "pinned_comment": "Have you ever received a suspicious wrong-number text message on WhatsApp or Telegram trying to start a casual conversation?",
+  "tags": [
+    "pig butchering scam",
+    "cybersecurity",
+    "crypto scam",
+    "heartland tri state bank",
+    "shan hanes",
+    "testflight exploit",
+    "web3 approval scam",
+    "recovery fraud",
+    "fincen advisory",
+    "investment fraud",
+    "financial crime",
+    "doj seizure"
+  ],
+  "entity_tags": [
+    "us_doj",
+    "fbi_ic3",
+    "fincen",
+    "sophos",
+    "heartland_bank",
+    "apple_testflight",
+    "tether_usdt",
+    "metatrader"
+  ],
+  "thumbnail_path": null,
+  "thumbnail_text": "BANK CEO TRAPPED",
+  "narrator": {
+    "engine": "auto",
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_voice": "Charon",
+    "style_notes": "A gripping modern true-crime YouTube narrator: energetic, confident and brisk (about 165 words per minute), punchy on short lines, urgent during attacks, a tiny beat before reveals, and quick, warm reassurance on advice. Never slow, sleepy or theatrical.",
+    "kokoro_voice": "am_michael",
+    "kokoro_speed": 1.1
+  },
+  "structure": "ANATOMY_OF_A_HEIST",
+  "theme_id": "arctic_forensic",
+  "music_id": "cyber_tension",
+  "sfx_pack": "cinematic_punch",
+  "caption_mode": "cc_only",
+  "title_card_sec": 3.0,
+  "end_screen_sec": 10.0,
+  "sources": [
+    {
+      "name": "U.S. Department of Justice (District of Kansas)",
+      "url": "https://www.justice.gov/usao-ks/pr/former-kansas-bank-ceo-sentenced-24-years-prison-insider-embezzlement-scheme-caused"
+    },
+    {
+      "name": "U.S. Department of Justice (District of Massachusetts)",
+      "url": "https://www.justice.gov/usao-ma/pr/department-justice-seizes-seven-domain-names-used-pig-butchering-cryptocurrency-scams"
+    },
+    {
+      "name": "Sophos X-Ops Security Research",
+      "url": "https://news.sophos.com/en-us/2023/02/01/fraudulent-cryptorom-apps-insert-themselves-into-apple-app-store-and-google-play-store/"
+    },
+    {
+      "name": "U.S. Department of Justice (Office of Public Affairs)",
+      "url": "https://www.justice.gov/opa/pr/justice-department-seizes-nearly-9-million-crypto-tied-pig-butchering-scam-organization"
+    },
+    {
+      "name": "FBI Internet Crime Complaint Center (IC3)",
+      "url": "https://www.ic3.gov/Media/Y2023/PSA230811"
+    },
+    {
+      "name": "Financial Crimes Enforcement Network (FinCEN)",
+      "url": "https://www.fincen.gov/sites/default/files/advisories/2023-09-08/FinCEN_Alert_Pig_Butchering_IA_Final_508.pdf"
+    },
+    {
+      "name": "FBI IC3 2023 Internet Crime Report",
+      "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2023_IC3Report.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch00_cold_open_heartland",
+      "kind": "intro",
+      "chapter_title": "The $47 Million Bank Collapse",
+      "card_kicker": "INTRO",
+      "card_subtitle": "How a single WhatsApp conversation collapsed an FDIC-insured bank",
+      "hud_chapter_label": "INTRO - STAKES & BREACH",
+      "show_title_card": false,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "U.S. Department of Justice",
+      "source_url": "https://www.justice.gov/usao-ks/pr/former-kansas-bank-ceo-sentenced-24-years-prison-insider-embezzlement-scheme-caused",
+      "verified_facts": [
+        "In May 2023, Heartland Tri-State Bank CEO Shan Hanes was targeted by a pig butchering scam on WhatsApp.",
+        "Over 8 weeks, Hanes executed 10 unauthorized wire transfers totaling $47.1 million into crypto wallets.",
+        "The massive drain caused the complete failure of the FDIC-insured Kansas bank on July 28, 2023.",
+        "FBI IC3 reported cryptocurrency investment fraud losses rose to $3.96 billion in 2023, a 53% increase."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "catfish",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "cold_open",
+          "pause_after_sec": 0.3,
+          "shots": [
+            {
+              "narration_text": "In May 2023, bank CEO Shan Hanes replied to one WhatsApp message.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "smug",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNSOLICITED OUTREACH",
+                "title": null,
+                "body": "Hey Shan! Great connecting on WhatsApp. Ready for the crypto pool trade?",
+                "highlight": "WhatsApp",
+                "stamp": "May 12, 9:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms",
+                "sender": "+1 (620) 555-0192",
+                "url": null,
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Eight weeks later, forty-seven million dollars of customer deposits vanished.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "panicked",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": "RECORD HIGH LOSSES",
+                "title": "2023 Crypto Investment Fraud Losses",
+                "body": null,
+                "highlight": "$3.96B",
+                "stamp": null,
+                "source": "FBI IC3 2023 Report",
+                "count_to": 3.96,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Crypto investment fraud surged to nearly four billion dollars, collapsing an FDIC-insured bank.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "courtroom_jail",
+              "camera_move": "freeze_frame",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "panicked",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "authority",
+                  "slot": "right",
+                  "face": "warning",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Today, we're exposing five traps, each worse than the last.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "",
+              "hold_sec": 0.6,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "Escalation Pipeline",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Wrong-Number Text",
+                  "Fake Web Terminal",
+                  "Institutional Drain"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "chat",
+                  "laptop",
+                  "bank"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "How do simple text messages scale up to bankrupting full financial institutions?",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "It all begins right now with Browser MT4 Web Clones.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch01_browser_mt4_clones",
+      "kind": "trap",
+      "chapter_title": "Browser MT4 Web Clones",
+      "card_kicker": "TRAP #01",
+      "card_subtitle": "Wrong-number texts leading to counterfeit trading web apps",
+      "hud_chapter_label": "TRAP 01 / 05 - WEB CLONES",
+      "show_title_card": true,
+      "threat_level": 4,
+      "threat_label": "ELEVATED",
+      "source_name": "U.S. Department of Justice",
+      "source_url": "https://www.justice.gov/usao-ma/pr/department-justice-seizes-seven-domain-names-used-pig-butchering-cryptocurrency-scams",
+      "verified_facts": [
+        "Scammers initiate trust over 2 to 4 weeks starting with wrong-number texts or dating app matches.",
+        "Victims are directed to custom web apps spoofing MetaTrader 4/5 interfaces or major crypto exchanges.",
+        "Initial small deposits allow single withdrawals of around $100 to build false trust before larger deposits.",
+        "Federal prosecutors seized 7 domain names used in pig butchering schemes that stole over $10 million."
+      ],
+      "victim_persona": "homeowner",
+      "scammer_persona": "catfish",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Imagine replying to a simple wrong-number text from a friendly stranger.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Over four weeks, they build tight trust and share their secret crypto profits.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "WRONG-NUMBER SOCIAL ENGINEERING",
+                "title": null,
+                "body": "Sorry, is this Alex? Oh wrong number! But you seem nice. I'm doing great with my gold trading web portal today!",
+                "highlight": null,
+                "stamp": "Today 9:42 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms_chat",
+                "sender": "+1 (415) 890-2134",
+                "url": null,
+                "amount": null,
+                "flag": "sender"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "But that custom trading portal sitting inside your mobile browser is a complete ghost app.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Federal prosecutors revealed seven stolen web domains pulled off a ten-million-dollar heist.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "U.S. DEPARTMENT OF JUSTICE",
+                "title": "Prosecutors Seize 7 Web Domains in $10M Scheme",
+                "body": null,
+                "highlight": "Seize 7 Web Domains",
+                "stamp": null,
+                "source": "U.S. Attorney's Office, District of Massachusetts",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Investigators tracked the ring across fake web servers.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Real victims lost their entire life savings to counterfeit software in weeks.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "CASE FILE: FAKE MT4 WEB CLONE",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "7 Fraudulent Domains",
+                  "$10,000,000+ Stolen",
+                  "2-4 Weeks Grooming",
+                  "MetaTrader 4/5 Spoof"
+                ],
+                "item_labels": [
+                  "Seized Assets",
+                  "Total Losses",
+                  "Trust Building",
+                  "Cloned Software"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It all begins when an innocent chat appears on your phone screen.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "You text back, and the catfish scammer begins crafting a fake friendship.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNVERIFIED TRADING PLATFORM LINK",
+                "title": null,
+                "body": "Here is my private broker platform link. Just open it in your browser and try a $500 test deposit!",
+                "highlight": null,
+                "stamp": "Today 10:15 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms_chat",
+                "sender": "+1 (415) 890-2134",
+                "url": "mt4-trade-secure-app.top",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Behind the scenes, they generate portals spoofing financial platforms.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Soon, they send a link to a fake web interface mirroring MetaTrader software.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "FAKE BROKER INTERFACE",
+                "title": null,
+                "body": "Account Status: Verified. Balance: $500.00 USD. Instant 24/7 withdrawals enabled.",
+                "highlight": null,
+                "stamp": "Live Terminal",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Pair', 'value': 'XAU/USD'}",
+                  "{'label': 'Profit', 'value': '+$120.00'}"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "MetaTrader 5 Web Terminal",
+                "url": "mt4-trade-secure-app.top/login",
+                "amount": "$500.00",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "You deposit five hundred dollars to test if the platform is real.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The dashboard displays gains, approving a hundred-dollar cash withdrawal.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "BAIT WITHDRAWAL APPROVED",
+                "title": null,
+                "body": "Withdrawal Successful! $100.00 transferred back to your linked checking account.",
+                "highlight": null,
+                "stamp": "Processed 2 Min Ag",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Status', 'value': 'Completed'",
+                  "{'label': 'Fee', 'value': '$0.00'}"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "MetaTrader 5 Web Terminal",
+                "url": "mt4-trade-secure-app.top/withdraw",
+                "amount": "$100.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Convinced it's legitimate, you wire your full fifty-thousand-dollar home equity savings.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "This funnel traps victims before pulling the trigger.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "THE PIG BUTCHERING FUNNEL",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Wrong Number SMS",
+                  "$100 Bait Cashout",
+                  "$50K Life Savings",
+                  "20% Bogus Tax Lock"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "chat",
+                  "money",
+                  "bank",
+                  "lock"
+                ],
+                "attacker_index": 3,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "But the moment you click cash out, your account locks down tight.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The site instantly demands a fake twenty-percent tax fee to release your funds.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "BOGUS 20% TAX LOCK DEMAND",
+                "title": null,
+                "body": "Withdrawal Locked! You must pay a 20% Tax Fee ($10,000.00) to release your account balance.",
+                "highlight": "20% Tax Fee",
+                "stamp": "Alert Locked",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Balance', 'value': '$62,400.0",
+                  "{'label': 'Status', 'value': 'Frozen'}"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "MetaTrader 5 Web Terminal",
+                "url": "mt4-trade-secure-app.top/tax-verify",
+                "amount": "$10,000.00",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "When you hesitate, your online contact vanishes and blocks your number completely.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Your life savings are wiped clean into illicit off-shore wallets.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Stolen via Fake Web Trading Domains",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "U.S. Department of Justice (Dec 2022)",
+                "count_to": 10000000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Federal agents stepped in, seizing seven domains tied to pig butchering rings.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Millions in stolen funds were traced to these counterfeit trading operations.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "FEDERAL DOMAIN SEIZURE",
+                "title": "7 Malicious Investment Web Applications Seized",
+                "body": null,
+                "highlight": "Seized",
+                "stamp": null,
+                "source": "DOJ District of Massachusetts Press Release",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the subtle red flag on this screen?",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: CUSTOM IN-APP BROWSER DOMAIN",
+                "title": null,
+                "body": "Trade forex and commodities inside your mobile browser. Secure login required.",
+                "highlight": null,
+                "stamp": "In-App Browser",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'SSL', 'value': 'Unverified'}",
+                  "{'label': 'Host', 'value': 'Custom Web D"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "MetaTrader 5 Web Terminal",
+                "url": "mt4-trade-secure-app.top",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Look right at the fake domain link inside the embedded in-app browser.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "freeze_frame",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Your contact used a custom domain instead of an official app store download.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "RED FLAG IDENTIFIED",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Unsolicited contact directing investments",
+                  "Trading on custom unverified web domain",
+                  "Running inside embedded in-app browser",
+                  "Bypassing official Apple / Google App Store"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Protect yourself with two concrete rules right now.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "First, never invest based on recommendations from text contacts or dating matches.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "DEFENSE RULE #1",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Ignore investment tips from text strangers",
+                  "Never trust financial advice from dating app matches",
+                  "Block unsolicited wrong-number texts instantly"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Second, verify any trading platform on the SEC IAPD database or CFTC SMARTCHECK.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always download real financial software directly from official application stores.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "VERIFY BEFORE YOU INVEST",
+                "title": null,
+                "body": "Verify broker licenses on SEC IAPD or CFTC SMARTCHECK before depositing.",
+                "highlight": null,
+                "stamp": "Official Registry",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'SEC IAPD', 'value': 'Verified",
+                  "{'label': 'CFTC', 'value': 'SMARTCHECK'}"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "app_store_clone",
+                "sender": "SEC & CFTC Verified",
+                "url": "adviserinfo.sec.gov",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Next, see how scammers bypass store security in iOS TestFlight & MDM Exploits.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch02_ios_testflight_bypass",
+      "kind": "trap",
+      "chapter_title": "iOS TestFlight & MDM Exploits",
+      "card_kicker": "TRAP #02",
+      "card_subtitle": "Abusing developer beta platforms to bypass App Store security",
+      "hud_chapter_label": "TRAP 02 / 05 - TESTFLIGHT BYPASS",
+      "show_title_card": true,
+      "threat_level": 6,
+      "threat_label": "HIGH",
+      "source_name": "Sophos X-Ops",
+      "source_url": "https://news.sophos.com/en-us/2023/02/01/fraudulent-cryptorom-apps-insert-themselves-into-apple-app-store-and-google-play-store/",
+      "verified_facts": [
+        "Attackers abuse Apple TestFlight and Mobile Device Management (MDM) profiles to sideload unvetted apps.",
+        "Malicious CryptoRom apps like Ace Pro pass initial app store reviews by altering remote server code post-approval.",
+        "Once installed, fake trading interfaces harvest user credentials and private wallet keys directly.",
+        "One documented victim lost $139,000 after downloading a malicious trading app via beta distribution."
+      ],
+      "victim_persona": "commuter",
+      "scammer_persona": "syndicate_operator",
+      "authority_persona": "it_security",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Imagine losing one hundred thirty-nine thousand dollars on your morning commute.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Sophos cybersecurity researchers exposed a terrifying new iPhone bypass.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "TRAP #02",
+                "title": "Sophos Exposes TestFlight Crypto Bypasses",
+                "body": "Threat actors exploit Apple beta infrastructure to deliver fraudulent crypto applications.",
+                "highlight": "TestFlight Crypto Bypasses",
+                "stamp": null,
+                "source": "Sophos X-Ops Research",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Attackers are abusing Apple developer tools to dodge security checks.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cafe_wifi",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "Fake apps like Ace Pro sneak straight past App Store defenses.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "Cryptorom Exploitation Dossier",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Target: iOS Users",
+                  "App Name: Ace Pro",
+                  "Vector: TestFlight & MDM",
+                  "Loss: $139,000"
+                ],
+                "item_labels": [
+                  "Target",
+                  "App Name",
+                  "Vector",
+                  "Loss"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "And victims don't realize until their entire wallet balance vanishes.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "It starts with an online contact convincing you to trade crypto.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "They send a link and tell you to download Apple TestFlight.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "BETA INVITE PROMPT",
+                "title": null,
+                "body": "Download Apple TestFlight first, then open our exclusive trading node link.",
+                "highlight": "Apple TestFlight",
+                "stamp": "Today 10:14 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms_chat",
+                "sender": "+1 (555) 019-2834",
+                "url": "testflight.apple.com/join/crypto-v2",
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Behind the scenes, attackers abuse developer beta distribution systems.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Or they prompt you to install custom enterprise device profiles.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Bypass Review",
+                  "Deploy Profile",
+                  "Switch Remote Code",
+                  "Drain Wallet"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "shield",
+                  "phone",
+                  "server",
+                  "money"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "During Apple review, the app displays a harmless benign screen.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cafe_wifi",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Once installed, remote servers switch code to a fake trading portal.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "FAKE TRADING INTERFACE",
+                "title": null,
+                "body": "Exclusive Beta Trading Terminal loaded. Enter your private seed phrase to start.",
+                "highlight": null,
+                "stamp": "Live Sync",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Status', 'value': 'Beta Termi"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "Ace Pro Exchange",
+                "url": "acepro-trade-beta.net",
+                "amount": "$139,000",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The app looks real, but quietly steals every single key.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You enter your credentials believing you're seeing real market gains.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Instantly, attackers drain your deposits straight into illicit wallets.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Single Victim Loss via TestFlight Scam",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "Sophos X-Ops Cryptorom Report",
+                "count_to": 139000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "One documented Sophos victim lost one hundred thirty-nine thousand dollars.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "No recovery buttons, no consumer protection, and no app review warning.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNAUTHORIZED DRAIN",
+                "title": null,
+                "body": "Warning: Total account balance drained to external address.",
+                "highlight": null,
+                "stamp": "Just now",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Transfer', 'value': '139,000"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_wallet_alert",
+                "sender": "Wallet Vault Alert",
+                "url": "blockchain.info/tx/0x91a",
+                "amount": "$139,000.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The attacker used Apple's own developer pipeline against the user.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag inside these device settings?",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: CUSTOM ENTERPRISE PROFILE",
+                "title": null,
+                "body": "Install Enterprise Profile: Global Trading Node Inc. Allow remote management?",
+                "highlight": "Enterprise Profile",
+                "stamp": "System Request",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Developer Profile', 'value':"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "os_settings",
+                "sender": "iOS Device Management",
+                "url": "settings/profiles/manage",
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "Look closely at the requested profile: unverified third party enterprise management.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Legitimate financial platforms never ask for custom beta profile installations.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "TestFlight Exploit Sequence",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Initial Review (Benign App)",
+                  "User Installs TestFlight",
+                  "Remote Code Alteration",
+                  "Credential & Key Harvesting"
+                ],
+                "item_labels": [
+                  "Step 1",
+                  "Step 2",
+                  "Step 3",
+                  "Step 4"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If an app requires TestFlight or configuration profiles, it's a trap.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "CISA and Apple security experts highlight three non-negotiable rules.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Never install developer profiles sent by online acquaintances.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "iOS Beta Protection Rules",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Reject unverified TestFlight invites",
+                  "Never install external MDM profiles",
+                  "Only download signed App Store apps"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Never scan external QR codes for beta software access.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always verify financial applications directly on official store listings.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "VERIFIED DOWNLOAD ONLY",
+                "title": null,
+                "body": "Verified Financial Application. Official distribution only.",
+                "highlight": null,
+                "stamp": "Verified Listing",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "{'label': 'Developer', 'value': 'License"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "app_store_clone",
+                "sender": "Apple App Store",
+                "url": "apps.apple.com/app/verified-trading",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Now you know how fake apps bypass store security.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Next, we uncover the hidden danger of Web3 Smart Contract Approvals.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch03_web3_smart_contract_drain",
+      "kind": "trap",
+      "chapter_title": "Web3 Smart Contract Approvals",
+      "card_kicker": "TRAP #03",
+      "card_subtitle": "Exploiting ERC-20 allowances in self-custody wallet browsers",
+      "hud_chapter_label": "TRAP 03 / 05 - SMART CONTRACTS",
+      "show_title_card": true,
+      "threat_level": 7,
+      "threat_label": "SEVERE",
+      "source_name": "U.S. Department of Justice",
+      "source_url": "https://www.justice.gov/opa/pr/justice-department-seizes-nearly-9-million-crypto-tied-pig-butchering-scam-organization",
+      "verified_facts": [
+        "Scammers instruct victims to connect self-custody wallets to fake DeFi liquidity pools inside Web3 browsers.",
+        "Clicking Receive Voucher triggers an ERC-20 approve() call that grants unlimited spending authority.",
+        "Attackers execute transferFrom() calls weeks later, emptying the wallet without triggering new prompts.",
+        "The DOJ seized $9 million in USDT linked to Southeast Asian networks executing liquidity mining schemes."
+      ],
+      "victim_persona": "student",
+      "scammer_persona": "hoodie_hacker",
+      "authority_persona": "federal_agent",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Imagine losing your entire college tuition savings",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "without ever revealing your private recovery phrase.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "TRAP #03",
+                "title": "Web3 Smart Contract Approvals",
+                "body": null,
+                "highlight": "Smart Contract Approvals",
+                "stamp": null,
+                "source": "U.S. Department of Justice",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "According to federal prosecutors,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "the Department of Justice seized nine million dollars in Tether",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "USDT Seized in Web3 Mining Exploits",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "U.S. Department of Justice",
+                "count_to": 9000000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "linked to fake liquidity mining networks.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "We're counting down to the massive Institutional Embezzlement Drain finale,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "but this threat targets your individual self-custody wallet.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You download a verified self-custody wallet app,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and open a fake liquidity pool link inside its Web3 browser.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "FAKE DEFI POOL NODE",
+                "title": null,
+                "body": "Connect wallet to start liquidity mining pool earning 2% daily yield.",
+                "highlight": null,
+                "stamp": "Today 10:15 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "Web3 Browser",
+                "url": "defi-yield-miner.eth.top",
+                "amount": null,
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "A scammer impersonating a trader guides you through the setup.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "They tell you to click Receive Voucher to collect passive yield.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "DeFi Allowance Trap Mechanics",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Connect Wallet",
+                  "Click Receive Voucher",
+                  "Approve Gas Fee",
+                  "Unlimited Spend Grante"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "globe",
+                  "phone",
+                  "key",
+                  "hacker"
+                ],
+                "attacker_index": 3,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Your wallet prompts you to approve a small gas transaction.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "It looks like a harmless fee of just three dollars.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "LOW NETWORK GAS FEE",
+                "title": null,
+                "body": "Transaction Fee: 0.002 ETH. Confirm voucher claim?",
+                "highlight": null,
+                "stamp": "Today 10:18 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_wallet_alert",
+                "sender": "Smart Contract Request",
+                "url": null,
+                "amount": "$3.40",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Behind the scenes, you signed an ERC-20 approve call,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "granting their smart contract unlimited spending authority.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Weeks pass, and your full wallet balance sits completely untouched.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Then, the scammer's contract executes the transferFrom function.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "Without asking for another confirmation, your tokens vanish.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "USDT Wallet Balance Drained",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "On-Chain Analytics",
+                "count_to": 0.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Gone. Thousands of dollars wiped out in seconds.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag on this approval prompt?",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: UNLIMITED ALLOWANCE REQUEST",
+                "title": null,
+                "body": "Grant Unlimited Spend Limit for USDT tokens to claim pool voucher.",
+                "highlight": "Grant Unlimited Spend Limit",
+                "stamp": "Today 10:18 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "browser_phish",
+                "sender": "Web3 Smart Contract",
+                "url": "defi-yield-miner.eth.top",
+                "amount": null,
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Look at the permission request: Grant Unlimited Spend Limit.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "A legitimate pool never asks for blanket spending authority.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Legitimate liquidity pools never require unlimited spending authority over your tokens.",
+                "highlight": null,
+                "stamp": null,
+                "source": "TrapBlock Security Audit",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "That single click authorized the attacker to pull your entire balance later.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "gamer_bedroom",
+              "camera_move": "freeze_frame",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always read smart contract permission prompts before confirming.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Protecting your self-custody wallet comes down to two steps.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "First, never connect wallets to unverified Web3 browser links.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Second, regularly inspect and revoke token permissions using Revoke.cash.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If your wallet gets drained, watch out for secondary scams.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "NEXT CHAPTER",
+                "title": "Asset Recovery Extortion",
+                "body": null,
+                "highlight": "Asset Recovery Extortion",
+                "stamp": null,
+                "source": "FBI IC3 Warning",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Because once you're desperate, fraudsters pivot directly into Asset Recovery Extortion.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch04_fake_recovery_agents",
+      "kind": "trap",
+      "chapter_title": "Asset Recovery Extortion",
+      "card_kicker": "TRAP #04",
+      "card_subtitle": "Re-targeting drained victims with fake blockchain recovery portals",
+      "hud_chapter_label": "TRAP 04 / 05 - RECOVERY FRAUD",
+      "show_title_card": true,
+      "threat_level": 9,
+      "threat_label": "CRITICAL",
+      "source_name": "FBI IC3",
+      "source_url": "https://www.ic3.gov/Media/Y2023/PSA230811",
+      "verified_facts": [
+        "Scammers harvest victim lists from underground forums or re-target previous victims on social media.",
+        "Fake recovery services display fabricated tracking portals that claim stolen crypto has been located.",
+        "Fraudulent agents demand upfront fees between $5,000 and $50,000 for network gas or tax release.",
+        "FBI IC3 issued a public advisory warning that secondary recovery losses routinely exceed $100,000 per victim."
+      ],
+      "victim_persona": "shop_owner",
+      "scammer_persona": "fake_agent",
+      "authority_persona": "bank_fraud_team",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "You've already lost your life savings to an online trading scam",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and your small business is hanging by a thread.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Suddenly a social media message offers hope",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNSOLICITED SOCIAL MEDIA RECOVERY",
+                "title": null,
+                "body": "We traced your stolen assets to an offshore crypto pool. Click to initiate node recovery.",
+                "highlight": null,
+                "stamp": "Today 11:20 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Node Status: Located",
+                  "Recovery Cost: $5,000"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Recovery Agent",
+                "url": "crypto-node-trace.org",
+                "amount": "$0.00",
+                "flag": "url"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "from a private crypto recovery portal.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "front_door_delivery",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "FBI IC3 warnings confirm syndicate groups harvest victim lists from underground forums.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "FBI IC3 RECOVERY FRAUD ALERT",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Victim Retargeting",
+                  "Fake Blockchain Dashboards",
+                  "Upfront Fee Extortion",
+                  "Secondary Losses > $100k"
+                ],
+                "item_labels": [
+                  "METHOD",
+                  "TOOL",
+                  "TRAP",
+                  "IMPACT"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Federal investigators reveal secondary recovery scams retarget desperate victims daily.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "A suave blockchain recovery agent reaches out over an encrypted chat,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "showing interactive visual dashboards tracking your stolen coins to an offshore wallet.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "data_packets"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The agent claims an offshore node has locked your assets,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": "Fake Asset Recovery Flow",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Scammer Re-targets",
+                  "Fake Node Visuals",
+                  "Upfront Gas Fee",
+                  "Wallet Drained Again"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "user",
+                  "server",
+                  "money",
+                  "lock"
+                ],
+                "attacker_index": 1,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "but releasing the wallet requires five thousand dollars in upfront gas fees.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Desperate to get your hard-earned money back,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UPFRONT WIRE RETAINER",
+                "title": null,
+                "body": "Wire transfer of $5,000.00 to Crypto Node Services completed.",
+                "highlight": null,
+                "stamp": "Today 1:15 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Recipient: Recovery Services",
+                  "Fee Type: Network Retainer"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_wallet_alert",
+                "sender": "First National Bank",
+                "url": "bank-online.com",
+                "amount": "$5,000.00",
+                "flag": "amount"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "you wire the requested retainer fee straight away.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The platform portal displays a fake release bar loading in real time,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "promising a full node unlock within hours.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "server_rack_room",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "FBI IC3 data shows secondary recovery losses routinely exceed one hundred thousand dollars per victim.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Average Secondary Loss Per Victim",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI IC3 Advisory PSA230811",
+                "count_to": 100000.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "The scammer demands another ten thousand for network tax release,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "smug_nod",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "and when you finally run out of funds,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "leaving your business accounts completely empty,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "checkout_counter",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "the portal vanishes and the agent blocks your number completely.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "freeze_frame",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "You've just been double-dipped by the exact syndicate that robbed you first.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "TRAPBLOCK INVESTIGATION",
+                "title": "Double-Dipping Syndicates Drain Victims Twice",
+                "body": "Secondary crypto recovery scams exploit desperation with fake network release portals.",
+                "highlight": "Double-Dipping Syndicates Drain Victims Twice",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the payment request demanding an upfront gas retainer.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: UPFRONT GUARANTEED RECOVERY FEE",
+                "title": null,
+                "body": "Stolen node identified! Pay upfront gas retainer of $5,000 to release locked assets.",
+                "highlight": "upfront gas retainer",
+                "stamp": "Today 3:45 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Gas Fee: $5,000",
+                  "Tax Release: $10,000"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "phishing_web",
+                "sender": "Blockchain Recovery Portal",
+                "url": "node-release-portal.com",
+                "amount": "$5,000.00",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Private recovery firms cannot reverse blockchain transactions or hack backend network nodes.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Any service promising guaranteed crypto recovery for an upfront fee is an absolute fraud.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "No private agency can hack back stolen cryptocurrency or reverse blockchain transactions for an upfront fee.",
+                "highlight": null,
+                "stamp": null,
+                "source": "FBI IC3 Public Advisory",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "First, report original losses directly to the FBI IC3 immediately.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Asset Recovery Defense Steps",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Report losses to FBI IC3 immediately",
+                  "Block all social media recovery agents",
+                  "Never pay upfront retainer fees or taxes"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Second, block any social media accounts claiming they can hack back stolen funds.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Third, never pay upfront retainer fees or taxes to recover crypto assets.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Now, let's look at how these scams reach executive boards in Institutional Embezzlement Drain.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch05_institutional_executive_drain",
+      "kind": "trap",
+      "chapter_title": "Institutional Embezzlement Drain",
+      "card_kicker": "TRAP #05",
+      "card_subtitle": "Executive spear-phishing and high-value wire control bypass",
+      "hud_chapter_label": "TRAP 05 / 05 - EXECUTIVE DRAIN",
+      "show_title_card": true,
+      "threat_level": 10,
+      "threat_label": "MAXIMUM",
+      "source_name": "U.S. Department of Justice",
+      "source_url": "https://www.justice.gov/usao-ks/pr/former-kansas-bank-ceo-sentenced-24-years-prison-insider-embezzlement-scheme-caused",
+      "verified_facts": [
+        "Targeted confidence manipulation convinces senior financial executives to join off-channel investment schemes.",
+        "Executives override internal financial controls to execute multi-million dollar institutional wires.",
+        "Former CEO Shan Hanes embezzled $47.1 million across 10 wire transfers between May and July 2023.",
+        "Hanes received a 289-month federal prison sentence after the wire transfers forced bank liquidation."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "syndicate_boss",
+      "authority_persona": "judge",
+      "blocks": [
+        {
+          "mood": "investigate",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "An entire FDIC-insured bank collapsed",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "after its chief executive fell for an off-channel pitch.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "DOJ CASE FILING",
+                "title": "Kansas Bank CEO Embezzles 47.1M In Crypto Scheme",
+                "body": null,
+                "highlight": "47.1M",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Federal prosecutors confirmed Shan Hanes,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "the veteran CEO of Heartland Tri-State Bank,",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "case_file",
+                "kicker": null,
+                "title": "Heartland Tri-State Bank Collapse",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Shan Hanes (CEO)",
+                  "10 Outbound Wires",
+                  "July 28, 2023 FDIC Failure"
+                ],
+                "item_labels": [
+                  "Target",
+                  "Method",
+                  "Outcome"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "secretly funneled tens of millions into scam crypto pools.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "It took ten wire transfers across just eight weeks.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Total Embezzled Bank Reserves",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "U.S. Department of Justice",
+                "count_to": 47.1,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "cash_drain"
+            }
+          ]
+        },
+        {
+          "mood": "tension",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "The syndicate contacted him on an unmonitored messaging app,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "promising guaranteed returns on exclusive digital asset vaults.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "UNVETTED INVESTMENT PITCH",
+                "title": null,
+                "body": "Mr. Hanes, the high-yield staking pool closes in two hours. Send wire directly to secure allocations.",
+                "highlight": "Send wire directly",
+                "stamp": "Today 11:42 AM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Urgent Pool Deposit",
+                  "Guaranteed 35% Yield"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "sms_chat",
+                "sender": "+1 (316) 555-0182",
+                "url": "tri-state-vault.eth",
+                "amount": "$6,700,000",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "To fund the trades, he personally bypassed institutional checks,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "ordering staff to push multimillion-dollar wires without dual review.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Executive Chat",
+                  "Bypass Controls",
+                  "Scam Crypto Pool"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "chat",
+                  "lock",
+                  "money"
+                ],
+                "attacker_index": 2,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "The criminal ring received the bank deposits",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "glowing_cable"
+              ],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "and washed every dollar through unhosted wallets.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "crypto_tunnel",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "cash_flying",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "cash_stacks"
+              ],
+              "sfx": "glitch_zap"
+            }
+          ]
+        },
+        {
+          "mood": "impact",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "By July 2023, the institution was wiped clean.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "warning_stamp"
+              ],
+              "sfx": "cash_drain"
+            },
+            {
+              "narration_text": "Regulators stepped in and shut down the bank completely.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "timeline",
+                "kicker": null,
+                "title": "Heartland Liquidation Collapse",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "May 2023",
+                  "July 2023",
+                  "July 28, 2023"
+                ],
+                "item_labels": [
+                  "Wires Begin",
+                  "$47.1M Out",
+                  "FDIC Closes Bank"
+                ],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Federal agents unraveled the paper trail,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "exposing catastrophic compliance failures inside the executive suite.",
+              "hold_sec": 0.3,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "Defendant abused his position of trust to embezzle tens of millions, driving an insured bank into total liquidation.",
+                "highlight": null,
+                "stamp": null,
+                "source": "DOJ Sentencing Memorandum",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Hanes received twenty-four years in federal prison.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "courtroom_jail",
+              "camera_move": "freeze_frame",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "victim",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Twenty-four years. Gone in eight weeks.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Months In Federal Prison Imposed",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "U.S. District Court of Kansas",
+                "count_to": 289.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            }
+          ]
+        },
+        {
+          "mood": "freeze",
+          "pause_after_sec": 0.8,
+          "shots": [
+            {
+              "narration_text": "Pause. Can you spot the red flag? Look at the authorization: a single executive overriding dual compliance protocols based entirely on an off-channel text.",
+              "hold_sec": 0.5,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "RED FLAG: DUAL-CONTROL OVERRIDE",
+                "title": null,
+                "body": "EXEC OVERRIDE: Outbound wire $10,300,000 approved via CEO personal chat order without secondary compliance signoff.",
+                "highlight": "approved via CEO personal chat order",
+                "stamp": "Jul 07 2:15 PM",
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Dual Approval: BYPASSED",
+                  "Authorization: CEO SOLO"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "bank_alert",
+                "sender": "Heartland Tri-State Wire Desk",
+                "url": "internal-wire.bank-elkhart.net",
+                "amount": "$10,300,000",
+                "flag": "body"
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "record_scratch"
+            },
+            {
+              "narration_text": "No legitimate financial institution ever waives dual authorization,",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "no matter who signs the order.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "bank_vault",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "presenting",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [
+                "lock_icon"
+              ],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "To prevent institutional drain, enforce hard controls.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Mandate hard dual-key authorization that cannot be bypassed by any executive.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Mandatory Institutional Safeguards",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Hard Dual-Key Wire Controls",
+                  "Zero Out-of-Band Chat Authorization",
+                  "Mandatory Board Crypto Audits"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Never permit wire transfers initiated through unmonitored personal messaging channels.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "office_hr_desk",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Now, lock down your personal accounts in our ultimate Consumer Defense Playbook.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch06_defense_playbook",
+      "kind": "defense",
+      "chapter_title": "Consumer Defense Playbook",
+      "card_kicker": "THE PLAYBOOK",
+      "card_subtitle": "3-step checklist to identify and block pig butchering attack chains",
+      "hud_chapter_label": "DEFENSE PLAYBOOK",
+      "show_title_card": true,
+      "threat_level": null,
+      "threat_label": null,
+      "source_name": "Financial Crimes Enforcement Network",
+      "source_url": "https://www.fincen.gov/sites/default/files/advisories/2023-09-08/FinCEN_Alert_Pig_Butchering_IA_Final_508.pdf",
+      "verified_facts": [
+        "Verify investment platforms using SEC IAPD database or CFTC SMARTCHECK prior to transferring funds.",
+        "Never install iOS configuration profiles, MDM management, or TestFlight apps from unknown third parties.",
+        "Audit active Web3 contract approvals regularly via Revoke.cash and reject unlimited spending permissions.",
+        "FinCEN Advisory FIN-2023-A005 mandates dual-authorization and behavioral monitoring on uncharacteristic crypto wires."
+      ],
+      "victim_persona": "office_worker",
+      "scammer_persona": "syndicate_operator",
+      "authority_persona": "consumer_advocate",
+      "blocks": [
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Welcome to the sixty second playbook to lock down your assets.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Pig butchering rings move fast, but you can shut them down instantly.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "headline",
+                "kicker": "THE PLAYBOOK",
+                "title": "Consumer Defense Playbook",
+                "body": "3-step checklist to identify and block pig butchering attack chains",
+                "highlight": "Consumer Defense Playbook",
+                "stamp": null,
+                "source": "Financial Crimes Enforcement Network",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Step one: never trust an unverified trading platform.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Always check the SEC IAPD database or CFTC SMARTCHECK before transferring a single dollar.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "checklist",
+                "kicker": null,
+                "title": "Step 1: Verify Trading Platforms",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Check SEC IAPD database",
+                  "Search CFTC SMARTCHECK registry",
+                  "Reject unvetted trading links"
+                ],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "If a platform isn't listed, your money is going straight to a scam wallet.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Regulated brokers will always appear on official government registries.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Step two: block backdoor app installs.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "Scammers use Apple TestFlight and hidden MDM profiles to bypass App Store safety checks.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "flow",
+                "kicker": null,
+                "title": null,
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [
+                  "Abuse TestFlight",
+                  "Sideload App",
+                  "Drain Assets"
+                ],
+                "item_labels": [],
+                "item_icons": [
+                  "phone",
+                  "laptop",
+                  "money"
+                ],
+                "attacker_index": 0,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "glitch_zap"
+            },
+            {
+              "narration_text": "Never install enterprise profiles or unknown beta apps from strangers.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "shake_impact",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "panic_wave",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "And if you use Web3 wallets, check your active approvals right now.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "hacker_den",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "scammer",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "typing_fast"
+            },
+            {
+              "narration_text": "Audit your smart contract allowances on Revoke.cash and revoke unlimited spending permissions.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "stat",
+                "kicker": null,
+                "title": "Revoke Unlimited Approvals on Revoke.cash",
+                "body": null,
+                "highlight": null,
+                "stamp": null,
+                "source": "TrapBlock Security Research",
+                "count_to": 100.0,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "alarm_ping"
+            },
+            {
+              "narration_text": "Otherwise, attackers can execute direct transfers and drain your crypto balance silently.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "typing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "defense",
+          "pause_after_sec": 0.2,
+          "shots": [
+            {
+              "narration_text": "Step three: rely on institutional wire controls.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            },
+            {
+              "narration_text": "FinCEN Advisory FIN-2023-A005 mandates dual-authorization on uncharacteristic crypto wire transfers.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "quote",
+                "kicker": null,
+                "title": null,
+                "body": "FinCEN Advisory FIN-2023-A005 mandates dual-authorization and behavioral monitoring on uncharacteristic crypto wires.",
+                "highlight": null,
+                "stamp": null,
+                "source": "Financial Crimes Enforcement Network",
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": null,
+                "sender": null,
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "If your bank flags a wire, stop immediately and talk to fraud supervisors.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "split_screen_call",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "left",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                },
+                {
+                  "role": "scammer",
+                  "slot": "right",
+                  "face": "calm",
+                  "anim": "answering_call",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "phone_buzz"
+            },
+            {
+              "narration_text": "And if you receive a suspicious wrong-number text, forward it to 7726 to report spam.",
+              "hold_sec": 0.4,
+              "beat_label": null,
+              "graphic": {
+                "type": "phone",
+                "kicker": "REPORT SPAM TO CARRIER",
+                "title": null,
+                "body": "Forward suspicious wrong-number text to 7726 to report spam",
+                "highlight": "7726 to report spam",
+                "stamp": null,
+                "source": null,
+                "count_to": null,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "items": [],
+                "item_labels": [],
+                "item_icons": [],
+                "attacker_index": null,
+                "accent": null,
+                "phone_template": "report_spam",
+                "sender": "7726",
+                "url": null,
+                "amount": null,
+                "flag": null
+              },
+              "set_id": null,
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "pop_msg"
+            },
+            {
+              "narration_text": "Catching these signals early breaks the scam syndicate's entire attack chain.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "cyber_ops_center",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "authority",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "mood": "resolve",
+          "pause_after_sec": 0.3,
+          "shots": [
+            {
+              "narration_text": "A single smart move stops a multi-million dollar fraud in its tracks.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "dramatic_zoom",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "bass_drop"
+            },
+            {
+              "narration_text": "Which of these five fake app traps almost got you?",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "living_room_night",
+              "camera_move": "orbit_reveal",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "victim",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "staring_at_phone",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Drop your story in the comments below.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "whip_pan",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "pointing",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "none"
+            },
+            {
+              "narration_text": "Stay alert, lock your approvals, and stay protected with TrapBlock.",
+              "hold_sec": 0.0,
+              "beat_label": null,
+              "graphic": null,
+              "set_id": "host_studio",
+              "camera_move": "static",
+              "composition_mode": null,
+              "ui_type": null,
+              "actors": [
+                {
+                  "role": "host",
+                  "slot": "center",
+                  "face": "calm",
+                  "anim": "idle",
+                  "accessory": null,
+                  "color_hex": null
+                }
+              ],
+              "screen_ui": null,
+              "props": [],
+              "sfx": "whoosh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "description": "Shared persistent anti-repetition and publishing ledger for TrapBlock Shorts & Long-Form.",
-  "updated_at_utc": "2026-12-27T19:36:14Z",
+  "updated_at_utc": "2026-12-29T16:09:04Z",
   "entries": [
     {
       "id": "2026_12_03_fake_meta_ads_manager_apps_in_app_store_st",
@@ -559,6 +559,33 @@
       "parent_longform_youtube_id": null,
       "outro_style": null,
       "sfx_pack": null
+    },
+    {
+      "id": "2026_12_29_how_a_whatsapp_scam_drained_47m_and_crashed_a_ba",
+      "date_utc": "2026-12-29T16:09:04Z",
+      "format": "longform",
+      "topic_slug": "how_a_whatsapp_scam_drained_47m_and_crashed_a_ba",
+      "headline": "How a WhatsApp Scam Drained $47M and Crashed a Bank",
+      "archetype_or_structure": "ANATOMY_OF_A_HEIST",
+      "theme_id": "arctic_forensic",
+      "ui_types": [
+        "app_store_clone",
+        "bank_alert",
+        "bank_wallet_alert",
+        "browser_phish",
+        "os_settings",
+        "phishing_web",
+        "report_spam",
+        "sms",
+        "sms_chat"
+      ],
+      "music_id": "cyber_tension",
+      "youtube_video_id": null,
+      "instagram_media_id": null,
+      "status": "rendering",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": "cinematic_punch"
     }
   ]
 }

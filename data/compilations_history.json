@@ -84,6 +84,21 @@
       "privacy_status": "public",
       "thumbnail_uploaded": true,
       "caption_uploaded": true
+    },
+    {
+      "documentary_id": "2026_12_29_how_a_whatsapp_scam_drained_47m_and_crashed_a_ba",
+      "title": "How a WhatsApp Scam Drained $47M and Crashed a Bank",
+      "published_at_utc": "2026-12-29T17:09:03Z",
+      "chapter_count": 7,
+      "total_duration_sec": 762.79,
+      "measured_lufs": -14.18,
+      "narration_engine": "kokoro",
+      "youtube_id": "FQszZboBGNY",
+      "youtube_url": "https://www.youtube.com/watch?v=FQszZboBGNY",
+      "privacy_status": "private",
+      "publish_at": "2026-12-29T17:39:00Z",
+      "thumbnail_uploaded": true,
+      "caption_uploaded": true
     }
   ]
 }

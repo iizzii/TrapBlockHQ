@@ -75,8 +75,8 @@ export function updateCamera(camera, opts) {
     const lookY = isPortrait ? 1.88 : phoneY;
 
     let dist = baseDist;
-    let yaw = Math.sin(progress * Math.PI) * (shotIndex % 2 === 0 ? 0.07 : -0.07);
-    let posY = lookY + 0.12;
+    let yaw = Math.sin(progress * Math.PI) * (shotIndex % 2 === 0 ? 0.09 : -0.09);
+    let posY = lookY + 0.12 + Math.sin(progress * Math.PI) * 0.16;
     let rollZ = 0;
     const fov = baseFov;
 
@@ -89,7 +89,7 @@ export function updateCamera(camera, opts) {
       rollZ = (1 - easeOutCubic(clamp(localT / 0.26, 0, 1))) * dir * 0.04;
     } else if (move === "orbit_reveal") {
       const dir = shotIndex % 2 === 0 ? 1 : -1;
-      yaw = lerp(-0.18 * dir, 0.18 * dir, easeInOutQuad(progress));
+      yaw = lerp(-0.14 * dir, 0.14 * dir, easeInOutQuad(progress));
     } else if (move === "freeze_frame") {
       const punch = easeOutCubic(clamp(localT / 0.14, 0, 1));
       const creep = Math.max(0, localT - 1.1) * 0.09;
@@ -226,7 +226,8 @@ export function updateCamera(camera, opts) {
       const dir = (shotIndex + setRepeatIndex) % 2 === 0 ? 1 : -1;
       azimuth = lerp(-0.54 * dir, 0.54 * dir, easeInOutQuad(progress));
       dist = Math.max(minActorDist, baseDist - 0.25);
-      posY = lerp(2.62, 1.74, progress);
+      posY = lerp(3.15, 1.75, easeInOutQuad(progress));
+      fov = baseFov + 3;
       break;
     }
     case "freeze_frame": {

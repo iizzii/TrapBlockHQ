@@ -24,6 +24,7 @@ import {
   makeToonMaterial,
 } from "./materials.js";
 import { createHeroPhoneMesh } from "./screen_ui.js";
+import { attachWorldBackdrop } from "./world_backdrop.js";
 
 function addBaseFloor(group, colorA, colorB, lineColor, width = 14, depth = 12, y = 0) {
   const tex = makeGridFloorTexture(colorA, colorB, lineColor, 8);
@@ -38,28 +39,105 @@ function addBaseFloor(group, colorA, colorB, lineColor, width = 14, depth = 12, 
   return tex;
 }
 
-function addBackdropWalls(group, backColor, sideColor, accentStripColor = null) {
-  const backWall = new THREE.Mesh(
-    new THREE.BoxGeometry(14, 9, 0.35),
+function addBackdropWalls(group, backColor, sideColor, accentStripColor = null, wallStyle = "panoramic") {
+  if (wallStyle === "closed") {
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 9, 0.35),
+      makeToonMaterial(backColor)
+    );
+    backWall.position.set(0, 4.3, -3.2);
+    backWall.receiveShadow = true;
+    group.add(backWall);
+
+    for (const sx of [-5.2, 5.2]) {
+      const side = new THREE.Mesh(
+        new THREE.BoxGeometry(0.35, 9, 10),
+        makeToonMaterial(sideColor)
+      );
+      side.position.set(sx, 4.3, 1.0);
+      side.receiveShadow = true;
+      group.add(side);
+    }
+
+    if (accentStripColor !== null) {
+      const baseboard = new THREE.Mesh(
+        new THREE.BoxGeometry(13.6, 0.14, 0.12),
+        makeGlowMaterial(accentStripColor, 0.9)
+      );
+      baseboard.position.set(0, 0.1, -3.0);
+      group.add(baseboard);
+    }
+    return;
+  }
+
+  if (wallStyle === "open") {
+    // Unobstructed outdoor street vista: low accent curb/rail only
+    const curb = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 0.45, 0.32),
+      makeToonMaterial(backColor)
+    );
+    curb.position.set(0, 0.22, -3.2);
+    curb.receiveShadow = true;
+    group.add(curb);
+    if (accentStripColor !== null) {
+      const rail = new THREE.Mesh(
+        new THREE.BoxGeometry(13.6, 0.1, 0.12),
+        makeGlowMaterial(accentStripColor, 0.85)
+      );
+      rail.position.set(0, 0.48, -3.06);
+      group.add(rail);
+    }
+    return;
+  }
+
+  if (wallStyle === "facade") {
+    // Compact central architectural facade so open skylines/neighborhoods shine on both sides & above
+    const panel = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 5.0, 0.35),
+      makeToonMaterial(backColor)
+    );
+    panel.position.set(0, 2.5, -3.2);
+    panel.receiveShadow = true;
+    group.add(panel);
+    if (accentStripColor !== null) {
+      const baseboard = new THREE.Mesh(
+        new THREE.BoxGeometry(4.6, 0.14, 0.12),
+        makeGlowMaterial(accentStripColor, 0.9)
+      );
+      baseboard.position.set(0, 0.1, -3.0);
+      group.add(baseboard);
+    }
+    return;
+  }
+
+  // Default "panoramic": open terrace/loft framing with low knee-wall, slim corner columns & top beam
+  const kneeWall = new THREE.Mesh(
+    new THREE.BoxGeometry(10.0, 1.1, 0.32),
     makeToonMaterial(backColor)
   );
-  backWall.position.set(0, 4.3, -3.2);
-  backWall.receiveShadow = true;
-  group.add(backWall);
+  kneeWall.position.set(0, 0.55, -3.2);
+  kneeWall.receiveShadow = true;
+  group.add(kneeWall);
 
-  for (const sx of [-5.2, 5.2]) {
-    const side = new THREE.Mesh(
-      new THREE.BoxGeometry(0.35, 9, 10),
+  for (const cx of [-4.7, 4.7]) {
+    const col = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 5.4, 0.42),
       makeToonMaterial(sideColor)
     );
-    side.position.set(sx, 4.3, 1.0);
-    side.receiveShadow = true;
-    group.add(side);
+    col.position.set(cx, 2.7, -3.2);
+    group.add(col);
   }
+
+  const headerBeam = new THREE.Mesh(
+    new THREE.BoxGeometry(9.82, 0.32, 0.4),
+    makeToonMaterial(sideColor)
+  );
+  headerBeam.position.set(0, 5.2, -3.2);
+  group.add(headerBeam);
 
   if (accentStripColor !== null) {
     const baseboard = new THREE.Mesh(
-      new THREE.BoxGeometry(13.6, 0.14, 0.12),
+      new THREE.BoxGeometry(9.6, 0.12, 0.12),
       makeGlowMaterial(accentStripColor, 0.9)
     );
     baseboard.position.set(0, 0.1, -3.0);
@@ -336,7 +414,7 @@ function buildBankVault() {
   const group = new THREE.Group();
   const disposables = [];
   disposables.push(addBaseFloor(group, "#334155", "#1e293b", "#475569"));
-  addBackdropWalls(group, 0x334155, 0x1e293b, 0xfacc15);
+  addBackdropWalls(group, 0x334155, 0x1e293b, 0xfacc15, "facade");
 
   // Giant circular metallic vault door
   const doorGroup = new THREE.Group();
@@ -615,7 +693,7 @@ function buildAtmStreet(screenTexture) {
   const group = new THREE.Group();
   const disposables = [];
   disposables.push(addBaseFloor(group, "#334155", "#273449", "#1e293b"));
-  addBackdropWalls(group, 0x475569, 0x334155, 0x38bdf8);
+  addBackdropWalls(group, 0x475569, 0x334155, 0x38bdf8, "open");
 
   // Yellow street curb stripe
   const curb = new THREE.Mesh(new THREE.BoxGeometry(12, 0.12, 0.35), makeToonMaterial(0xfacc15));
@@ -896,12 +974,12 @@ function buildFrontDoorDelivery() {
   const group = new THREE.Group();
   const disposables = [];
   disposables.push(addBaseFloor(group, "#57534e", "#44403c", "#292524"));
-  addBackdropWalls(group, 0x3b82f6, 0x1d4ed8, 0xfef08a);
+  addBackdropWalls(group, 0x3b82f6, 0x1d4ed8, 0xfef08a, "facade");
 
-  // Horizontal siding planks accent
+  // Horizontal siding planks accent (flush on central house facade)
   for (let y = 0.6; y <= 4.8; y += 0.6) {
     const strip = new THREE.Mesh(
-      new THREE.BoxGeometry(11, 0.04, 0.05),
+      new THREE.BoxGeometry(4.5, 0.04, 0.05),
       makeToonMaterial(0x1e40af)
     );
     strip.position.set(0, y, -3.0);
@@ -1245,7 +1323,7 @@ function buildParkingLotQr(screenTexture) {
   const group = new THREE.Group();
   const disposables = [];
   disposables.push(addBaseFloor(group, "#374151", "#2f3846", "#1f2937"));
-  addBackdropWalls(group, 0x1e293b, 0x172033, 0x38bdf8);
+  addBackdropWalls(group, 0x1e293b, 0x172033, 0x38bdf8, "open");
 
   // Painted parking bay lines
   for (const lx of [-3.6, -1.6, 1.9, 3.9]) {
@@ -1254,18 +1332,8 @@ function buildParkingLotQr(screenTexture) {
     group.add(line);
   }
 
-  // City building windows on the back wall
-  const rng = createRng(1515);
+  // Real 3D downtown skyline sits behind the open lot via world_backdrop.js
   const windows = [];
-  for (let i = 0; i < 22; i++) {
-    const w = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.42, 0.3),
-      makeGlowMaterial(rng() > 0.35 ? 0xfde68a : 0x38bdf8, 0.85)
-    );
-    w.position.set(-4.6 + (i % 11) * 0.92, 3.4 + Math.floor(i / 11) * 0.9, -3.0);
-    group.add(w);
-    windows.push({ mesh: w, phase: rng() * 6.28 });
-  }
 
   // Pay station kiosk with an embedded screen (accepts screen_ui) and a QR sticker
   const kiosk = makeOutlinedBox(1.35, 3.1, 0.9, 0x0f766e);
@@ -1474,7 +1542,7 @@ function buildHostStudio() {
   const group = new THREE.Group();
   const disposables = [];
   disposables.push(addBaseFloor(group, "#161c28", "#111620", "#243248"));
-  addBackdropWalls(group, 0x141a26, 0x0f141d, null);
+  addBackdropWalls(group, 0x141a26, 0x0f141d, null, "closed");
 
   const pulsing = [];
   const strip = (w, h, d, color, x, y, z, opacity = 0.95) => {
@@ -1669,5 +1737,9 @@ const SET_BUILDERS = {
 
 export function createMiniSet(setId, screenTexture, options = {}) {
   const builder = SET_BUILDERS[setId] || buildLivingRoomNight;
-  return builder(screenTexture, options);
+  const miniSet = builder(screenTexture, options);
+  if (options.worldBackdrop !== false) {
+    attachWorldBackdrop(miniSet, setId, options);
+  }
+  return miniSet;
 }

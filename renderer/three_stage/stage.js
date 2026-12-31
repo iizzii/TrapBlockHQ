@@ -260,12 +260,16 @@ function mountShot(shotIdx) {
   const phonePip = hasPhoneUi && !isFullHero && !isSplitStack && shot.phone_ui.mode !== "takeover";
 
   // Build mini-set & lights
+  const shotUiType =
+    shot.ui_type || (shot.screen_ui && shot.screen_ui.type) || (shot.phone_ui && shot.phone_ui.template) || null;
+  const themeObj = state.storyboard && typeof state.storyboard.theme === "object" ? state.storyboard.theme : null;
   const miniSet = createMiniSet(shot.set_id, state.screenSurface.texture, {
     isCallShot,
     hidePhone: hasPhoneUi || isCutaway,
+    theme: themeObj,
+    shotUiType,
   });
   applyGradeToSet(miniSet, state.grade, shot.set_id);
-  const themeObj = state.storyboard && typeof state.storyboard.theme === "object" ? state.storyboard.theme : null;
   if (themeObj && themeObj.bg_hex) {
     miniSet.background = new THREE.Color(themeObj.bg_hex);
     if (miniSet.fog && themeObj.env_fog_hex) {
@@ -509,7 +513,7 @@ async function initScene(storyboard, options = {}) {
   state.renderer.setSize(width, height, false);
 
   if (!state.camera) {
-    state.camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 60);
+    state.camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 140);
   }
   state.camera.aspect = width / height;
   state.camera.updateProjectionMatrix();

@@ -333,24 +333,24 @@ def _make_demo_short_storyboard(
     }
 
     is_dual = arch == ShortArchetype.DUAL_VIEW_ANATOMY
-    # 16 brisk screen-first shots (~32s total, 81% SCREEN_FULL_HERO, 12.5% CHARACTER_CUTAWAY, 6.5% SPLIT_STACK_VERTICAL)
-    # Uses 5 distinct set_ids (giant_phone_ui, living_room_night, hacker_den, bank_vault, cyber_ops_center)
+    # 16 brisk screen-first shots (~32s total, 82% SCREEN_FULL_HERO, 11.8% CHARACTER_CUTAWAY, 6.2% SPLIT_STACK_VERTICAL)
+    # Showcases 8 distinct bigger-world outdoor & panoramic biomes (street, boulevard, suburban, rooftop, plaza, cyber megacity)
     shot_specs: list[tuple[str, str, float, str, str, CompositionMode, str | None, str | None, list[dict[str, Any]], dict[str, Any] | None, dict[str, Any] | None, str, str]] = [
         ("hook", hook_lines[arch], 2.0, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui_def if arch == ShortArchetype.DEFENSE_FIRST_HOOK else ui1, "victim" if is_dual else None, [], s1_screen, s1_phone, "pop_msg", "tense_pulse"),
-        ("setup", "Look closely at the top line on this screen.", 2.0, "giant_phone_ui", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "whoosh", "tense_pulse"),
-        ("setup", "At first glance the logo and colors match perfectly.", 2.0, "giant_phone_ui", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "none", "tense_pulse"),
-        ("setup", "That split second of trust is what they count on.", 1.9, "living_room_night", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "victim", "slot": "center", "face": "suspicious", "anim": "staring_at_phone"}], None, None, "phone_buzz", "tense_pulse"),
-        ("setup", "Now zoom straight into the highlighted detail here.", 2.0, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "alarm_ping", "escalation_drive"),
-        ("escalation", "One tap sends your login straight to their server.", 2.0, "server_rack_room", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "glitch_zap", "escalation_drive"),
+        ("setup", "Look closely at the top line on this screen.", 2.0, "atm_street", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "whoosh", "tense_pulse"),
+        ("setup", "At first glance the logo and colors match perfectly.", 2.0, "cafe_wifi", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "none", "tense_pulse"),
+        ("setup", "That split second of trust is what they count on.", 1.9, "front_door_delivery", "orbit_reveal", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "victim", "slot": "center", "face": "suspicious", "anim": "staring_at_phone"}], None, None, "phone_buzz", "tense_pulse"),
+        ("setup", "Now zoom straight into the highlighted detail here.", 2.0, "parking_lot_qr", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "alarm_ping", "escalation_drive"),
+        ("escalation", "One tap sends your login straight to their server.", 2.0, "cyber_ops_center", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "glitch_zap", "escalation_drive"),
         ("escalation", "Here is what fires silently under the hood.", 2.0, "hacker_den", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "typing_fast", "escalation_drive"),
-        ("escalation", "They never need your physical phone in hand.", 1.9, "hacker_den", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "scammer", "slot": "center", "face": "smug", "anim": "typing"}], None, None, "none", "escalation_drive"),
+        ("escalation", "They never need your physical phone in hand.", 1.9, "hacker_den", "orbit_reveal", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "scammer", "slot": "center", "face": "smug", "anim": "typing"}], None, None, "none", "escalation_drive"),
         ("escalation", "Every code you type unlocks their cloned device live.", 2.1, "bank_vault", "shake_impact", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "bass_drop", "escalation_drive"),
         ("escalation", "Within seconds they trigger a real transfer alert.", 2.0, "bank_vault", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui2, "victim" if is_dual else None, [], s3_screen, s3_phone, "cash_drain", "escalation_drive"),
-        ("escalation", "That is why rushing past the header costs thousands.", 2.0, "living_room_night", "orbit_reveal", CompositionMode.SPLIT_STACK_VERTICAL, ui1, None, [{"role": "victim", "slot": "left", "face": "shocked", "anim": "panic_wave"}], s2_screen, {**s2_phone, "mode": "split_stack"}, "none", "escalation_drive"),
+        ("escalation", "That is why rushing past the header costs thousands.", 2.0, "atm_street", "orbit_reveal", CompositionMode.SPLIT_STACK_VERTICAL, ui1, None, [{"role": "victim", "slot": "left", "face": "shocked", "anim": "panic_wave"}], s2_screen, {**s2_phone, "mode": "split_stack"}, "none", "escalation_drive"),
         ("twist_defense", "Here is the exact ten-second check that breaks it.", 2.0, "cyber_ops_center", "whip_pan", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "whoosh", "defense_resolve"),
-        ("twist_defense", "Open your Settings menu directly without tapping links.", 2.0, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "pop_msg", "defense_resolve"),
-        ("twist_defense", "Turn on passkeys and filter unknown senders right here.", 2.1, "giant_phone_ui", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "none", "defense_resolve"),
-        ("twist_defense", "Now spoofed alerts hit a brick wall every time.", 2.0, "cyber_ops_center", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "none", "defense_resolve"),
+        ("twist_defense", "Open your Settings menu directly without tapping links.", 2.0, "giant_phone_ui", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "pop_msg", "defense_resolve"),
+        ("twist_defense", "Turn on passkeys and filter unknown senders right here.", 2.1, "parking_lot_qr", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "none", "defense_resolve"),
+        ("twist_defense", "Now spoofed alerts hit a brick wall every time.", 2.0, "cafe_wifi", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "none", "defense_resolve"),
         ("loop_ending", outro_lines[outro], 2.2, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui_def, None, [], def_screen, def_phone, "none", "defense_resolve"),
     ]
 

@@ -4223,7 +4223,7 @@ export function drawPhoneOverlay(ctx, width, height, spec, ctxState = {}) {
   // The flagged shot IS the narration call-out, so the red flag lands early in the shot.
   const a = L.flag && L.target ? clamp(env.dur * 0.3, 0.45, 1.2) : Infinity;
   const z = L.flag && L.target ? easeInOutQuad(ramp(t, a, 0.45)) : 0;
-  const dim = mode === "takeover" ? 0.82 * intro : 0;
+  const dim = mode === "takeover" ? 0.44 * intro : 0;
 
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -4231,7 +4231,15 @@ export function drawPhoneOverlay(ctx, width, height, spec, ctxState = {}) {
   ctx.globalCompositeOperation = "source-over";
   ctx.setLineDash([]);
   if (dim > 0) {
-    ctx.fillStyle = `rgba(6, 8, 13, ${dim.toFixed(3)})`;
+    // Radial spotlight vignette keeps the bigger 3D world vivid around the phone while preserving UI contrast
+    const cx = box.x + box.w / 2;
+    const cy = box.y + Math.min(box.h, box.clipBottom !== null ? box.clipBottom - box.y : box.h) / 2;
+    const innerR = box.w * 0.24;
+    const outerR = Math.max(W, H) * 0.72;
+    const vig = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
+    vig.addColorStop(0.0, `rgba(6, 8, 13, ${(0.44 * intro).toFixed(3)})`);
+    vig.addColorStop(1.0, `rgba(6, 8, 13, ${(0.16 * intro).toFixed(3)})`);
+    ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -4246,6 +4254,15 @@ export function drawPhoneOverlay(ctx, width, height, spec, ctxState = {}) {
   ctx.globalAlpha = lerp(0.2, 1, intro);
   ctx.translate(box.x - L.px * k + (mode === "pip" ? slide : 0), box.y - L.py * k + floatY + (mode === "pip" ? 0 : slide));
   ctx.scale(k, k);
+  if (mode === "takeover") {
+    ctx.save();
+    ctx.shadowColor = "rgba(4, 7, 14, 0.72)";
+    ctx.shadowBlur = 32 * k;
+    ctx.fillStyle = "rgba(4, 7, 14, 0.65)";
+    drawRoundedRect(ctx, L.px, L.py, PHONE.w, PHONE.h, PHONE.r);
+    ctx.fill();
+    ctx.restore();
+  }
   drawPhoneDevice(ctx, L, g, env, z);
   if (L.target && z > 0) {
     const T = L.target;
@@ -4286,7 +4303,7 @@ export function drawPhoneOverlay(ctx, width, height, spec, ctxState = {}) {
     ctx.fillStyle = grad;
     ctx.fillRect(fx, fy, fw, fadeH);
     ctx.globalCompositeOperation = "destination-over";
-    ctx.fillStyle = `rgba(6, 8, 13, ${dim.toFixed(3)})`;
+    ctx.fillStyle = `rgba(6, 8, 13, ${(0.28 * intro).toFixed(3)})`;
     ctx.fillRect(fx, fy, fw, fadeH);
     ctx.globalCompositeOperation = "source-over";
   }

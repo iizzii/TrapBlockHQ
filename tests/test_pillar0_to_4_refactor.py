@@ -501,3 +501,47 @@ def test_pillar4_github_workflows_configured_correctly() -> None:
     )
     assert "7 Shorts + 2 Long-Form" in proc.stdout
     assert "Schedule valid=True" in proc.stdout
+
+
+def test_bigger_world_backdrop_module_and_wiring() -> None:
+    wb_path = REPO_ROOT / "renderer/three_stage/world_backdrop.js"
+    assert wb_path.is_file()
+    wb = wb_path.read_text(encoding="utf-8")
+
+    for sym in ("export function attachWorldBackdrop", "export function resolveWorldBiome"):
+        assert sym in wb
+
+    for biome in (
+        "downtown_metro_night",
+        "cyber_megacity_grid",
+        "red_underworld_rooftop",
+        "financial_district_plaza",
+        "suburban_neighborhood_day",
+        "bustling_city_boulevard",
+    ):
+        assert biome in wb, f"Missing biome '{biome}' in world_backdrop.js"
+
+    # Security, determinism, and brand colour constraints
+    for forbidden in ("Math.random()", "innerHTML", "outerHTML", "document.write", "insertAdjacentHTML", "eval(", "http://", "https://"):
+        assert forbidden not in wb, f"Forbidden token '{forbidden}' in world_backdrop.js"
+    assert "ff2e4c" not in wb.lower()
+
+    rw_start = wb.index("function buildRedUnderworldRooftop")
+    rw_end = wb.index("function buildFinancialDistrictPlaza")
+    rw_block = wb[rw_start:rw_end].lower()
+    for green_hex in ("0x00e676", "0x22c55e", "0x16a34a", "0x15803d", "0x10b981", "0x14b8a6"):
+        assert green_hex not in rw_block, f"Green hex '{green_hex}' forbidden in attacker biome"
+
+    # Wiring checks in sets.js, stage.js, and renderer/package.json
+    sets_js = (REPO_ROOT / "renderer/three_stage/sets.js").read_text(encoding="utf-8")
+    assert "attachWorldBackdrop" in sets_js
+    assert '"closed"' in sets_js
+    host_block = sets_js[sets_js.index("function buildHostStudio"):]
+    assert 'addBackdropWalls(group, 0x141a26, 0x0f141d, null, "closed")' in host_block
+
+    stage_js = (REPO_ROOT / "renderer/three_stage/stage.js").read_text(encoding="utf-8")
+    assert "PerspectiveCamera(46, width / height, 0.1, 140)" in stage_js
+    assert "shotUiType" in stage_js
+
+    pkg = json.loads((REPO_ROOT / "renderer/package.json").read_text(encoding="utf-8"))
+    assert "world_backdrop.js" in pkg["scripts"]["check"]

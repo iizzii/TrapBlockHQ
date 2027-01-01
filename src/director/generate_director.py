@@ -475,6 +475,11 @@ def _repair_short_cast(set_id: str, actors: list[Any]) -> list[dict[str, Any]]:
     return clean
 
 
+def _strip_url_scheme(text: str) -> str:
+    """Remove literal http(s):// schemes while preserving bare domains for on-screen UI."""
+    return re.sub(r"https?://", "", text, flags=re.IGNORECASE).strip()
+
+
 def _clean_phone_ui(raw: dict[str, Any]) -> dict[str, Any] | None:
     """Sanitize an LLM-authored phone_ui object; returns None when it cannot be made valid."""
     limits = {"sender": 48, "body": 220, "url": 60, "amount": 20, "stamp": 18, "highlight": 60}
@@ -491,11 +496,12 @@ def _clean_phone_ui(raw: dict[str, Any]) -> dict[str, Any] | None:
             val = str(val)
         if isinstance(val, str) and val.strip():
             text = val.strip()
-            if key == "url":
-                text = re.sub(r"^https?://", "", text, flags=re.IGNORECASE)
-            ui[key] = text[:limit]
+            if key in ("url", "sender", "body", "highlight"):
+                text = _strip_url_scheme(text)
+            if text:
+                ui[key] = text[:limit]
     if isinstance(raw.get("items"), list):
-        ui["items"] = [str(i).strip()[:40] for i in raw["items"] if str(i).strip()][:4]
+        ui["items"] = [cleaned[:40] for i in raw["items"] if (cleaned := _strip_url_scheme(str(i)))][:4]
     flag = str(raw.get("flag") or "").strip().lower()
     if flag in ("sender", "url", "amount", "body") and template != "defense_action":
         present = {
@@ -618,7 +624,7 @@ def _normalize_candidate_payload(
             else:
                 s["duration_sec"] = 2.2
             if isinstance(s.get("hud_label"), str):
-                trimmed_hud = s["hud_label"].strip()[:48]
+                trimmed_hud = _strip_url_scheme(s["hud_label"])[:48]
                 s["hud_label"] = trimmed_hud or None
             if isinstance(s.get("actors"), list):
                 s["actors"] = [
@@ -629,13 +635,23 @@ def _normalize_candidate_payload(
             if isinstance(s.get("screen_ui"), dict):
                 ui = {k: v for k, v in s["screen_ui"].items() if k in allowed_ui}
                 if isinstance(ui.get("header"), str):
-                    ui["header"] = ui["header"].strip()[:80]
+                    ui["header"] = _strip_url_scheme(ui["header"])[:80]
                 if isinstance(ui.get("body"), str):
-                    ui["body"] = ui["body"].strip()[:280]
+                    ui["body"] = _strip_url_scheme(ui["body"])[:280]
                 if isinstance(ui.get("highlight_red_text"), str):
-                    ui["highlight_red_text"] = ui["highlight_red_text"].strip()[:120] or None
+                    ui["highlight_red_text"] = _strip_url_scheme(ui["highlight_red_text"])[:120] or None
                 if isinstance(ui.get("badge_text"), str):
-                    ui["badge_text"] = ui["badge_text"].strip()[:36] or None
+                    ui["badge_text"] = _strip_url_scheme(ui["badge_text"])[:36] or None
+                if isinstance(ui.get("payload_lines"), list):
+                    cleaned_lines: list[Any] = []
+                    for line in ui["payload_lines"]:
+                        if isinstance(line, str):
+                            stripped_line = _strip_url_scheme(line)[:120]
+                            if stripped_line:
+                                cleaned_lines.append(stripped_line)
+                        else:
+                            cleaned_lines.append(line)
+                    ui["payload_lines"] = cleaned_lines
                 for amt_key in ("amount_start", "amount_end"):
                     raw_amt = ui.get(amt_key)
                     if isinstance(raw_amt, str):
@@ -1002,6 +1018,7 @@ def _call_gemini_director(
     for wave in range(len(wave_delays) + 1):
         saw_transient = False
         for model_name in models_to_try:
+            server_failures = 0
             for key_idx, key in enumerate(keys, start=1):
                 client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=DIRECTOR_TIMEOUT_MS))
                 for attempt in range(2):
@@ -1027,10 +1044,17 @@ def _call_gemini_director(
                         if _is_retryable_api_error(exc):
                             saw_transient = True
                             _DEGRADED_DIRECTOR_MODELS.add(model_name)
+                            exc_upper = str(exc).upper()
+                            if any(tok in exc_upper for tok in ("503", "504", "DEADLINE_EXCEEDED", "UNAVAILABLE")):
+                                server_failures += 1
+                                if server_failures >= 2:
+                                    break
                             if attempt == 0 and "404" not in str(exc) and "504" not in str(exc):
                                 time.sleep(2.5)
                                 continue
                         break
+                if server_failures >= 2:
+                    break
         if saw_transient and wave < len(wave_delays):
             wait_s = wave_delays[wave]
             print(

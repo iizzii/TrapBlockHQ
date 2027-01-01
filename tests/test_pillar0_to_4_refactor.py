@@ -546,3 +546,96 @@ def test_gemini_director_and_scorer_timeout_and_failover_resilience(monkeypatch:
     assert used == "gemini-3.5-flash"
     assert "gemini-3.8-flash" in seen_models and "gemini-3.5-flash" in seen_models
     assert all(t >= 180_000 for t in seen_timeouts)
+
+
+def test_normalize_candidate_payload_strips_url_schemes_and_fails_over_fast_on_503(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import types as _types
+
+    from src.director import generate_director as gd
+
+    raw = {
+        "title": "Fake Cruise Payment Email",
+        "description": "Watch how spoofed cruise payment links trick travelers.",
+        "shots": [
+            {
+                "shot_id": 1,
+                "beat": "hook",
+                "narration_text": "Check this cruise link before paying.",
+                "set_id": "giant_phone_ui",
+                "hud_label": "OPEN https://fake-cruise.example/pay",
+                "screen_ui": {
+                    "type": "phishing_url",
+                    "header": "https://login.fake-cruise.example",
+                    "body": "Pay now at https://fake-cruise.example/pay or http://backup.fake-cruise.example",
+                    "highlight_red_text": "https://fake-cruise.example",
+                    "badge_text": "HTTP://UNSAFE",
+                    "payload_lines": ["GET https://fake-cruise.example/steal", "Host: http://c2.example"],
+                },
+                "phone_ui": {
+                    "template": "browser_phish",
+                    "sender": "http://alerts.fake-cruise.example",
+                    "body": "Confirm at https://fake-cruise.example/login",
+                    "url": "https://fake-cruise.example/login",
+                    "highlight": "https://fake-cruise.example",
+                    "items": ["Visit http://one.example"],
+                },
+            }
+        ],
+    }
+    norm = gd._normalize_candidate_payload(
+        raw,
+        episode_id="ep-scheme-test",
+        source_url="https://example.com/advisory",
+        source_name="ExampleFeed",
+        published_date="2027-01-01",
+        fallback_entity_tags=["cruise", "phishing"],
+    )
+    shot = norm["shots"][0]
+    ui = shot["screen_ui"]
+    assert "http://" not in shot["hud_label"].lower() and "https://" not in shot["hud_label"].lower()
+    assert "fake-cruise.example/pay" in shot["hud_label"]
+    for field in ("header", "body", "highlight_red_text", "badge_text"):
+        val = ui[field]
+        assert "http://" not in val.lower() and "https://" not in val.lower(), f"{field}={val!r}"
+    assert "fake-cruise.example/pay" in ui["body"]
+    assert "backup.fake-cruise.example" in ui["body"]
+    assert all("http://" not in ln.lower() and "https://" not in ln.lower() for ln in ui["payload_lines"])
+    assert "fake-cruise.example/steal" in ui["payload_lines"][0]
+    pui = shot.get("phone_ui")
+    if pui is not None:
+        for field in ("sender", "body", "url", "highlight"):
+            if field in pui:
+                assert "http://" not in pui[field].lower() and "https://" not in pui[field].lower()
+        assert all("http://" not in item.lower() and "https://" not in item.lower() for item in pui.get("items", []))
+
+    calls: list[str] = []
+
+    class _FakeModels503:
+        def generate_content(self, *, model: str, contents: str, config: object) -> object:
+            calls.append(model)
+            if model == "gemini-3.8-flash":
+                raise RuntimeError("503 UNAVAILABLE: overloaded")
+            return _types.SimpleNamespace(text='{"ok": true}')
+
+    class _FakeClient503:
+        def __init__(self, *, api_key: str, http_options: object) -> None:
+            self.models = _FakeModels503()
+
+    fake_types = _types.SimpleNamespace(
+        HttpOptions=lambda *, timeout: _types.SimpleNamespace(timeout=timeout),
+        GenerateContentConfig=lambda **kwargs: _types.SimpleNamespace(**kwargs),
+    )
+    fake_genai = _types.SimpleNamespace(Client=_FakeClient503, types=fake_types)
+    monkeypatch.setitem(sys.modules, "google", _types.SimpleNamespace(genai=fake_genai))
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
+    monkeypatch.setitem(sys.modules, "google.genai.types", fake_types)
+    monkeypatch.setattr(gd, "get_gemini_api_keys", lambda _k: ["k1", "k2", "k3", "k4", "k5"])
+    monkeypatch.setattr(gd.time, "sleep", lambda _s: None)
+    gd._DEGRADED_DIRECTOR_MODELS.clear()
+
+    data, used = gd._call_gemini_director("test", primary_model="gemini-3.8-flash", api_key="k1")
+    assert data == {"ok": True}
+    assert used == "gemini-3.5-flash"
+    assert calls.count("gemini-3.8-flash") == 2

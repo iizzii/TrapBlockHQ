@@ -557,6 +557,30 @@
       "instagram_permalink": "https://www.instagram.com/reel/Dhc6Badz7DT/",
       "facebook_video_id": "3701843696660970",
       "facebook_permalink": "https://www.facebook.com/reel/3701843696660970/"
+    },
+    {
+      "episode_id": "2026_12_30_princess_cruises_phishing_emails_use_real",
+      "title": "Real Cruise Booking Data Used in Phishing Emails",
+      "source_url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "36db664d9e3d200c",
+      "entity_tags": [
+        "Princess Cruises",
+        "DMARC",
+        "Phishing Campaign",
+        "Credit Card Theft"
+      ],
+      "published_at_utc": "2027-01-01T12:43:00Z",
+      "published_date_ist": "2027-01-01",
+      "publish_target": "all",
+      "youtube_id": "DPX1t31KwIg",
+      "youtube_url": "https://www.youtube.com/shorts/DPX1t31KwIg",
+      "youtube_privacy": "public",
+      "youtube_publish_at": null,
+      "instagram_media_id": null,
+      "instagram_permalink": null,
+      "facebook_video_id": "1130843389984742",
+      "facebook_permalink": "https://www.facebook.com/reel/1130843389984742/"
     }
   ]
 }

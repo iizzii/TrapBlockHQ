@@ -1086,6 +1086,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             report["youtube_video_id"] = yt_video_id
             report["youtube_url"] = yt_url
             report["youtube_privacy"] = actual_yt_privacy
+            print(f"OK: Published YouTube Short id={yt_video_id} ({actual_yt_privacy}) -> {yt_url}")
             if thumb_path is not None:
                 wait_for_video_processing(yt_video_id, access_token=yt_token)
                 report["youtube_thumbnail_uploaded"] = upload_thumbnail(
@@ -1112,6 +1113,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                 report["instagram_media_id"] = ig_media_id
                 report["instagram_permalink"] = ig_permalink
                 report["instagram_cover_uploaded"] = bool(ig_res.get("cover_uploaded"))
+                print(f"OK: Published Instagram Reel media_id={ig_media_id} cover={report['instagram_cover_uploaded']} -> {ig_permalink or ig_media_id}")
 
             fb_page_id = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
             fb_token = (
@@ -1133,6 +1135,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                 report["facebook_video_id"] = fb_video_id
                 report["facebook_permalink"] = fb_permalink
                 report["facebook_thumbnail_uploaded"] = bool(fb_res.get("thumbnail_uploaded"))
+                print(f"OK: Published Facebook Reel video_id={fb_video_id} thumb={report['facebook_thumbnail_uploaded']} -> {fb_permalink or fb_video_id}")
 
             # Keep published/ and legacy data/published_history.json in sync
             pub_dir = Path("published")
@@ -1177,51 +1180,6 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                 legacy_hist["episodes"] = eps
                 legacy_hist_p.write_text(json.dumps(legacy_hist, indent=2) + "\n", encoding="utf-8")
 
-        if args.notify_telegram and mp4_path is not None and mp4_path.is_file():
-            tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-            tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-            if tg_token and tg_chat:
-                from src.publish.telegram_bot import send_photo, send_video
-
-                is_hd = args.render_mode == "shorts"
-                mode_tag = "DRY-RUN SAMPLE" if args.dry_run else ("PUBLISHED LIVE" if immediate else "SCHEDULED LIVE")
-                lines = [
-                    f"TrapBlock Short {mode_tag} ({'1080x1920 @ 30fps' if is_hd else args.render_mode})",
-                    f"{report['title']}",
-                    f"Archetype: {report['archetype']} | Theme: {report['theme_id']} | Music: {report['music_id']}",
-                    f"UI: {', '.join(report['ui_types'])}",
-                    f"Screen Hero: {int(round(report['layout']['screen_hero_ratio'] * 100))}% | "
-                    f"Collisions: {report['layout']['collision_count']} | TTS Leaks: 0",
-                ]
-                if yt_url:
-                    if immediate:
-                        lines.append(f"YouTube ({actual_yt_privacy or 'public'}): {yt_url}")
-                    else:
-                        lines.append(f"YouTube (publishAt {publish_at_iso}): {yt_url}")
-                if ig_permalink or ig_media_id:
-                    lines.append(f"Instagram: {ig_permalink or ig_media_id}")
-                if fb_permalink or fb_video_id:
-                    lines.append(f"Facebook: {fb_permalink or fb_video_id}")
-                tg_res = send_video(
-                    mp4_path,
-                    "\n".join(lines),
-                    token=tg_token,
-                    chat_id=tg_chat,
-                    width=1080 if is_hd else 360,
-                    height=1920 if is_hd else 640,
-                    duration=int(round(float(report["estimated_duration_sec"]))),
-                )
-                report["telegram_message_id"] = tg_res.get("result", {}).get("message_id")
-                if thumb_path is not None and thumb_path.is_file():
-                    badge_lbl = str((thumb_info or {}).get("badge") or "FRAUD ALERT")
-                    headline_lbl = " ".join((thumb_info or {}).get("text_lines") or [report["title"]])
-                    sub_lbl = str((thumb_info or {}).get("subtext") or "")
-                    thumb_caption = f"Thumbnail (1080x1920) · {badge_lbl}\n{headline_lbl}"
-                    if sub_lbl:
-                        thumb_caption += f"\n{sub_lbl}"
-                    tg_thumb = send_photo(thumb_path, thumb_caption, token=tg_token, chat_id=tg_chat)
-                    report["telegram_thumbnail_message_id"] = tg_thumb.get("result", {}).get("message_id")
-
         entry = LedgerEntry(
             id=payload["episode_id"],
             date_utc=datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1243,8 +1201,58 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
         sim_rec = entry.to_dict()
         sim_rec["status"] = "simulated_published"
         sim_entries.append(sim_rec)
+        # Persist ledger BEFORE optional Telegram notification so a transient Telegram timeout never loses state.
         if not args.dry_run:
             append_ledger_entry(entry, ledger_path, dry_run=False)
+
+        if args.notify_telegram and mp4_path is not None and mp4_path.is_file():
+            tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+            if tg_token and tg_chat:
+                try:
+                    from src.publish.telegram_bot import send_photo, send_video
+
+                    is_hd = args.render_mode == "shorts"
+                    mode_tag = "DRY-RUN SAMPLE" if args.dry_run else ("PUBLISHED LIVE" if immediate else "SCHEDULED LIVE")
+                    lines = [
+                        f"TrapBlock Short {mode_tag} ({'1080x1920 @ 30fps' if is_hd else args.render_mode})",
+                        f"{report['title']}",
+                        f"Archetype: {report['archetype']} | Theme: {report['theme_id']} | Music: {report['music_id']}",
+                        f"UI: {', '.join(report['ui_types'])}",
+                        f"Screen Hero: {int(round(report['layout']['screen_hero_ratio'] * 100))}% | "
+                        f"Collisions: {report['layout']['collision_count']} | TTS Leaks: 0",
+                    ]
+                    if yt_url:
+                        if immediate:
+                            lines.append(f"YouTube ({actual_yt_privacy or 'public'}): {yt_url}")
+                        else:
+                            lines.append(f"YouTube (publishAt {publish_at_iso}): {yt_url}")
+                    if ig_permalink or ig_media_id:
+                        lines.append(f"Instagram: {ig_permalink or ig_media_id}")
+                    if fb_permalink or fb_video_id:
+                        lines.append(f"Facebook: {fb_permalink or fb_video_id}")
+                    tg_res = send_video(
+                        mp4_path,
+                        "\n".join(lines),
+                        token=tg_token,
+                        chat_id=tg_chat,
+                        width=1080 if is_hd else 360,
+                        height=1920 if is_hd else 640,
+                        duration=int(round(float(report["estimated_duration_sec"]))),
+                    )
+                    report["telegram_message_id"] = tg_res.get("result", {}).get("message_id")
+                    if thumb_path is not None and thumb_path.is_file():
+                        badge_lbl = str((thumb_info or {}).get("badge") or "FRAUD ALERT")
+                        headline_lbl = " ".join((thumb_info or {}).get("text_lines") or [report["title"]])
+                        sub_lbl = str((thumb_info or {}).get("subtext") or "")
+                        thumb_caption = f"Thumbnail (1080x1920) · {badge_lbl}\n{headline_lbl}"
+                        if sub_lbl:
+                            thumb_caption += f"\n{sub_lbl}"
+                        tg_thumb = send_photo(thumb_path, thumb_caption, token=tg_token, chat_id=tg_chat)
+                        report["telegram_thumbnail_message_id"] = tg_thumb.get("result", {}).get("message_id")
+                except Exception as exc:
+                    report["telegram_error"] = str(exc)[:240]
+                    print(f"  WARN: Telegram notification failed (non-fatal): {str(exc)[:240]}", file=sys.stderr)
 
         reports.append(report)
     return reports

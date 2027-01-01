@@ -511,9 +511,14 @@ def test_gemini_director_and_scorer_timeout_and_failover_resilience(monkeypatch:
 
     assert gd.DIRECTOR_TIMEOUT_MS >= 180_000
     assert feeds.SCORING_TIMEOUT_MS >= 120_000
-    for expected in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"):
+    for expected in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"):
         assert expected in gd.DIRECTOR_FAILOVER_MODELS
         assert expected in feeds.SCORING_FAILOVER_MODELS
+    assert "gemini-2.5-flash" not in gd.DIRECTOR_FAILOVER_MODELS
+    assert "gemini-2.5-flash" not in feeds.SCORING_FAILOVER_MODELS
+    assert gd.DIRECTOR_FAILOVER_MODELS.index("gemini-flash-latest") < gd.DIRECTOR_FAILOVER_MODELS.index(
+        "gemini-3.5-flash-lite"
+    )
 
     seen_models: list[str] = []
     seen_timeouts: list[int] = []
@@ -639,3 +644,68 @@ def test_normalize_candidate_payload_strips_url_schemes_and_fails_over_fast_on_5
     assert data == {"ok": True}
     assert used == "gemini-3.5-flash"
     assert calls.count("gemini-3.8-flash") == 2
+
+    # Alias screen_ui title/message -> header/body, normalize invalid sfx, coerce bool hook_visual_match_check
+    alias_raw = {
+        "title": "Fake Bank Alert",
+        "description": "See how spoofed alerts trick victims.",
+        "hook_visual_match_check": True,
+        "shots": [
+            {
+                "shot_id": 1,
+                "beat": "hook",
+                "narration_text": "Spot this fake bank alert before tapping.",
+                "set_id": "giant_phone_ui",
+                "sfx": "notification_ping",
+                "screen_ui": {"title": "Bank Security", "message": "Verify at https://fake-bank.example"},
+            },
+            {
+                "shot_id": 2,
+                "beat": "setup",
+                "narration_text": "It sends you to a cloned portal.",
+                "set_id": "giant_phone_ui",
+                "sfx": "weird_noise",
+                "screen_ui": {"type": "phishing_url", "header": "Fake Login", "body": "Enter password"},
+            },
+        ],
+    }
+    alias_norm = gd._normalize_candidate_payload(
+        alias_raw,
+        episode_id="ep-alias-test",
+        source_url="https://example.com/bank",
+        source_name="ExampleFeed",
+        published_date="2027-01-01",
+        fallback_entity_tags=["bank"],
+    )
+    assert isinstance(alias_norm["hook_visual_match_check"], str)
+    assert len(alias_norm["hook_visual_match_check"]) >= 10
+    s0, s1 = alias_norm["shots"][0], alias_norm["shots"][1]
+    assert s0["sfx"] == "alarm_ping"
+    assert s1["sfx"] == "none"
+    assert s0["screen_ui"]["header"] == "Bank Security"
+    assert s0["screen_ui"]["body"] == "Verify at fake-bank.example"
+    assert s0["screen_ui"]["type"] == "alert_report"
+
+    # 404 NOT_FOUND breaks after 1 call across 5 keys
+    calls_404: list[str] = []
+
+    class _FakeModels404:
+        def generate_content(self, *, model: str, contents: str, config: object) -> object:
+            calls_404.append(model)
+            if model == "gemini-3.8-flash":
+                raise RuntimeError("404 NOT_FOUND: model retired")
+            return _types.SimpleNamespace(text='{"ok": true}')
+
+    class _FakeClient404:
+        def __init__(self, *, api_key: str, http_options: object) -> None:
+            self.models = _FakeModels404()
+
+    fake_genai_404 = _types.SimpleNamespace(Client=_FakeClient404, types=fake_types)
+    monkeypatch.setitem(sys.modules, "google", _types.SimpleNamespace(genai=fake_genai_404))
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai_404)
+    gd._DEGRADED_DIRECTOR_MODELS.clear()
+
+    data, used = gd._call_gemini_director("test", primary_model="gemini-3.8-flash", api_key="k1")
+    assert data == {"ok": True}
+    assert used == "gemini-3.5-flash"
+    assert calls_404.count("gemini-3.8-flash") == 1

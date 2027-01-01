@@ -47,7 +47,6 @@ SCORING_FAILOVER_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
     "gemini-flash-latest",
 )
 SCORING_TIMEOUT_MS = 120_000
@@ -574,6 +573,8 @@ def score_candidates_with_gemini(
     for wave in range(len(wave_delays) + 1):
         saw_transient = False
         for model_name in models_to_try:
+            server_failures = 0
+            model_not_found = False
             for key_idx, key in enumerate(keys, start=1):
                 client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=SCORING_TIMEOUT_MS))
                 for attempt in range(2):
@@ -600,13 +601,21 @@ def score_candidates_with_gemini(
                         )
                         if is_quota_exhausted_error(exc):
                             break
+                        exc_upper = str(exc).upper()
+                        if "404" in exc_upper or "NOT_FOUND" in exc_upper:
+                            model_not_found = True
+                            break
                         if _is_retryable_model_error(exc):
                             saw_transient = True
+                            if any(tok in exc_upper for tok in ("503", "504", "DEADLINE_EXCEEDED", "UNAVAILABLE")):
+                                server_failures += 1
+                                if server_failures >= 2:
+                                    break
                             if attempt == 0 and "404" not in str(exc) and "504" not in str(exc):
                                 time.sleep(2.5)
                                 continue
                         break
-                if parsed is not None:
+                if parsed is not None or server_failures >= 2 or model_not_found:
                     break
             if parsed is not None:
                 break

@@ -63,9 +63,8 @@ DEFAULT_DIRECTOR_MODEL = "gemini-3.8-flash"
 DIRECTOR_FAILOVER_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
     "gemini-3.5-flash",
-    "gemini-2.5-flash",
-    "gemini-3.5-flash-lite",
     "gemini-flash-latest",
+    "gemini-3.5-flash-lite",
 )
 # google-genai forwards this as the server-side deadline; expanded Pillar 1-3 JSON needs > 45s.
 DIRECTOR_TIMEOUT_MS = 180_000
@@ -422,6 +421,13 @@ def _build_director_prompt(
         f"sfx_pack ('{chosen_sfx_pack}'), outro_style ('{chosen_outro.value}'), shots[].\n"
         "Each shot keys: shot_id, beat, narration_text, duration_sec, set_id, camera_move, composition_mode, ui_type, "
         "dual_view_role (optional: 'victim'|'hacker'), actors, screen_ui, phone_ui, props, sfx, music_mood, hud_label.\n"
+        "Exact screen_ui keys (use bare domains with NO http:// or https://): "
+        "type (from screen_ui.type), header (REQUIRED 1-80 chars), body (REQUIRED 1-280 chars), "
+        "highlight_red_text (opt), badge_text (opt), payload_lines (opt list of <=6 lines), "
+        "amount_start (opt), amount_end (opt).\n"
+        "Exact phone_ui keys (use bare domains with NO http:// or https://): "
+        "template (from phone_ui.template), mode, sender, body, url, amount, stamp, highlight, flag, items (<=4).\n"
+        "hook_visual_match_check MUST be a descriptive string (10+ chars explaining Shot 1 UI vs hook, NOT a boolean).\n"
         f"Use exact episode_id='{episode_id}', source_url='{source_url}', source_name='{source_name}', published_date='{pub_date}'.\n"
         f"{retry_block}\n"
         "=== VERIFIED PRIMARY SOURCE ARTICLE ===\n"
@@ -473,6 +479,32 @@ def _repair_short_cast(set_id: str, actors: list[Any]) -> list[dict[str, Any]]:
         by_slot.setdefault("right", {"role": "scammer", "slot": "right", "face": "evil_grin", "anim": "answering_call"})
         clean = [by_slot["left"], by_slot["right"]]
     return clean
+
+
+_SFX_ALIAS_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("ping", "alert", "notif"), "alarm_ping"),
+    (("buzz", "vibrate", "ring"), "phone_buzz"),
+    (("pop", "msg", "message", "click", "tap", "chime"), "pop_msg"),
+    (("type", "typing", "key"), "typing_fast"),
+    (("cash", "coin", "money", "drain"), "cash_drain"),
+    (("glitch", "zap", "error", "static"), "glitch_zap"),
+    (("scratch", "record"), "record_scratch"),
+    (("boom", "impact", "thud", "drop", "hit"), "bass_drop"),
+    (("whoosh", "swoosh", "swipe", "zoom"), "whoosh"),
+)
+
+
+def _normalize_sfx(raw_sfx: Any, valid_sfx: set[str]) -> str:
+    """Coerce LLM-invented SFX names into valid SfxId values (or 'none')."""
+    if raw_sfx is None:
+        return "none"
+    slug = str(raw_sfx).strip().lower().replace("-", "_").replace(" ", "_")
+    if slug in valid_sfx:
+        return slug
+    for needles, target in _SFX_ALIAS_RULES:
+        if any(needle in slug for needle in needles):
+            return target
+    return "none"
 
 
 def _strip_url_scheme(text: str) -> str:
@@ -580,6 +612,12 @@ def _normalize_candidate_payload(
         desc = f"{desc} Sources: {data['source_name']}"
     data["description"] = desc[:980]
 
+    hv = data.get("hook_visual_match_check")
+    if not isinstance(hv, str) or len(hv.strip()) < 10:
+        data["hook_visual_match_check"] = (
+            "Shot 1 displays the topic-specific red-flag UI matching the opening spoken hook."
+        )
+
     # Trim accidental #Shorts from tags
     if isinstance(data.get("tags"), list):
         cleaned_tags = [
@@ -619,6 +657,8 @@ def _normalize_candidate_payload(
             s["narration_text"] = strip_stage_directions(clean_nar)
             if extracted_sfx and extracted_sfx in valid_sfx and (not s.get("sfx") or s.get("sfx") == "none"):
                 s["sfx"] = extracted_sfx
+            elif "sfx" in s:
+                s["sfx"] = _normalize_sfx(s.get("sfx"), valid_sfx)
             if isinstance(s.get("duration_sec"), int | float):
                 s["duration_sec"] = max(1.2, min(3.0, round(float(s["duration_sec"]), 2)))
             else:
@@ -633,7 +673,44 @@ def _normalize_candidate_payload(
                     if isinstance(a, dict)
                 ]
             if isinstance(s.get("screen_ui"), dict):
-                ui = {k: v for k, v in s["screen_ui"].items() if k in allowed_ui}
+                raw_ui = s["screen_ui"]
+                ui = {k: v for k, v in raw_ui.items() if k in allowed_ui}
+                if not isinstance(ui.get("header"), str) or not ui["header"].strip():
+                    for alias in ("title", "sender", "subject", "heading", "app_name", "domain", "url"):
+                        val = raw_ui.get(alias)
+                        if isinstance(val, str) and val.strip():
+                            ui["header"] = val
+                            break
+                if not isinstance(ui.get("body"), str) or not ui["body"].strip():
+                    for alias in ("text", "message", "content", "description", "subtitle", "url"):
+                        val = raw_ui.get(alias)
+                        if isinstance(val, str) and val.strip():
+                            ui["body"] = val
+                            break
+                    if (not isinstance(ui.get("body"), str) or not ui["body"].strip()) and isinstance(
+                        raw_ui.get("payload_lines"), list
+                    ):
+                        joined_lines = " | ".join(
+                            str(x).strip() for x in raw_ui["payload_lines"][:2] if str(x).strip()
+                        )
+                        if joined_lines:
+                            ui["body"] = joined_lines
+                    if (
+                        (not isinstance(ui.get("body"), str) or not ui["body"].strip())
+                        and isinstance(ui.get("highlight_red_text"), str)
+                        and ui["highlight_red_text"].strip()
+                    ):
+                        ui["body"] = ui["highlight_red_text"]
+                if (not isinstance(ui.get("header"), str) or not ui["header"].strip()) and any(
+                    bool(ui.get(k)) for k in ("body", "payload_lines", "highlight_red_text")
+                ):
+                    fallback_hdr = s.get("hud_label") or data.get("title")
+                    if isinstance(fallback_hdr, str) and fallback_hdr.strip():
+                        ui["header"] = fallback_hdr
+                valid_screen_ui_types = {e.value for e in ScreenUIType}
+                if str(ui.get("type") or "").strip().lower() not in valid_screen_ui_types:
+                    shot_ui_type = str(s.get("ui_type") or "").strip().lower()
+                    ui["type"] = shot_ui_type if shot_ui_type in valid_screen_ui_types else "alert_report"
                 if isinstance(ui.get("header"), str):
                     ui["header"] = _strip_url_scheme(ui["header"])[:80]
                 if isinstance(ui.get("body"), str):
@@ -703,7 +780,10 @@ def _normalize_candidate_payload(
                         ui["type"] = "cookie_hijack"
                         ui["amount_start"] = None
                         ui["amount_end"] = None
-                s["screen_ui"] = ui
+                if (not ui.get("header") or not ui.get("body")) and isinstance(s.get("phone_ui"), dict):
+                    s["screen_ui"] = None
+                else:
+                    s["screen_ui"] = ui
 
             if isinstance(s.get("phone_ui"), dict):
                 s["phone_ui"] = _clean_phone_ui(s["phone_ui"])
@@ -1019,6 +1099,7 @@ def _call_gemini_director(
         saw_transient = False
         for model_name in models_to_try:
             server_failures = 0
+            model_not_found = False
             for key_idx, key in enumerate(keys, start=1):
                 client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=DIRECTOR_TIMEOUT_MS))
                 for attempt in range(2):
@@ -1041,10 +1122,14 @@ def _call_gemini_director(
                         )
                         if is_quota_exhausted_error(exc):
                             break
+                        exc_upper = str(exc).upper()
+                        if "404" in exc_upper or "NOT_FOUND" in exc_upper:
+                            model_not_found = True
+                            _DEGRADED_DIRECTOR_MODELS.add(model_name)
+                            break
                         if _is_retryable_api_error(exc):
                             saw_transient = True
                             _DEGRADED_DIRECTOR_MODELS.add(model_name)
-                            exc_upper = str(exc).upper()
                             if any(tok in exc_upper for tok in ("503", "504", "DEADLINE_EXCEEDED", "UNAVAILABLE")):
                                 server_failures += 1
                                 if server_failures >= 2:
@@ -1053,7 +1138,7 @@ def _call_gemini_director(
                                 time.sleep(2.5)
                                 continue
                         break
-                if server_failures >= 2:
+                if server_failures >= 2 or model_not_found:
                     break
         if saw_transient and wave < len(wave_delays):
             wait_s = wave_delays[wave]

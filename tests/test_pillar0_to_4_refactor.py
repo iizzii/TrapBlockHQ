@@ -709,3 +709,33 @@ def test_normalize_candidate_payload_strips_url_schemes_and_fails_over_fast_on_5
     assert data == {"ok": True}
     assert used == "gemini-3.5-flash"
     assert calls_404.count("gemini-3.8-flash") == 1
+
+
+def test_aac_headroom_cutaway_word_cap_and_publish_now_workflow() -> None:
+    from run_pipeline import _DEMO_SHORT_TOPICS, _make_demo_short_storyboard
+    from src.audio.pronunciation import PronunciationSanitizer
+    from src.director import generate_director as gd
+    from src.director.schema import EpisodeDirector
+
+    brand = json.loads((REPO_ROOT / "config/brand.json").read_text(encoding="utf-8"))
+    assert float(brand["audio"]["true_peak_dbtp"]) <= -2.0
+
+    short_wf = (REPO_ROOT / ".github/workflows/publish-short-daily.yml").read_text(encoding="utf-8")
+    assert "publish_now:" in short_wf
+    assert "--publish-now" in short_wf
+
+    plan = {
+        "archetype_or_structure": "SPOT_THE_RED_FLAG",
+        "theme_id": "obsidian_amber",
+        "music_id": "forensic_synth",
+        "sfx_pack": "tactile_ui",
+        "outro_style": "share_cta",
+    }
+    raw_ep = _make_demo_short_storyboard(_DEMO_SHORT_TOPICS[0], plan, date_str="2027-01-01")
+    # Mutate Shot 4 (CHARACTER_CUTAWAY) to 10 words and assert check_editorial_quality rejects it
+    assert raw_ep["shots"][3]["composition_mode"] == "CHARACTER_CUTAWAY"
+    raw_ep["shots"][3]["narration_text"] = "That split second of blind trust costs people real money."
+    ep = EpisodeDirector.model_validate(raw_ep)
+    sanitizer = PronunciationSanitizer.from_file(REPO_ROOT / "config/pronunciation.json")
+    errs = gd.check_editorial_quality(ep, sanitizer)
+    assert any("CHARACTER_CUTAWAY narration must be <= 6 words" in e for e in errs), errs

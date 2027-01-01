@@ -348,11 +348,11 @@ def _make_demo_short_storyboard(
         ("hook", hook_lines[arch], 2.0, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui_def if arch == ShortArchetype.DEFENSE_FIRST_HOOK else ui1, "victim" if is_dual else None, [], s1_screen, s1_phone, "pop_msg", "tense_pulse"),
         ("setup", "Look closely at the top line on this screen.", 2.0, "giant_phone_ui", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "whoosh", "tense_pulse"),
         ("setup", "At first glance the logo and colors match perfectly.", 2.0, "giant_phone_ui", "orbit_reveal", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "none", "tense_pulse"),
-        ("setup", "That split second of trust is what they count on.", 1.9, "living_room_night", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "victim", "slot": "center", "face": "suspicious", "anim": "staring_at_phone"}], None, None, "phone_buzz", "tense_pulse"),
+        ("setup", "That split second traps almost everyone.", 1.9, "living_room_night", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "victim", "slot": "center", "face": "suspicious", "anim": "staring_at_phone"}], None, None, "phone_buzz", "tense_pulse"),
         ("setup", "Now zoom straight into the highlighted detail here.", 2.0, "giant_phone_ui", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui1, "victim" if is_dual else None, [], s2_screen, s2_phone, "alarm_ping", "escalation_drive"),
         ("escalation", "One tap sends your login straight to their server.", 2.0, "server_rack_room", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "glitch_zap", "escalation_drive"),
         ("escalation", "Here is what fires silently under the hood.", 2.0, "hacker_den", "dramatic_zoom", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "typing_fast", "escalation_drive"),
-        ("escalation", "They never need your physical phone in hand.", 1.9, "hacker_den", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "scammer", "slot": "center", "face": "smug", "anim": "typing"}], None, None, "none", "escalation_drive"),
+        ("escalation", "No physical phone access needed.", 1.9, "hacker_den", "whip_pan", CompositionMode.CHARACTER_CUTAWAY, None, None, [{"role": "scammer", "slot": "center", "face": "smug", "anim": "typing"}], None, None, "none", "escalation_drive"),
         ("escalation", "Every code you type unlocks their cloned device live.", 2.1, "bank_vault", "shake_impact", CompositionMode.SCREEN_FULL_HERO, ui2, "hacker" if is_dual else None, [], s3_screen, s3_phone, "bass_drop", "escalation_drive"),
         ("escalation", "Within seconds they trigger a real transfer alert.", 2.0, "bank_vault", "phone_close_up", CompositionMode.SCREEN_FULL_HERO, ui2, "victim" if is_dual else None, [], s3_screen, s3_phone, "cash_drain", "escalation_drive"),
         ("escalation", "That is why rushing past the header costs thousands.", 2.0, "living_room_night", "orbit_reveal", CompositionMode.SPLIT_STACK_VERTICAL, ui1, None, [{"role": "victim", "slot": "left", "face": "shocked", "anim": "panic_wave"}], s2_screen, {**s2_phone, "mode": "split_stack"}, "none", "escalation_drive"),
@@ -1050,6 +1050,8 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
 
         yt_video_id: str | None = None
         yt_url: str | None = None
+        actual_yt_privacy: str | None = None
+        immediate = bool(getattr(args, "publish_now", False))
         ig_media_id: str | None = None
         ig_permalink: str | None = None
         fb_video_id: str | None = None
@@ -1065,7 +1067,11 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                 wait_for_video_processing,
             )
 
-            yt_meta = build_youtube_metadata(payload, privacy_status="private", publish_at=publish_at_iso)
+            yt_meta = (
+                build_youtube_metadata(payload, privacy_status="public", publish_at=None)
+                if immediate
+                else build_youtube_metadata(payload, privacy_status="private", publish_at=publish_at_iso)
+            )
             yt_token = exchange_refresh_token(
                 os.environ["YOUTUBE_CLIENT_ID"],
                 os.environ["YOUTUBE_CLIENT_SECRET"],
@@ -1074,8 +1080,12 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             uploaded = upload_video_resumable(mp4_path, yt_meta, access_token=yt_token)
             yt_video_id = str(uploaded["id"])
             yt_url = f"https://www.youtube.com/shorts/{yt_video_id}"
+            actual_yt_privacy = str(
+                (uploaded.get("status") or {}).get("privacyStatus") or ("public" if immediate else "private")
+            )
             report["youtube_video_id"] = yt_video_id
             report["youtube_url"] = yt_url
+            report["youtube_privacy"] = actual_yt_privacy
             if thumb_path is not None:
                 wait_for_video_processing(yt_video_id, access_token=yt_token)
                 report["youtube_thumbnail_uploaded"] = upload_thumbnail(
@@ -1156,8 +1166,8 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                         "publish_target": target_lbl,
                         "youtube_id": yt_video_id,
                         "youtube_url": yt_url,
-                        "youtube_privacy": "private",
-                        "youtube_publish_at": publish_at_iso,
+                        "youtube_privacy": actual_yt_privacy or ("public" if immediate else "private"),
+                        "youtube_publish_at": None if immediate else publish_at_iso,
                         "instagram_media_id": ig_media_id,
                         "instagram_permalink": ig_permalink,
                         "facebook_video_id": fb_video_id,
@@ -1174,7 +1184,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                 from src.publish.telegram_bot import send_photo, send_video
 
                 is_hd = args.render_mode == "shorts"
-                mode_tag = "DRY-RUN SAMPLE" if args.dry_run else "SCHEDULED LIVE"
+                mode_tag = "DRY-RUN SAMPLE" if args.dry_run else ("PUBLISHED LIVE" if immediate else "SCHEDULED LIVE")
                 lines = [
                     f"TrapBlock Short {mode_tag} ({'1080x1920 @ 30fps' if is_hd else args.render_mode})",
                     f"{report['title']}",
@@ -1184,7 +1194,10 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                     f"Collisions: {report['layout']['collision_count']} | TTS Leaks: 0",
                 ]
                 if yt_url:
-                    lines.append(f"YouTube (publishAt {publish_at_iso}): {yt_url}")
+                    if immediate:
+                        lines.append(f"YouTube ({actual_yt_privacy or 'public'}): {yt_url}")
+                    else:
+                        lines.append(f"YouTube (publishAt {publish_at_iso}): {yt_url}")
                 if ig_permalink or ig_media_id:
                     lines.append(f"Instagram: {ig_permalink or ig_media_id}")
                 if fb_permalink or fb_video_id:
@@ -1221,7 +1234,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             music_id=str(payload.get("music_id") or plan["music_id"]),
             youtube_video_id=yt_video_id,
             instagram_media_id=ig_media_id,
-            status="dry_run" if args.dry_run else "scheduled",
+            status="dry_run" if args.dry_run else ("published" if immediate else "scheduled"),
             parent_longform_youtube_id=payload.get("parent_longform_youtube_id"),
             outro_style=payload.get("outro_style"),
             sfx_pack=payload.get("sfx_pack"),
@@ -1301,6 +1314,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=("short", "longform"), default=None, help="Content format to run.")
     parser.add_argument("--dry-run", action="store_true", help="Run all generators & quality gates without uploading or mutating ledger.")
     parser.add_argument("--publish", action="store_true", help="Perform live scheduled publish (blocked on --dry-run or any QA failure).")
+    parser.add_argument("--publish-now", action="store_true", help="Publish immediately public on YouTube instead of waiting for scheduled publishAt (requires --publish).")
     parser.add_argument("--render", action="store_true", help="Also run full TTS + Three.js video render + FFmpeg QA.")
     parser.add_argument("--render-mode", choices=("preview", "hd_preview", "shorts"), default="shorts", help="Render resolution preset when --render is enabled.")
     parser.add_argument("--snapshot-dir", type=Path, default=None, help="Optional directory for per-shot render snapshots.")

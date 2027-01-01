@@ -374,7 +374,7 @@ def _build_director_prompt(
         "- SCREEN_FULL_HERO (MINIMUM 65-75% of total runtime): actors=[] ALWAYS, with active topic-specific phone_ui or screen_ui "
         "filling 75-85% of the mobile safe viewport (animated zoom, spotlight dim, highlight boxes on the real red flag).\n"
         "- SPLIT_STACK_VERTICAL (optional): top 70% crisp device UI, bottom 30% non-overlapping corner character badge (max 1 actor).\n"
-        "- CHARACTER_CUTAWAY (MAX 20% of total duration, STRICTLY <= 2.5s per cut): brief reaction/transition ONLY with "
+        "- CHARACTER_CUTAWAY (MAX 20% of total duration, STRICTLY <= 2.5s per cut, MAX 6 spoken words): brief reaction/transition ONLY with "
         "screen_ui=null and phone_ui=null.\n"
         "- Do NOT force the white-suit host onto the ending — end on the clearest visual fix or screen payoff!\n\n"
         "=== PILLAR 2: STORYTELLING ARCHETYPE & CONTEXT-MATCHED UI ===\n"
@@ -1011,6 +1011,13 @@ def check_editorial_quality(
             errors.append(
                 f"Pillar 3 hook rule: Shot 1 spoken hook must be <= 10 words (got {len(episode.shots[0].narration_text.split())})."
             )
+        for s in episode.shots:
+            if s.composition_mode == CompositionMode.CHARACTER_CUTAWAY:
+                cw_words = len(s.narration_text.split())
+                if cw_words > 6:
+                    errors.append(
+                        f"Shot {s.shot_id}: CHARACTER_CUTAWAY narration must be <= 6 words to stay <= 2.5s after TTS (got {cw_words})."
+                    )
 
     # Prevent baked-in double loops where the final shot replays Shot 1's opening line verbatim
     first_words = set(re.findall(r"[a-z0-9]+", episode.shots[0].narration_text.lower()))

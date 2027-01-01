@@ -165,7 +165,7 @@ def _apply_two_pass_loudnorm(
     master_wav: Path,
     *,
     target_lufs: float = -14.0,
-    true_peak: float = -1.5,
+    true_peak: float = -2.2,
 ) -> dict[str, float]:
     stats = measure_loudness(raw_wav, target_lufs=target_lufs, true_peak=true_peak)
     all_finite = all(math.isfinite(v) for v in stats.values())
@@ -220,7 +220,7 @@ def mix_episode_audio(
     cfg = brand.get("audio", {})
 
     target_lufs = float(cfg.get("target_lufs", -14.0))
-    true_peak = float(cfg.get("true_peak_dbtp", -1.5))
+    true_peak = float(cfg.get("true_peak_dbtp", -2.2))
     duck_db = float(cfg.get("music_duck_db", -20.0))
     boost_db = float(cfg.get("music_boost_db", -14.0))
     scratch_mute_sec = float(cfg.get("record_scratch_mute_sec", 0.6))

@@ -13,6 +13,7 @@ import argparse
 import json
 import math
 import os
+import subprocess
 import sys
 import urllib.request
 import wave
@@ -241,6 +242,45 @@ def measure_max_internal_silence_sec(samples: np.ndarray, sr: int, threshold_db:
     return round(longest * 0.01, 4)
 
 
+def _atempo_mono(samples: np.ndarray, sr: int, factor: float) -> np.ndarray:
+    """Pitch-preserving time compression using FFmpeg ``atempo`` (supports chained >2x)."""
+    if samples.size == 0 or factor <= 1.005:
+        return samples
+    rem = float(factor)
+    stages: list[str] = []
+    while rem > 2.0:
+        stages.append("atempo=2.0")
+        rem /= 2.0
+    stages.append(f"atempo={max(0.5, min(2.0, rem)):.4f}")
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-f",
+            "f32le",
+            "-ar",
+            str(sr),
+            "-ac",
+            "1",
+            "-i",
+            "pipe:0",
+            "-af",
+            ",".join(stages),
+            "-f",
+            "f32le",
+            "pipe:1",
+        ],
+        input=samples.astype(np.float32).tobytes(),
+        capture_output=True,
+        check=True,
+    )
+    out = np.frombuffer(proc.stdout, dtype=np.float32).copy()
+    return out if out.size > 0 else samples
+
+
 def write_mono_wav(path: Path, samples: np.ndarray, sr: int = TARGET_SAMPLE_RATE) -> None:
     """Write float32 mono samples normalized safely below clipping to 16-bit PCM WAV."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -370,6 +410,38 @@ def synthesize_episode(
             gap_after = outro_tail_sec
             gap_buf = np.zeros(int(round(outro_tail_sec * TARGET_SAMPLE_RATE)), dtype=np.float32)
         slot_dur = round(speech_dur + gap_after, 4)
+
+        # Enforce Pillar 1 CHARACTER_CUTAWAY <= 2.5s cap post-TTS (re-synth faster, then atempo if needed)
+        comp_mode = str(getattr(shot, "composition_mode", "") or "")
+        if comp_mode == "CHARACTER_CUTAWAY" and slot_dur > 2.46:
+            target_speech = max(0.8, 2.34 - gap_after)
+            boosted_speed = min(1.45, max(shot_speed + 0.08, shot_speed * (speech_dur / target_speech)))
+            raw_audio_f, native_sr_f = kokoro.create(spoken, voice=voice_id, speed=boosted_speed, lang="en-us")
+            audio_48k_f = resample_mono(raw_audio_f, int(native_sr_f), TARGET_SAMPLE_RATE)
+            trimmed_f, lead_cut, trail_cut = trim_edge_silence(
+                audio_48k_f,
+                TARGET_SAMPLE_RATE,
+                lead_pad_sec=0.16 if is_twist_hit else min(DEFAULT_LEAD_PAD_SEC, max_trim_pad),
+                trail_pad_sec=0.015 if (is_continuation and not next_is_twist) else max_trim_pad,
+            )
+            tightened = compress_internal_silences(trimmed_f, TARGET_SAMPLE_RATE)
+            rms_f = float(np.sqrt(np.mean(tightened.astype(np.float64) ** 2))) if tightened.size else 0.0
+            if rms_f > 1e-6:
+                target_rms_f = 10.0 ** (target_dbfs / 20.0)
+                gain_f = min(target_rms_f / rms_f, 0.94 / max(float(np.max(np.abs(tightened))), 1e-6))
+                tightened = (tightened * gain_f).astype(np.float32)
+            speech_dur = tightened.size / TARGET_SAMPLE_RATE
+            slot_dur = round(speech_dur + gap_after, 4)
+
+            if slot_dur > 2.46:
+                gap_after = min(gap_after, 0.03)
+                gap_buf = np.zeros(int(round(gap_after * TARGET_SAMPLE_RATE)), dtype=np.float32)
+                if speech_dur + gap_after > 2.46:
+                    atempo_factor = min(1.85, (speech_dur / max(0.8, 2.40 - gap_after)) * 1.03)
+                    tightened = _atempo_mono(tightened, TARGET_SAMPLE_RATE, atempo_factor)
+                    speech_dur = tightened.size / TARGET_SAMPLE_RATE
+                slot_dur = round(speech_dur + gap_after, 4)
+            write_mono_wav(shot_wav, tightened, TARGET_SAMPLE_RATE)
 
         stitched.append(tightened)
         stitched.append(gap_buf)

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "description": "Shared persistent anti-repetition and publishing ledger for TrapBlock Shorts & Long-Form.",
-  "updated_at_utc": "2027-01-01T12:47:39Z",
+  "updated_at_utc": "2027-01-01T15:52:36Z",
   "entries": [
     {
       "id": "2026_12_03_fake_meta_ads_manager_apps_in_app_store_st",
@@ -608,6 +608,33 @@
       "parent_longform_youtube_id": null,
       "outro_style": "share_cta",
       "sfx_pack": "tactile_ui"
+    },
+    {
+      "id": "2027_01_01_can_you_spot_the_fake_trading_screen_real_scam_a",
+      "date_utc": "2027-01-01T15:52:36Z",
+      "format": "longform",
+      "topic_slug": "can_you_spot_the_fake_trading_screen_real_scam_a",
+      "headline": "Can You Spot the Fake Trading Screen? Real Scam Audit",
+      "archetype_or_structure": "LIVE_RED_FLAG_AUDIT",
+      "theme_id": "cobalt_briefing",
+      "ui_types": [
+        "app_store_clone",
+        "bank_wallet_alert",
+        "browser_phish",
+        "imessage",
+        "os_settings",
+        "phishing_web",
+        "report_spam",
+        "sms_chat",
+        "terminal_code"
+      ],
+      "music_id": "clockwork_probe",
+      "youtube_video_id": null,
+      "instagram_media_id": null,
+      "status": "rendering",
+      "parent_longform_youtube_id": null,
+      "outro_style": null,
+      "sfx_pack": "cinematic_punch"
     }
   ]
 }

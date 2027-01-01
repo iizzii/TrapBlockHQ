@@ -721,6 +721,21 @@ class _BaseStoryboard(BaseModel):
         max_length=32,
         description="Optional companion funnel reference to this week's Long-Form episode.",
     )
+    thumbnail_text: str | None = Field(
+        default=None,
+        max_length=32,
+        description="2-5 punchy words naming the specific fraud on the 9:16 thumbnail (e.g., 'FAKE CRUISE EMAIL').",
+    )
+    thumbnail_badge: str | None = Field(
+        default=None,
+        max_length=22,
+        description="Short 2-3 word fraud category pill (e.g., 'PHISHING SCAM', 'BANK FRAUD').",
+    )
+    thumbnail_subtext: str | None = Field(
+        default=None,
+        max_length=48,
+        description="Concise 1-line red-flag giveaway shown at the bottom of the thumbnail.",
+    )
 
     @field_validator("episode_id")
     @classmethod
@@ -755,6 +770,21 @@ class _BaseStoryboard(BaseModel):
         if find_placeholder_leaks(value):
             raise ValueError(f"title contains placeholder text: {value!r}")
         return value
+
+    @field_validator("thumbnail_text", "thumbnail_badge", "thumbnail_subtext")
+    @classmethod
+    def _validate_thumbnail_copy(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        hits = find_banned_terms(cleaned, check_shorts_tag=True)
+        if hits:
+            raise ValueError(f"thumbnail text contains banned terms: {hits}")
+        if find_placeholder_leaks(cleaned):
+            raise ValueError(f"thumbnail text contains placeholder text: {cleaned!r}")
+        return cleaned
 
     @field_validator("description")
     @classmethod

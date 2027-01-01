@@ -206,12 +206,52 @@ def _fetch_reel_permalink(video_id: str, page_token: str) -> str:
     return fallback
 
 
+def _upload_reel_thumbnail(video_id: str, thumbnail_path: Path, page_token: str) -> bool:
+    """Best-effort custom preferred thumbnail upload via ``POST /{video_id}/thumbnails``."""
+    if not thumbnail_path.is_file():
+        print(f"  WARN: Facebook thumbnail file not found: {thumbnail_path}", file=sys.stderr)
+        return False
+    mime = "image/png" if thumbnail_path.suffix.lower() == ".png" else "image/jpeg"
+    try:
+        resp = requests.post(
+            f"{GRAPH_API_BASE}/{video_id}/thumbnails",
+            headers={"Authorization": f"Bearer {page_token}"},
+            data={"is_preferred": "true"},
+            files={"source": (thumbnail_path.name, thumbnail_path.read_bytes(), mime)},
+            timeout=60.0,
+        )
+        if resp.status_code >= 400:
+            detail = redact_secrets(resp.text[:300], page_token)
+            print(
+                f"  WARN: Facebook Reel thumbnail upload returned HTTP {resp.status_code} ({detail}); "
+                "Reel publish succeeded.",
+                file=sys.stderr,
+            )
+            return False
+        body = resp.json() if resp.text.strip().startswith("{") else {}
+        if body.get("success") is False:
+            print(
+                f"  WARN: Facebook Reel thumbnail upload rejected: {redact_secrets(json.dumps(body)[:240], page_token)}",
+                file=sys.stderr,
+            )
+            return False
+        print(f"OK: Uploaded custom Facebook Reel thumbnail for video_id={video_id}")
+        return True
+    except Exception as exc:
+        print(
+            f"  WARN: Facebook Reel thumbnail upload error: {redact_secrets(str(exc)[:240], page_token)}",
+            file=sys.stderr,
+        )
+        return False
+
+
 def publish_facebook_reel(
     *,
     video_path: Path,
     episode: dict[str, Any],
     page_id: str,
     access_token: str,
+    thumbnail_path: Path | None = None,
 ) -> dict[str, Any]:
     """Publish a vertical MP4 Reel directly to a standalone Facebook Page."""
     if not video_path.is_file():
@@ -222,6 +262,9 @@ def publish_facebook_reel(
     video_id, upload_url = _start_reel_upload(page_id, page_token)
     _upload_reel_binary(upload_url, video_path, page_token)
     _finish_reel_upload(page_id, video_id, title, caption, page_token)
+    thumbnail_uploaded = False
+    if thumbnail_path is not None:
+        thumbnail_uploaded = _upload_reel_thumbnail(video_id, thumbnail_path, page_token)
     permalink = _fetch_reel_permalink(video_id, page_token)
     return {
         "video_id": video_id,
@@ -229,6 +272,7 @@ def publish_facebook_reel(
         "page_name": page_name,
         "permalink": permalink,
         "caption_len": len(caption),
+        "thumbnail_uploaded": thumbnail_uploaded,
     }
 
 
@@ -236,6 +280,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Publish TrapBlock Reel to a standalone Facebook Page.")
     parser.add_argument("--video", type=Path, required=True, help="Path to QA-verified 9:16 MP4.")
     parser.add_argument("--metadata-json", type=Path, required=True, help="Episode JSON path.")
+    parser.add_argument("--thumbnail", type=Path, default=None, help="Optional 1080x1920 JPEG/PNG custom Reel thumbnail.")
     parser.add_argument("--result-out", type=Path, default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -244,12 +289,15 @@ def main(argv: list[str] | None = None) -> int:
     caption = build_facebook_caption(episode)
     if not args.video.is_file():
         raise FileNotFoundError(f"Video file not found: {args.video}")
+    if args.thumbnail is not None and not args.thumbnail.is_file():
+        raise FileNotFoundError(f"Thumbnail file not found: {args.thumbnail}")
 
     if args.dry_run:
         result = {
             "dry_run": True,
             "video": str(args.video),
             "video_bytes": args.video.stat().st_size,
+            "thumbnail": str(args.thumbnail) if args.thumbnail else None,
             "caption_len": len(caption),
             "caption_preview": caption[:200],
         }
@@ -275,6 +323,7 @@ def main(argv: list[str] | None = None) -> int:
         episode=episode,
         page_id=page_id,
         access_token=access_token,
+        thumbnail_path=args.thumbnail,
     )
     if args.result_out:
         args.result_out.parent.mkdir(parents=True, exist_ok=True)

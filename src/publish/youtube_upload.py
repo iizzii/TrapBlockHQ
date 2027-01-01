@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -26,6 +27,7 @@ from src.publish.schedule import compute_publish_at, ensure_min_publish_lead, fo
 
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YOUTUBE_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+YOUTUBE_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 YOUTUBE_THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 YOUTUBE_COMMENTS_URL = "https://www.googleapis.com/youtube/v3/commentThreads"
 YOUTUBE_CAPTIONS_URL = "https://www.googleapis.com/upload/youtube/v3/captions"
@@ -263,6 +265,61 @@ def upload_video_resumable(
     return final_body
 
 
+def wait_for_video_processing(
+    video_id: str,
+    *,
+    access_token: str,
+    max_wait_sec: float = 90.0,
+    poll_interval_sec: float = 5.0,
+) -> str:
+    """Poll YouTube ``videos.list`` until processing finishes (improves Shorts thumbnail stickiness)."""
+    _assert_google_https(YOUTUBE_VIDEOS_URL)
+    deadline = time.monotonic() + max_wait_sec
+    last_status = "unknown"
+    while time.monotonic() < deadline:
+        try:
+            resp = requests.get(
+                YOUTUBE_VIDEOS_URL,
+                params={"part": "processingDetails,status", "id": video_id},
+                headers={"Authorization": f"Bearer {access_token}"},
+                timeout=20.0,
+            )
+            if resp.status_code != 200:
+                print(
+                    f"  WARN: processing poll for video id={video_id} returned HTTP {resp.status_code}; "
+                    "proceeding to thumbnails.set.",
+                    file=sys.stderr,
+                )
+                return last_status
+            items = resp.json().get("items") or []
+            if items:
+                proc_status = str((items[0].get("processingDetails") or {}).get("processingStatus") or "").lower()
+                up_status = str((items[0].get("status") or {}).get("uploadStatus") or "").lower()
+                last_status = proc_status or up_status or last_status
+                if proc_status == "succeeded" or up_status == "processed":
+                    return "succeeded"
+                if proc_status in ("failed", "terminated") or up_status in ("failed", "rejected", "deleted"):
+                    print(
+                        f"  WARN: video id={video_id} reported processingStatus={proc_status!r} "
+                        f"uploadStatus={up_status!r}.",
+                        file=sys.stderr,
+                    )
+                    return last_status
+        except Exception as exc:
+            print(
+                f"  WARN: processing poll error for video id={video_id}: {redact_secrets(str(exc)[:160], access_token)}",
+                file=sys.stderr,
+            )
+            return last_status
+        time.sleep(poll_interval_sec)
+    print(
+        f"  WARN: timed out waiting for processing on video id={video_id} (last={last_status!r}); "
+        "attempting thumbnails.set anyway.",
+        file=sys.stderr,
+    )
+    return last_status
+
+
 def upload_thumbnail(
     video_id: str,
     thumbnail_path: Path,
@@ -270,7 +327,7 @@ def upload_thumbnail(
     access_token: str,
     timeout_sec: float = 60.0,
 ) -> bool:
-    """Upload a custom 16:9 JPEG/PNG thumbnail via YouTube Data API v3 ``thumbnails.set``."""
+    """Upload a custom 16:9 long-form or 9:16 Short JPEG/PNG thumbnail via ``thumbnails.set``."""
     if not thumbnail_path.is_file():
         raise FileNotFoundError(f"Thumbnail file not found: {thumbnail_path}")
     size = thumbnail_path.stat().st_size
@@ -400,7 +457,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Upload TrapBlock video to YouTube Data API v3.")
     parser.add_argument("--video", type=Path, required=True, help="Path to QA-verified MP4 file.")
     parser.add_argument("--metadata-json", type=Path, required=True, help="Episode or compilation JSON.")
-    parser.add_argument("--thumbnail", type=Path, default=None, help="Optional 1280x720 JPEG/PNG custom thumbnail.")
+    parser.add_argument("--thumbnail", type=Path, default=None, help="Optional 1280x720 or 1080x1920 JPEG/PNG custom thumbnail.")
     parser.add_argument("--captions", type=Path, default=None, help="Optional SRT closed-caption file to attach.")
     parser.add_argument("--privacy", choices=sorted(ALLOWED_PRIVACY), default="public")
     parser.add_argument("--publish-at", type=str, default="", help="Optional ISO-8601 UTC scheduled publishAt timestamp.")
@@ -466,6 +523,8 @@ def main(argv: list[str] | None = None) -> int:
 
     thumbnail_uploaded = False
     if args.thumbnail is not None:
+        if not args.allow_long_title:
+            wait_for_video_processing(video_id, access_token=access_token)
         thumbnail_uploaded = upload_thumbnail(video_id, args.thumbnail, access_token=access_token)
 
     caption_id: str | None = None

@@ -416,6 +416,9 @@ def _build_director_prompt(
         "schema_version ('1.0.0'), episode_id, source_url, source_name, published_date (YYYY-MM-DD), "
         "verified_facts (EXACTLY 3 strings), title (<= 58 chars, NO leading digit), description (with 'Sources: ...' and ZERO URLs), "
         "instagram_caption, pinned_comment, tags (8-14 lowercase search terms, NO '#Shorts'), entity_tags, threat_level (1-10), "
+        "thumbnail_text (2-5 punchy words naming the exact fraud, e.g. 'FAKE CRUISE EMAIL', 'SPOOFED BANK OTP' — NEVER generic 'SCAM ALERT'), "
+        "thumbnail_badge (2-3 word fraud type pill, e.g. 'PHISHING SCAM', 'OTP FRAUD', 'FAKE APP SCAM'), "
+        "thumbnail_subtext (3-7 word specific giveaway/red flag, e.g. 'STOLEN BOOKING DATA TRAP', bare domains only, NO http:// or https://), "
         "hook_visual_match_check, loop_bridge_note, victim_persona, scammer_persona, authority_persona, "
         f"archetype ('{chosen_arch.id.value}'), theme_id ('{chosen_theme}'), music_id ('{chosen_music}'), "
         f"sfx_pack ('{chosen_sfx_pack}'), outro_style ('{chosen_outro.value}'), shots[].\n"
@@ -586,6 +589,9 @@ def _normalize_candidate_payload(
         "outro_style",
         "instagram_caption",
         "parent_longform_youtube_id",
+        "thumbnail_text",
+        "thumbnail_badge",
+        "thumbnail_subtext",
         "shots",
     }
     data = {k: v for k, v in raw.items() if k in allowed_top}
@@ -617,6 +623,14 @@ def _normalize_candidate_payload(
         data["hook_visual_match_check"] = (
             "Shot 1 displays the topic-specific red-flag UI matching the opening spoken hook."
         )
+
+    for thumb_key, limit in (("thumbnail_text", 32), ("thumbnail_badge", 22), ("thumbnail_subtext", 48)):
+        raw_t = data.get(thumb_key)
+        if isinstance(raw_t, str):
+            cleaned_t = _strip_url_scheme(raw_t).lstrip("#").strip()[:limit].strip()
+            data[thumb_key] = cleaned_t or None
+        elif raw_t is not None:
+            data[thumb_key] = None
 
     # Trim accidental #Shorts from tags
     if isinstance(data.get("tags"), list):

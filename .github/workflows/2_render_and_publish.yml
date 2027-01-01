@@ -541,9 +541,18 @@ jobs:
           MP4_PATH: ${{ steps.locate.outputs.mp4_path }}
           YT_PRIVACY: ${{ steps.config.outputs.youtube_privacy }}
         run: |
-          python -m src.publish.youtube_upload --video "$MP4_PATH" --metadata-json "$JSON_PATH" --privacy "$YT_PRIVACY" --dry-run
-          python -m src.publish.instagram_upload --video "$MP4_PATH" --metadata-json "$JSON_PATH" --dry-run
-          python -m src.publish.facebook_upload --video "$MP4_PATH" --metadata-json "$JSON_PATH" --dry-run
+          THUMB_PATH="${MP4_PATH%.mp4}_thumbnail.jpg"
+          YT_ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --privacy "$YT_PRIVACY" --dry-run)
+          IG_ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --dry-run)
+          FB_ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --dry-run)
+          if [ -f "$THUMB_PATH" ]; then
+            YT_ARGS+=(--thumbnail "$THUMB_PATH")
+            IG_ARGS+=(--cover "$THUMB_PATH")
+            FB_ARGS+=(--thumbnail "$THUMB_PATH")
+          fi
+          python -m src.publish.youtube_upload "${YT_ARGS[@]}"
+          python -m src.publish.instagram_upload "${IG_ARGS[@]}"
+          python -m src.publish.facebook_upload "${FB_ARGS[@]}"
 
       - name: Upload to YouTube Shorts (Data API v3)
         id: yt_upload
@@ -557,12 +566,12 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
-          python -m src.publish.youtube_upload \
-            --video "$MP4_PATH" \
-            --metadata-json "$JSON_PATH" \
-            --privacy "$YT_PRIVACY" \
-            --post-comment \
-            --result-out out/youtube_result.json
+          THUMB_PATH="${MP4_PATH%.mp4}_thumbnail.jpg"
+          ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --privacy "$YT_PRIVACY" --post-comment --result-out out/youtube_result.json)
+          if [ -f "$THUMB_PATH" ]; then
+            ARGS+=(--thumbnail "$THUMB_PATH")
+          fi
+          python -m src.publish.youtube_upload "${ARGS[@]}"
 
       - name: Publish to Instagram Reels (Graph API + ephemeral GitHub Release staging)
         id: ig_upload
@@ -576,11 +585,12 @@ jobs:
           INSTAGRAM_BUSINESS_ACCOUNT_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: |
-          python -m src.publish.instagram_upload \
-            --video "$MP4_PATH" \
-            --metadata-json "$JSON_PATH" \
-            --github-repo "$GITHUB_REPOSITORY" \
-            --result-out out/instagram_result.json
+          THUMB_PATH="${MP4_PATH%.mp4}_thumbnail.jpg"
+          ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --github-repo "$GITHUB_REPOSITORY" --result-out out/instagram_result.json)
+          if [ -f "$THUMB_PATH" ]; then
+            ARGS+=(--cover "$THUMB_PATH")
+          fi
+          python -m src.publish.instagram_upload "${ARGS[@]}"
 
       - name: Publish to Facebook Page Reels (Graph API direct binary rupload — standalone Page only)
         id: fb_upload
@@ -593,10 +603,12 @@ jobs:
           FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: |
-          python -m src.publish.facebook_upload \
-            --video "$MP4_PATH" \
-            --metadata-json "$JSON_PATH" \
-            --result-out out/facebook_result.json
+          THUMB_PATH="${MP4_PATH%.mp4}_thumbnail.jpg"
+          ARGS=(--video "$MP4_PATH" --metadata-json "$JSON_PATH" --result-out out/facebook_result.json)
+          if [ -f "$THUMB_PATH" ]; then
+            ARGS+=(--thumbnail "$THUMB_PATH")
+          fi
+          python -m src.publish.facebook_upload "${ARGS[@]}"
 
       - name: Evaluate upload outcomes
         id: outcome

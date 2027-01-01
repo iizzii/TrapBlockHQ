@@ -141,13 +141,45 @@ def build_instagram_caption(episode: dict[str, Any]) -> str:
     return caption[:MAX_IG_CAPTION_LEN].rstrip()
 
 
+def _upload_release_asset(
+    upload_base: str,
+    asset_path: Path,
+    content_type: str,
+    headers: dict[str, str],
+    github_token: str,
+    *,
+    timeout_sec: float = 180.0,
+) -> str:
+    safe_asset_name = os.path.basename(asset_path.name)
+    upload_headers = {**headers, "Content-Type": content_type}
+    with asset_path.open("rb") as fh:
+        up_resp = requests.post(
+            upload_base,
+            params={"name": safe_asset_name},
+            headers=upload_headers,
+            data=fh,
+            timeout=timeout_sec,
+        )
+    if up_resp.status_code not in (200, 201):
+        detail = redact_secrets(up_resp.text[:300], github_token)
+        raise RuntimeError(
+            f"Failed to upload temp release asset {safe_asset_name!r} (HTTP {up_resp.status_code}): {detail}"
+        )
+    download_url = str(up_resp.json().get("browser_download_url") or "").strip()
+    if not download_url.startswith("https://github.com/"):
+        raise RuntimeError(f"Unexpected GitHub Release download URL: {download_url!r}")
+    return download_url
+
+
 def _create_temp_github_release(
     repo_slug: str,
     tag_name: str,
     video_path: Path,
     github_token: str,
-) -> tuple[int, str]:
-    """Create a temporary public GitHub Release with ``video_path`` attached."""
+    *,
+    cover_path: Path | None = None,
+) -> tuple[int, str, str | None]:
+    """Create a temporary public GitHub Release with ``video_path`` and optional ``cover_path`` attached."""
     if not REPO_SLUG_RE.match(repo_slug):
         raise ValueError(f"Invalid GitHub repository slug: {repo_slug!r}")
     headers = {
@@ -179,27 +211,16 @@ def _create_temp_github_release(
     if parsed.scheme != "https" or (parsed.hostname or "").lower() != "uploads.github.com":
         raise ValueError(f"Unexpected GitHub upload host: {parsed.hostname!r}")
 
-    safe_asset_name = os.path.basename(video_path.name)
-    upload_headers = {
-        **headers,
-        "Content-Type": "video/mp4",
-    }
-    with video_path.open("rb") as fh:
-        up_resp = requests.post(
-            upload_base,
-            params={"name": safe_asset_name},
-            headers=upload_headers,
-            data=fh,
-            timeout=180.0,
+    video_download_url = _upload_release_asset(
+        upload_base, video_path, "video/mp4", headers, github_token
+    )
+    cover_download_url: str | None = None
+    if cover_path is not None and cover_path.is_file():
+        cover_mime = "image/png" if cover_path.suffix.lower() == ".png" else "image/jpeg"
+        cover_download_url = _upload_release_asset(
+            upload_base, cover_path, cover_mime, headers, github_token, timeout_sec=60.0
         )
-    if up_resp.status_code not in (200, 201):
-        detail = redact_secrets(up_resp.text[:300], github_token)
-        raise RuntimeError(f"Failed to upload temp release asset (HTTP {up_resp.status_code}): {detail}")
-
-    download_url = str(up_resp.json().get("browser_download_url") or "").strip()
-    if not download_url.startswith("https://github.com/"):
-        raise RuntimeError(f"Unexpected GitHub Release download URL: {download_url!r}")
-    return release_id, download_url
+    return release_id, video_download_url, cover_download_url
 
 
 def _delete_temp_github_release(
@@ -237,6 +258,7 @@ def _create_ig_reel_container(
     *,
     share_to_feed: bool = True,
     thumb_offset_ms: int = DEFAULT_REEL_THUMB_OFFSET_MS,
+    cover_url: str | None = None,
 ) -> str:
     if not IG_ID_RE.match(ig_user_id):
         raise ValueError("INSTAGRAM_BUSINESS_ACCOUNT_ID must be a numeric account ID.")
@@ -246,7 +268,9 @@ def _create_ig_reel_container(
         "caption": caption,
         "share_to_feed": "true" if share_to_feed else "false",
     }
-    if thumb_offset_ms > 0:
+    if cover_url:
+        payload["cover_url"] = cover_url
+    elif thumb_offset_ms > 0:
         payload["thumb_offset"] = str(int(thumb_offset_ms))
     resp = _request_with_retry(
         "POST",
@@ -343,13 +367,22 @@ def publish_reel_with_staging(
     github_token: str | None = None,
     share_to_feed: bool = True,
     thumb_offset_ms: int = DEFAULT_REEL_THUMB_OFFSET_MS,
+    cover_path: Path | None = None,
+    cover_url: str | None = None,
 ) -> dict[str, Any]:
     """Publish a Reel to Instagram, guaranteeing cleanup of any temporary GitHub Release."""
     caption = build_instagram_caption(episode)
     release_id: int | None = None
     tag_name = ""
+    resolved_cover_url: str | None = None
 
     try:
+        if cover_url:
+            parsed_cover = urlparse(cover_url)
+            if parsed_cover.scheme != "https":
+                raise ValueError(f"Instagram cover_url must use HTTPS, got {cover_url!r}")
+            resolved_cover_url = cover_url
+
         if video_url:
             parsed = urlparse(video_url)
             if parsed.scheme != "https":
@@ -364,9 +397,25 @@ def publish_reel_with_staging(
             safe_ep = raw_ep if EPISODE_ID_PATTERN.match(raw_ep) else "reel"
             stamp = datetime.now(tz=UTC).strftime("%Y%m%d%H%M%S")
             tag_name = f"tmp-ig-{safe_ep[:36]}-{stamp}"
-            release_id, hosted_url = _create_temp_github_release(
-                github_repo, tag_name, video_path, github_token
-            )
+            if not resolved_cover_url and cover_path is not None:
+                release_id, hosted_url, staged_cover_url = _create_temp_github_release(
+                    github_repo,
+                    tag_name,
+                    video_path,
+                    github_token,
+                    cover_path=cover_path,
+                )
+            else:
+                rel_res = _create_temp_github_release(
+                    github_repo,
+                    tag_name,
+                    video_path,
+                    github_token,
+                )
+                release_id, hosted_url = rel_res[0], rel_res[1]
+                staged_cover_url = rel_res[2] if len(rel_res) > 2 else None
+            if not resolved_cover_url and staged_cover_url:
+                resolved_cover_url = staged_cover_url
 
         container_id = _create_ig_reel_container(
             ig_user_id,
@@ -375,6 +424,7 @@ def publish_reel_with_staging(
             caption,
             share_to_feed=share_to_feed,
             thumb_offset_ms=thumb_offset_ms,
+            cover_url=resolved_cover_url,
         )
         _poll_ig_container(container_id, access_token)
         media_id = _publish_ig_container(ig_user_id, container_id, access_token)
@@ -385,7 +435,8 @@ def publish_reel_with_staging(
             "container_id": container_id,
             "staged_via_github_release": bool(tag_name),
             "caption_len": len(caption),
-            "thumb_offset_ms": int(thumb_offset_ms),
+            "thumb_offset_ms": 0 if resolved_cover_url else int(thumb_offset_ms),
+            "cover_uploaded": bool(resolved_cover_url),
         }
     finally:
         if tag_name and github_repo and github_token:
@@ -397,6 +448,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--video", type=Path, required=True, help="Path to QA-verified 9:16 MP4.")
     parser.add_argument("--metadata-json", type=Path, required=True, help="Episode JSON path.")
     parser.add_argument("--video-url", type=str, default="", help="Optional pre-hosted HTTPS MP4 URL.")
+    parser.add_argument("--cover", type=Path, default=None, help="Optional 1080x1920 JPEG/PNG custom Reel cover.")
+    parser.add_argument("--cover-url", type=str, default="", help="Optional pre-hosted HTTPS Reel cover URL.")
     parser.add_argument("--github-repo", type=str, default=os.environ.get("GITHUB_REPOSITORY", ""))
     parser.add_argument("--result-out", type=Path, default=None)
     parser.add_argument("--dry-run", action="store_true")
@@ -406,12 +459,15 @@ def main(argv: list[str] | None = None) -> int:
     caption = build_instagram_caption(episode)
     if not args.video.is_file():
         raise FileNotFoundError(f"Video file not found: {args.video}")
+    if args.cover is not None and not args.cover.is_file():
+        raise FileNotFoundError(f"Cover image not found: {args.cover}")
 
     if args.dry_run:
         result = {
             "dry_run": True,
             "video": str(args.video),
             "video_bytes": args.video.stat().st_size,
+            "cover": str(args.cover) if args.cover else None,
             "caption_len": len(caption),
             "caption_preview": caption[:200],
         }
@@ -437,6 +493,8 @@ def main(argv: list[str] | None = None) -> int:
         video_url=args.video_url.strip() or None,
         github_repo=args.github_repo.strip() or None,
         github_token=github_token or None,
+        cover_path=args.cover,
+        cover_url=args.cover_url.strip() or None,
     )
     if args.result_out:
         args.result_out.parent.mkdir(parents=True, exist_ok=True)

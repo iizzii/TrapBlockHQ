@@ -1024,6 +1024,48 @@
       "default": null,
       "title": "Threat Level"
     },
+    "thumbnail_badge": {
+      "anyOf": [
+        {
+          "maxLength": 22,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Short 2-3 word fraud category pill (e.g., 'PHISHING SCAM', 'BANK FRAUD').",
+      "title": "Thumbnail Badge"
+    },
+    "thumbnail_subtext": {
+      "anyOf": [
+        {
+          "maxLength": 48,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Concise 1-line red-flag giveaway shown at the bottom of the thumbnail.",
+      "title": "Thumbnail Subtext"
+    },
+    "thumbnail_text": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "2-5 punchy words naming the specific fraud on the 9:16 thumbnail (e.g., 'FAKE CRUISE EMAIL').",
+      "title": "Thumbnail Text"
+    },
     "title": {
       "maxLength": 58,
       "minLength": 8,

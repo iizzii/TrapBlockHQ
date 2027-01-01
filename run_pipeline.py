@@ -97,6 +97,9 @@ _DEMO_SHORT_TOPICS: tuple[dict[str, Any], ...] = (
             "#iphonesecurity #applewallet #scamalert #cybersecurity"
         ),
         "pinned_comment": "Did you spot the fake domain before the zoom? Yes or No",
+        "thumbnail_text": "FAKE WALLET TEXT TRAP",
+        "thumbnail_badge": "PHISHING SCAM",
+        "thumbnail_subtext": "LOOKALIKE APPLE-PAY DOMAIN",
     },
     {
         "topic_slug": "sponsored_fake_authenticator_app_clone",
@@ -127,6 +130,9 @@ _DEMO_SHORT_TOPICS: tuple[dict[str, Any], ...] = (
             "#appstorescam #phonesafety #2fa #scamalert"
         ),
         "pinned_comment": "Do you check the developer name before downloading an app? Yes or No",
+        "thumbnail_text": "FAKE 2FA APP CLONE",
+        "thumbnail_badge": "FAKE APP SCAM",
+        "thumbnail_subtext": "SPONSORED AD STEALS CODES",
     },
     {
         "topic_slug": "whatsapp_screen_share_otp_hijack",
@@ -157,6 +163,9 @@ _DEMO_SHORT_TOPICS: tuple[dict[str, Any], ...] = (
             "#whatsappscam #onlinesafety #scamalert #phonesecurity"
         ),
         "pinned_comment": "Have you turned on your WhatsApp Two-Step PIN yet? Yes or No",
+        "thumbnail_text": "WHATSAPP OTP HIJACK",
+        "thumbnail_badge": "OTP HIJACK SCAM",
+        "thumbnail_subtext": "SCREEN SHARE READS YOUR CODE",
     },
 )
 
@@ -402,6 +411,9 @@ def _make_demo_short_storyboard(
         "sfx_pack": sfx_pack,
         "outro_style": outro.value,
         "parent_longform_youtube_id": companion.get("youtube_video_id") if isinstance(companion, dict) else None,
+        "thumbnail_text": topic.get("thumbnail_text"),
+        "thumbnail_badge": topic.get("thumbnail_badge"),
+        "thumbnail_subtext": topic.get("thumbnail_subtext"),
         "shots": shots,
     }
 
@@ -1012,6 +1024,8 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
 
         # Optional full render when --render is explicitly requested
         mp4_path: Path | None = None
+        thumb_path: Path | None = None
+        thumb_info: dict[str, Any] | None = None
         if args.render:
             from scripts.render_episode import render_episode
 
@@ -1025,6 +1039,14 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             )
             report["video_path"] = str(mp4_path)
             report["qa_report_path"] = str(render_res.get("qa_report", ""))
+            if render_res.get("thumbnail"):
+                cand_thumb = Path(str(render_res["thumbnail"]))
+                if cand_thumb.is_file():
+                    thumb_path = cand_thumb
+                    thumb_info = render_res.get("thumbnail_info") if isinstance(render_res.get("thumbnail_info"), dict) else None
+                    report["thumbnail_path"] = str(thumb_path)
+                    if thumb_info is not None:
+                        report["thumbnail_info"] = thumb_info
 
         yt_video_id: str | None = None
         yt_url: str | None = None
@@ -1038,7 +1060,9 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             from src.publish.youtube_upload import (
                 exchange_refresh_token,
                 post_top_level_comment,
+                upload_thumbnail,
                 upload_video_resumable,
+                wait_for_video_processing,
             )
 
             yt_meta = build_youtube_metadata(payload, privacy_status="private", publish_at=publish_at_iso)
@@ -1052,6 +1076,11 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             yt_url = f"https://www.youtube.com/shorts/{yt_video_id}"
             report["youtube_video_id"] = yt_video_id
             report["youtube_url"] = yt_url
+            if thumb_path is not None:
+                wait_for_video_processing(yt_video_id, access_token=yt_token)
+                report["youtube_thumbnail_uploaded"] = upload_thumbnail(
+                    yt_video_id, thumb_path, access_token=yt_token
+                )
             pinned = str(payload.get("pinned_comment") or "").strip()
             if pinned:
                 post_top_level_comment(yt_video_id, pinned, access_token=yt_token)
@@ -1066,11 +1095,13 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                     access_token=os.environ["INSTAGRAM_ACCESS_TOKEN"],
                     github_repo=os.environ.get("GITHUB_REPOSITORY"),
                     github_token=os.environ.get("GITHUB_TOKEN"),
+                    cover_path=thumb_path,
                 )
                 ig_media_id = str(ig_res["media_id"])
                 ig_permalink = str(ig_res.get("permalink") or "") or None
                 report["instagram_media_id"] = ig_media_id
                 report["instagram_permalink"] = ig_permalink
+                report["instagram_cover_uploaded"] = bool(ig_res.get("cover_uploaded"))
 
             fb_page_id = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
             fb_token = (
@@ -1085,11 +1116,13 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                     episode=payload,
                     page_id=fb_page_id,
                     access_token=fb_token,
+                    thumbnail_path=thumb_path,
                 )
                 fb_video_id = str(fb_res["video_id"])
                 fb_permalink = str(fb_res.get("permalink") or "") or None
                 report["facebook_video_id"] = fb_video_id
                 report["facebook_permalink"] = fb_permalink
+                report["facebook_thumbnail_uploaded"] = bool(fb_res.get("thumbnail_uploaded"))
 
             # Keep published/ and legacy data/published_history.json in sync
             pub_dir = Path("published")
@@ -1138,7 +1171,7 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
             tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
             tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
             if tg_token and tg_chat:
-                from src.publish.telegram_bot import send_video
+                from src.publish.telegram_bot import send_photo, send_video
 
                 is_hd = args.render_mode == "shorts"
                 mode_tag = "DRY-RUN SAMPLE" if args.dry_run else "SCHEDULED LIVE"
@@ -1166,6 +1199,15 @@ def run_short_pipeline(args: argparse.Namespace) -> list[dict[str, Any]]:
                     duration=int(round(float(report["estimated_duration_sec"]))),
                 )
                 report["telegram_message_id"] = tg_res.get("result", {}).get("message_id")
+                if thumb_path is not None and thumb_path.is_file():
+                    badge_lbl = str((thumb_info or {}).get("badge") or "FRAUD ALERT")
+                    headline_lbl = " ".join((thumb_info or {}).get("text_lines") or [report["title"]])
+                    sub_lbl = str((thumb_info or {}).get("subtext") or "")
+                    thumb_caption = f"Thumbnail (1080x1920) · {badge_lbl}\n{headline_lbl}"
+                    if sub_lbl:
+                        thumb_caption += f"\n{sub_lbl}"
+                    tg_thumb = send_photo(thumb_path, thumb_caption, token=tg_token, chat_id=tg_chat)
+                    report["telegram_thumbnail_message_id"] = tg_thumb.get("result", {}).get("message_id")
 
         entry = LedgerEntry(
             id=payload["episode_id"],

@@ -136,6 +136,8 @@ def render_episode(
     smoke: bool = False,
     notify_telegram_on_qa_fail: bool = False,
     snapshot_dir: Path | None = None,
+    thumbnail_path: Path | None = None,
+    generate_thumbnail: bool = True,
 ) -> dict[str, object]:
     if mode not in MODE_SPECS:
         raise ValueError(f"Unknown mode {mode!r}. Expected one of: {sorted(MODE_SPECS)}")
@@ -286,13 +288,27 @@ def render_episode(
         if not qa_report["passed"]:
             raise RuntimeError(f"QA gate failed for {output_path}. See {qa_report_path}.")
 
-    return {
+    result: dict[str, object] = {
         "output": str(output_path),
         "audio_dir": str(audio_dir),
         "render_stats": str(render_stats),
         "qa_report": str(qa_report_path),
         "qa_passed": qa_report["passed"],
     }
+    if generate_thumbnail and not smoke and out_h > out_w:
+        from scripts.make_short_thumbnail import make_short_thumbnail
+
+        thumb_out = thumbnail_path or output_path.with_name(f"{output_path.stem}_thumbnail.jpg")
+        source_video = raw_video if raw_video.is_file() else output_path
+        thumb_info = make_short_thumbnail(
+            episode_path=timed_episode,
+            video=source_video,
+            output=thumb_out,
+            work_dir=work_dir / "short_thumb",
+        )
+        result["thumbnail"] = str(thumb_out)
+        result["thumbnail_info"] = thumb_info
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -315,6 +331,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--notify-telegram-on-qa-fail", action="store_true")
     parser.add_argument("--snapshot-dir", type=Path, default=None, help="Save one mid-shot frame per shot here.")
+    parser.add_argument("--thumbnail-out", type=Path, default=None, help="Optional output JPEG path for Short thumbnail.")
+    parser.add_argument("--no-thumbnail", action="store_true", help="Skip automatic 9:16 Short thumbnail generation.")
     args = parser.parse_args(argv)
 
     render_episode(
@@ -336,6 +354,8 @@ def main(argv: list[str] | None = None) -> int:
         smoke=args.smoke,
         notify_telegram_on_qa_fail=args.notify_telegram_on_qa_fail,
         snapshot_dir=args.snapshot_dir,
+        thumbnail_path=args.thumbnail_out,
+        generate_thumbnail=not args.no_thumbnail,
     )
     return 0
 

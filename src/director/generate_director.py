@@ -63,7 +63,12 @@ DEFAULT_DIRECTOR_MODEL = "gemini-3.8-flash"
 DIRECTOR_FAILOVER_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
     "gemini-3.5-flash",
+    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest",
 )
+# google-genai forwards this as the server-side deadline; expanded Pillar 1-3 JSON needs > 45s.
+DIRECTOR_TIMEOUT_MS = 180_000
 # Calibrated for Kokoro am_michael @ 1.12x (target 28-38s Shorts -> ~75-112 raw words; hard upper bound 142)
 MIN_RAW_WORDS = 68
 MAX_RAW_WORDS = 142
@@ -992,42 +997,47 @@ def _call_gemini_director(
     if not keys:
         raise RuntimeError("GEMINI_API_KEY, GEMINI_API_KEY1, or GEMINI_API_KEY2 is required.")
 
+    wave_delays = (15.0, 35.0)
     last_err: Exception | None = None
-    for model_name in models_to_try:
-        all_quota_exhausted = True
-        for key_idx, key in enumerate(keys, start=1):
-            client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=45_000))
-            for attempt in range(2):
-                try:
-                    resp = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            temperature=0.55,
-                            response_mime_type="application/json",
-                        ),
-                    )
-                    return _strip_json_fences(resp.text or ""), model_name
-                except Exception as exc:
-                    last_err = exc
-                    msg = redact_secrets(f"{type(exc).__name__}: {str(exc)[:240]}", keys)
-                    print(
-                        f"  WARN: director model={model_name} key#{key_idx} attempt={attempt + 1} failed: {msg}",
-                        file=sys.stderr,
-                    )
-                    if is_quota_exhausted_error(exc):
+    for wave in range(len(wave_delays) + 1):
+        saw_transient = False
+        for model_name in models_to_try:
+            for key_idx, key in enumerate(keys, start=1):
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=DIRECTOR_TIMEOUT_MS))
+                for attempt in range(2):
+                    try:
+                        resp = client.models.generate_content(
+                            model=model_name,
+                            contents=prompt,
+                            config=types.GenerateContentConfig(
+                                temperature=0.55,
+                                response_mime_type="application/json",
+                            ),
+                        )
+                        return _strip_json_fences(resp.text or ""), model_name
+                    except Exception as exc:
+                        last_err = exc
+                        msg = redact_secrets(f"{type(exc).__name__}: {str(exc)[:240]}", keys)
+                        print(
+                            f"  WARN: wave={wave + 1} director model={model_name} key#{key_idx} attempt={attempt + 1} failed: {msg}",
+                            file=sys.stderr,
+                        )
+                        if is_quota_exhausted_error(exc):
+                            break
+                        if _is_retryable_api_error(exc):
+                            saw_transient = True
+                            _DEGRADED_DIRECTOR_MODELS.add(model_name)
+                            if attempt == 0 and "404" not in str(exc) and "504" not in str(exc):
+                                time.sleep(2.5)
+                                continue
                         break
-                    all_quota_exhausted = False
-                    if _is_retryable_api_error(exc):
-                        _DEGRADED_DIRECTOR_MODELS.add(model_name)
-                        if attempt == 0 and "404" not in str(exc) and "504" not in str(exc):
-                            time.sleep(2.0)
-                            continue
-                    break
-        if model_name == "gemini-3.8-flash" and all_quota_exhausted:
-            raise RuntimeError(
-                f"gemini-3.8-flash hit 429 RESOURCE_EXHAUSTED across all {len(keys)} API key(s); stopping to preserve quality."
+        if saw_transient and wave < len(wave_delays):
+            wait_s = wave_delays[wave]
+            print(
+                f"  WARN: transient Gemini director outage (wave {wave + 1}); backing off {wait_s:.0f}s before retry...",
+                file=sys.stderr,
             )
+            time.sleep(wait_s)
 
     raise RuntimeError(
         f"All Gemini director models failed ({models_to_try}) across {len(keys)} key(s). Last error: {last_err}"

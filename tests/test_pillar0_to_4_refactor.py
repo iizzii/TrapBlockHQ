@@ -501,3 +501,48 @@ def test_pillar4_github_workflows_configured_correctly() -> None:
     )
     assert "7 Shorts + 2 Long-Form" in proc.stdout
     assert "Schedule valid=True" in proc.stdout
+
+
+def test_gemini_director_and_scorer_timeout_and_failover_resilience(monkeypatch: pytest.MonkeyPatch) -> None:
+    import types as _types
+
+    from src.director import generate_director as gd
+    from src.ingest import feeds
+
+    assert gd.DIRECTOR_TIMEOUT_MS >= 180_000
+    assert feeds.SCORING_TIMEOUT_MS >= 120_000
+    for expected in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"):
+        assert expected in gd.DIRECTOR_FAILOVER_MODELS
+        assert expected in feeds.SCORING_FAILOVER_MODELS
+
+    seen_models: list[str] = []
+    seen_timeouts: list[int] = []
+
+    class _FakeModels:
+        def generate_content(self, *, model: str, contents: str, config: object) -> object:
+            seen_models.append(model)
+            if model == "gemini-3.8-flash":
+                raise RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded")
+            return _types.SimpleNamespace(text='{"ok": true, "model": "' + model + '"}')
+
+    class _FakeClient:
+        def __init__(self, *, api_key: str, http_options: object) -> None:
+            seen_timeouts.append(getattr(http_options, "timeout", 0))
+            self.models = _FakeModels()
+
+    fake_types = _types.SimpleNamespace(
+        HttpOptions=lambda *, timeout: _types.SimpleNamespace(timeout=timeout),
+        GenerateContentConfig=lambda **kwargs: _types.SimpleNamespace(**kwargs),
+    )
+    fake_genai = _types.SimpleNamespace(Client=_FakeClient, types=fake_types)
+    fake_google = _types.SimpleNamespace(genai=fake_genai)
+    monkeypatch.setitem(sys.modules, "google", fake_google)
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
+    monkeypatch.setitem(sys.modules, "google.genai.types", fake_types)
+    gd._DEGRADED_DIRECTOR_MODELS.clear()
+
+    data, used = gd._call_gemini_director("test prompt", primary_model="gemini-3.8-flash", api_key="fake-key-1")
+    assert data == {"ok": True, "model": "gemini-3.5-flash"}
+    assert used == "gemini-3.5-flash"
+    assert "gemini-3.8-flash" in seen_models and "gemini-3.5-flash" in seen_models
+    assert all(t >= 180_000 for t in seen_timeouts)

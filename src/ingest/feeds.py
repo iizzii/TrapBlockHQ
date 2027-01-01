@@ -46,7 +46,11 @@ DEFAULT_SCORING_MODEL = "gemini-3.8-flash"
 SCORING_FAILOVER_MODELS: tuple[str, ...] = (
     "gemini-3.8-flash",
     "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-flash-latest",
 )
+SCORING_TIMEOUT_MS = 120_000
 
 TRACKING_QUERY_PREFIXES: tuple[str, ...] = ("utm_", "fbclid", "gclid", "mc_", "yclid")
 TRACKING_QUERY_KEYS = frozenset(
@@ -562,51 +566,59 @@ def score_candidates_with_gemini(
         if m and m not in models_to_try:
             models_to_try.append(m)
 
+    wave_delays = (12.0,)
     last_err: Exception | None = None
     parsed: dict[str, Any] | None = None
     used_model = primary_model
 
-    for model_name in models_to_try:
-        all_quota_exhausted = True
-        for key_idx, key in enumerate(keys, start=1):
-            client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=45_000))
-            for attempt in range(2):
-                try:
-                    resp = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            temperature=0.2,
-                            response_mime_type="application/json",
-                        ),
-                    )
-                    parsed = _parse_json_object(resp.text or "")
-                    if not isinstance(parsed.get("scores"), list):
-                        raise ValueError("Gemini scorer response missing 'scores' list.")
-                    used_model = model_name
-                    break
-                except Exception as exc:
-                    last_err = exc
-                    msg = redact_secrets(f"{type(exc).__name__}: {str(exc)[:220]}", keys)
-                    print(
-                        f"  WARN: scorer model={model_name} key#{key_idx} attempt={attempt + 1} failed: {msg}",
-                        file=sys.stderr,
-                    )
-                    if is_quota_exhausted_error(exc):
+    for wave in range(len(wave_delays) + 1):
+        saw_transient = False
+        for model_name in models_to_try:
+            for key_idx, key in enumerate(keys, start=1):
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=SCORING_TIMEOUT_MS))
+                for attempt in range(2):
+                    try:
+                        resp = client.models.generate_content(
+                            model=model_name,
+                            contents=prompt,
+                            config=types.GenerateContentConfig(
+                                temperature=0.2,
+                                response_mime_type="application/json",
+                            ),
+                        )
+                        parsed = _parse_json_object(resp.text or "")
+                        if not isinstance(parsed.get("scores"), list):
+                            raise ValueError("Gemini scorer response missing 'scores' list.")
+                        used_model = model_name
                         break
-                    all_quota_exhausted = False
-                    if _is_retryable_model_error(exc) and attempt == 0 and "404" not in str(exc):
-                        time.sleep(2.5)
-                        continue
+                    except Exception as exc:
+                        last_err = exc
+                        msg = redact_secrets(f"{type(exc).__name__}: {str(exc)[:220]}", keys)
+                        print(
+                            f"  WARN: wave={wave + 1} scorer model={model_name} key#{key_idx} attempt={attempt + 1} failed: {msg}",
+                            file=sys.stderr,
+                        )
+                        if is_quota_exhausted_error(exc):
+                            break
+                        if _is_retryable_model_error(exc):
+                            saw_transient = True
+                            if attempt == 0 and "404" not in str(exc) and "504" not in str(exc):
+                                time.sleep(2.5)
+                                continue
+                        break
+                if parsed is not None:
                     break
             if parsed is not None:
                 break
         if parsed is not None:
             break
-        if model_name == "gemini-3.8-flash" and all_quota_exhausted:
-            raise RuntimeError(
-                f"gemini-3.8-flash hit 429 RESOURCE_EXHAUSTED across all {len(keys)} API key(s); stopping to preserve quality."
+        if saw_transient and wave < len(wave_delays):
+            wait_s = wave_delays[wave]
+            print(
+                f"  WARN: transient Gemini scorer outage (wave {wave + 1}); backing off {wait_s:.0f}s before retry...",
+                file=sys.stderr,
             )
+            time.sleep(wait_s)
 
     if parsed is None:
         raise RuntimeError(

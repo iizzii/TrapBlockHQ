@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "description": "Shared persistent anti-repetition and publishing ledger for TrapBlock Shorts & Long-Form.",
-  "updated_at_utc": "2027-01-01T15:52:36Z",
+  "updated_at_utc": "2027-01-02T10:56:01Z",
   "entries": [
     {
       "id": "2026_12_03_fake_meta_ads_manager_apps_in_app_store_st",
@@ -635,6 +635,27 @@
       "parent_longform_youtube_id": null,
       "outro_style": null,
       "sfx_pack": "cinematic_punch"
+    },
+    {
+      "id": "2027_01_01_new_ios_exploit_kit_d0wnp0ur_targets_iphon",
+      "date_utc": "2027-01-02T10:56:01Z",
+      "format": "short",
+      "topic_slug": "why_iphone_safari_cookies_are_leaking_right_now",
+      "headline": "Why iPhone Safari Cookies Are Leaking Right Now",
+      "archetype_or_structure": "DEFENSE_FIRST_HOOK",
+      "theme_id": "crimson_terminal",
+      "ui_types": [
+        "browser_phish",
+        "os_settings",
+        "terminal_code"
+      ],
+      "music_id": "cyber_tension",
+      "youtube_video_id": "tKJ79vLMYNo",
+      "instagram_media_id": "18227625616353458",
+      "status": "scheduled",
+      "parent_longform_youtube_id": null,
+      "outro_style": "seamless_loop",
+      "sfx_pack": "forensic_digital"
     }
   ]
 }

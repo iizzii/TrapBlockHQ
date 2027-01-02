@@ -581,6 +581,31 @@
       "instagram_permalink": null,
       "facebook_video_id": "1130843389984742",
       "facebook_permalink": "https://www.facebook.com/reel/1130843389984742/"
+    },
+    {
+      "episode_id": "2027_01_01_new_ios_exploit_kit_d0wnp0ur_targets_iphon",
+      "title": "Why iPhone Safari Cookies Are Leaking Right Now",
+      "source_url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies",
+      "source_name": "BleepingComputer",
+      "topic_fingerprint": "7f99ff550b376300",
+      "entity_tags": [
+        "Apple",
+        "Safari",
+        "WebKit",
+        "iVerify",
+        "Report URI"
+      ],
+      "published_at_utc": "2027-01-02T10:56:01Z",
+      "published_date_ist": "2027-01-02",
+      "publish_target": "all",
+      "youtube_id": "tKJ79vLMYNo",
+      "youtube_url": "https://www.youtube.com/shorts/tKJ79vLMYNo",
+      "youtube_privacy": "private",
+      "youtube_publish_at": "2027-01-02T12:00:00Z",
+      "instagram_media_id": "18227625616353458",
+      "instagram_permalink": "https://www.instagram.com/reel/DhsNgS2yCk5/",
+      "facebook_video_id": "1735066274986842",
+      "facebook_permalink": "https://www.facebook.com/reel/1735066274986842/"
     }
   ]
 }
